@@ -2,349 +2,434 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Belblox — Играй и открывай миры</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #202538;
-    }
-    header {
-      background: white;
-      padding: 16px 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 2px 12px #17213a12;
-      position: sticky;
-      top: 0;
-      z-index: 5;
-    }
-    .logo { font-size: 26px; font-weight: 900; color: #36b879; }
-    nav { display: flex; gap: 10px; align-items: center; }
-    button {
-      border: 0;
-      border-radius: 12px;
-      padding: 11px 17px;
-      font-weight: bold;
-      cursor: pointer;
-      background: #36b879;
-      color: white;
-    }
-    button.secondary { background: #edf2f7; color: #30394c; }
-    button:disabled { opacity: .5; cursor: not-allowed; }
-    main { max-width: 1100px; margin: auto; padding: 25px 18px; }
-    .hero {
-      background: linear-gradient(120deg, #d9f9e9, #e4edff);
-      border-radius: 24px;
-      padding: 38px 28px;
-      margin-bottom: 25px;
-    }
-    .hero h1 { font-size: clamp(30px, 6vw, 48px); margin: 0 0 12px; }
-    .hero p { color: #596579; font-size: 17px; }
-    .section-title { margin: 28px 0 15px; }
-    .games {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-    }
-    .game, .panel {
-      background: white;
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 3px 15px #17213a0b;
-    }
-    .game-art {
-      height: 125px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 54px;
-      margin-bottom: 14px;
-      background: #e7f8ef;
-    }
-    .game:nth-child(2) .game-art { background: #e9edff; }
-    .game:nth-child(3) .game-art { background: #fff1dc; }
-    .game:nth-child(4) .game-art { background: #f9e5f3; }
-    .game:nth-child(5) .game-art { background: #e2f5fa; }
-    .game:nth-child(6) .game-art { background: #f0eaff; }
-    .game h3 { margin: 8px 0; }
-    .muted { color: #7a8495; font-size: 14px; }
-    .panel { margin-top: 20px; }
-    .hidden { display: none !important; }
-    input {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #dce2eb;
-      border-radius: 11px;
-      margin: 7px 0 13px;
-      font-size: 16px;
-    }
-    label { font-size: 14px; font-weight: bold; }
-    .auth-buttons { display: flex; gap: 9px; flex-wrap: wrap; }
-    #message { margin-top: 12px; font-size: 14px; color: #287c55; }
-    footer { text-align: center; padding: 30px; color: #8791a1; }
-    @media(max-width: 520px) {
-      header { padding: 13px; }
-      .logo { font-size: 22px; }
-      nav button { padding: 9px 11px; }
-      .hero { padding: 28px 20px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belblox</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:#20283a;font-family:Arial,sans-serif}
+header{background:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 2px 12px #0001;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;color:#32b879}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{border:0;border-radius:11px;padding:11px 16px;background:#32b879;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#eaf0f6;color:#30394c}
+button:disabled{opacity:.5}
+main{max-width:1100px;margin:auto;padding:22px 16px}
+.hero{padding:35px;border-radius:22px;background:linear-gradient(120deg,#d9f9e9,#e4edff);margin-bottom:25px}
+.hero h1{font-size:clamp(30px,6vw,46px);margin:0 0 10px}
+.muted{color:#7a8495;font-size:14px}
+.panel,.game{background:white;padding:20px;border-radius:17px;box-shadow:0 3px 15px #17213a0b;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.game img{width:100%;height:145px;object-fit:cover;border-radius:12px;background:#e9eff5}
+input,textarea{width:100%;padding:12px;border:1px solid #dce2eb;border-radius:10px;margin:7px 0 14px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+label{font-weight:bold;font-size:14px}
+.hidden{display:none!important}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+#message{white-space:pre-wrap;color:#287c55;font-size:14px}
+.preview{width:110px;height:110px;border-radius:18px;border:2px solid #e1e7ef;display:grid;place-items:center;font-size:55px;margin:12px 0;background:#eaf8ef}
+footer{text-align:center;color:#8791a1;padding:30px}
+@media(max-width:500px){header{padding:12px}.logo{font-size:21px}nav button{padding:9px;font-size:12px}.hero{padding:24px}}
+</style>
 </head>
 <body>
-
 <header>
   <div class="logo">🟩 Belblox</div>
   <nav>
-    <button class="secondary" onclick="showSection('games')">Игры</button>
-    <button onclick="showSection('account')">Профиль</button>
+    <button class="secondary" onclick="showPage('games')">Игры</button>
+    <button class="secondary" onclick="showPage('profile')">Профиль</button>
+    <button id="adminNav" class="hidden" onclick="showPage('admin')">Админ-панель</button>
+    <button id="accountNav" onclick="showPage('account')">Войти</button>
   </nav>
 </header>
 
 <main>
-  <section class="hero">
+<section id="gamesPage">
+  <div class="hero">
     <h1>Добро пожаловать в Belblox!</h1>
-    <p>Открывай новые миры, выбирай игры и начинай приключение.</p>
-    <button onclick="showSection('games')">Смотреть игры</button>
-  </section>
+    <p>Открывай новые миры и начинай приключения.</p>
+    <button onclick="showPage('gamesList')">Смотреть игры</button>
+  </div>
+  <h2>🎮 Игры Belblox</h2>
+  <div id="gamesList" class="grid"></div>
+  <p id="gamesMessage" class="muted">Загружаем игры...</p>
+</section>
 
-  <section id="games">
-    <h2 class="section-title">🎮 Каталог игр</h2>
-    <div class="games">
-      <article class="game">
-        <div class="game-art">🏙️</div>
-        <h3>Город мечты</h3>
-        <p class="muted">Исследуй большой город.</p>
-        <button onclick="playGame('Город мечты')">Играть</button>
-      </article>
-      <article class="game">
-        <div class="game-art">🏝️</div>
-        <h3>Остров приключений</h3>
-        <p class="muted">Отправляйся на остров.</p>
-        <button onclick="playGame('Остров приключений')">Играть</button>
-      </article>
-      <article class="game">
-        <div class="game-art">🚗</div>
-        <h3>Гонки Belblox</h3>
-        <p class="muted">Проверь свою скорость.</p>
-        <button onclick="playGame('Гонки Belblox')">Играть</button>
-      </article>
-      <article class="game">
-        <div class="game-art">🏰</div>
-        <h3>Замок тайны</h3>
-        <p class="muted">Найди секреты замка.</p>
-        <button onclick="playGame('Замок тайны')">Играть</button>
-      </article>
-      <article class="game">
-        <div class="game-art">🐾</div>
-        <h3>Мир питомцев</h3>
-        <p class="muted">Познакомься с питомцами.</p>
-        <button onclick="playGame('Мир питомцев')">Играть</button>
-      </article>
-      <article class="game">
-        <div class="game-art">🚀</div>
-        <h3>Космическое путешествие</h3>
-        <p class="muted">Исследуй космос.</p>
-        <button onclick="playGame('Космическое путешествие')">Играть</button>
-      </article>
+<section id="profilePage" class="hidden">
+  <h2>👤 Профиль игрока</h2>
+  <div id="profileInfo" class="panel">
+    <p>Войди в аккаунт, чтобы открыть профиль.</p>
+    <button onclick="showPage('account')">Войти</button>
+  </div>
+  <div id="skinEditor" class="panel hidden">
+    <h3>🎨 Мой персонаж</h3>
+    <div class="preview" id="skinPreview">🧍</div>
+    <label>Цвет тела</label>
+    <input type="color" id="bodyColor" value="#36b879">
+    <label>Цвет волос</label>
+    <input type="color" id="hairColor" value="#35251d">
+    <label>Цвет футболки</label>
+    <input type="color" id="shirtColor" value="#3977e8">
+    <button onclick="saveSkin()">Сохранить скин</button>
+    <p id="skinMessage" class="muted"></p>
+  </div>
+</section>
+
+<section id="accountPage" class="hidden">
+  <h2>🔐 Аккаунт Belblox</h2>
+  <div class="panel">
+    <label>Никнейм (для регистрации)</label>
+    <input id="username" maxlength="20" placeholder="Player123">
+    <label>Email</label>
+    <input id="email" type="email" placeholder="you@example.com">
+    <label>Пароль</label>
+    <input id="password" type="password" placeholder="Минимум 6 символов">
+    <div class="row">
+      <button onclick="signUp()">Регистрация</button>
+      <button class="secondary" onclick="signIn()">Войти</button>
     </div>
+    <p id="authMessage"></p>
+  </div>
+  <div id="loggedPanel" class="panel hidden">
+    <h3>Ты вошёл в Belblox!</h3>
+    <p id="loggedName"></p>
+    <button class="secondary" onclick="signOut()">Выйти</button>
+  </div>
+</section>
 
-    <div class="panel">
-      <h3>⭐ Популярные игры</h3>
-      <p class="muted">Скоро здесь появятся популярные игры!</p>
-    </div>
-  </section>
-
-  <section id="account" class="hidden">
-    <h2 class="section-title">👤 Профиль</h2>
-
-    <div id="authPanel" class="panel">
-      <h3>Войти или зарегистрироваться</h3>
-      <label for="username">Никнейм (для регистрации)</label>
-      <input id="username" maxlength="20" placeholder="Например, Player123">
-
-      <label for="email">Email</label>
-      <input id="email" type="email" placeholder="you@example.com">
-
-      <label for="password">Пароль</label>
-      <input id="password" type="password" minlength="6" placeholder="Минимум 6 символов">
-
-      <div class="auth-buttons">
-        <button id="signupBtn" onclick="signUp()">Регистрация</button>
-        <button class="secondary" id="loginBtn" onclick="signIn()">Войти</button>
-      </div>
-      <p id="message"></p>
-    </div>
-
-    <div id="profilePanel" class="panel hidden">
-      <h3>Привет, <span id="profileName">Игрок</span>!</h3>
-      <p>🪙 Монеты: <strong id="coins">0</strong></p>
-      <p class="muted" id="roleText">Игрок Belblox</p>
-      <button class="secondary" onclick="signOut()">Выйти из аккаунта</button>
-    </div>
-
-    <div id="adminPanel" class="panel hidden">
-      <h3>🛠️ Панель администратора</h3>
-      <p class="muted">Администраторский доступ подтверждается ролью в базе данных.</p>
-    </div>
-  </section>
+<section id="adminPage" class="hidden">
+  <h2>🛠️ Админ-панель Belblox</h2>
+  <div class="panel">
+    <h3>➕ Добавить новую игру</h3>
+    <label>Название игры</label>
+    <input id="gameTitle" maxlength="70" placeholder="Название игры">
+    <label>Описание игры</label>
+    <textarea id="gameDescription" maxlength="1000" placeholder="Расскажи об игре..."></textarea>
+    <label>Файл игры (HTML)</label>
+    <input id="gameFile" type="file" accept=".html,text/html">
+    <label>Обложка игры (PNG, JPG, WEBP)</label>
+    <input id="gameCover" type="file" accept="image/png,image/jpeg,image/webp">
+    <button id="publishButton" onclick="publishGame()">Загрузить и опубликовать</button>
+    <p id="uploadMessage" class="muted"></p>
+  </div>
+  <div class="panel">
+    <h3>📚 Управление играми</h3>
+    <div id="adminGames"></div>
+  </div>
+</section>
 </main>
-
-<footer>© 2026 Belblox. Все права защищены.</footer>
+<footer>© 2026 Belblox</footer>
 
 <script>
-  // Подключение к Supabase
-  const SUPABASE_URL = "https://scnycbinpibhmtnfiwrj.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_aSF1eD6PDwQIokylJ5t2xA_8jDDf6y4";
+const SUPABASE_URL = "https://scnycbinpibhmtnfiwrj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_aSF1eD6PDwQIokylJ5t2xA_8jDDf6y4";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const BUCKET = "game-assets";
 
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  const SITE_URL = "https://buglakovpasa-create.github.io/BelBlox/";
+let currentUser = null;
+let currentProfile = null;
+let savedSkin = {
+  body:"#36b879",
+  hair:"#35251d",
+  shirt:"#3977e8"
+};
 
-  function showSection(section) {
-    document.getElementById("games").classList.toggle("hidden", section !== "games");
-    document.getElementById("account").classList.toggle("hidden", section !== "account");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+function showPage(name) {
+  const pages = ["gamesPage","profilePage","accountPage","adminPage"];
+  pages.forEach(id => document.getElementById(id).classList.add("hidden"));
+  if(name === "gamesList") name = "games";
+  const target = {
+    games:"gamesPage",
+    profile:"profilePage",
+    account:"accountPage",
+    admin:"adminPage"
+  }[name];
+  if(target) document.getElementById(target).classList.remove("hidden");
+  if(name === "admin" && currentProfile?.role === "admin") loadAdminGames();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function message(id,text,error=false) {
+  const el=document.getElementById(id);
+  el.textContent=text;
+  el.style.color=error?"#c0392b":"#287c55";
+}
+
+function updateSkinPreview() {
+  const body=document.getElementById("bodyColor").value;
+  const hair=document.getElementById("hairColor").value;
+  const shirt=document.getElementById("shirtColor").value;
+  const preview=document.getElementById("skinPreview");
+  preview.style.background=body;
+  preview.style.borderColor=hair;
+  preview.style.color=shirt;
+  preview.textContent="🧍";
+}
+
+["bodyColor","hairColor","shirtColor"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",updateSkinPreview);
+});
+
+async function signUp() {
+  const username=document.getElementById("username").value.trim();
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  if(!username||!email||password.length<6){
+    message("authMessage","Укажи ник, Email и пароль минимум из 6 символов.",true);
+    return;
   }
-
-  function showMessage(text, isError = false) {
-    const el = document.getElementById("message");
-    el.textContent = text;
-    el.style.color = isError ? "#c0392b" : "#287c55";
-  }
-
-  async function signUp() {
-    const username = document.getElementById("username").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    if (!username || !email || password.length < 6) {
-      showMessage("Укажи ник, Email и пароль минимум из 6 символов.", true);
-      return;
-    }
-
-    document.getElementById("signupBtn").disabled = true;
-    showMessage("Создаём аккаунт...");
-
-    const { data, error } = await db.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { username },
-        emailRedirectTo: SITE_URL
-      }
-    });
-
-    document.getElementById("signupBtn").disabled = false;
-
-    if (error) {
-      showMessage(error.message, true);
-      return;
-    }
-
-    if (data.session) {
-      showMessage("Аккаунт создан! Ты вошёл в Belblox.");
-      await loadProfile(data.session.user);
-    } else {
-      showMessage("Регистрация почти готова! Проверь почту и подтверди Email.");
-    }
-  }
-
-  async function signIn() {
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    if (!email || !password) {
-      showMessage("Введи Email и пароль.", true);
-      return;
-    }
-
-    document.getElementById("loginBtn").disabled = true;
-    showMessage("Выполняем вход...");
-
-    const { data, error } = await db.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    document.getElementById("loginBtn").disabled = false;
-
-    if (error) {
-      showMessage(error.message, true);
-      return;
-    }
-
-    await loadProfile(data.user);
-    showMessage("");
-  }
-
-  async function loadProfile(user) {
-    if (!user) return;
-
-    const { data, error } = await db
-      .from("profiles")
-      .select("username, role, coins")
-      .eq("id", user.id)
-      .single();
-
-    if (error) {
-      showMessage("Вход выполнен, но профиль не загрузился: " + error.message, true);
-      return;
-    }
-
-    document.getElementById("authPanel").classList.add("hidden");
-    document.getElementById("profilePanel").classList.remove("hidden");
-    document.getElementById("profileName").textContent = data.username;
-    document.getElementById("coins").textContent = data.coins;
-    document.getElementById("roleText").textContent =
-      data.role === "admin" ? "Администратор Belblox" : "Игрок Belblox";
-
-    document.getElementById("adminPanel").classList.toggle(
-      "hidden", data.role !== "admin"
-    );
-  }
-
-  async function signOut() {
-    const { error } = await db.auth.signOut();
-    if (error) {
-      alert(error.message);
-      return;
-    }
-    showLoggedOut();
-  }
-
-  function showLoggedOut() {
-    document.getElementById("authPanel").classList.remove("hidden");
-    document.getElementById("profilePanel").classList.add("hidden");
-    document.getElementById("adminPanel").classList.add("hidden");
-  }
-
-  function playGame(name) {
-    db.auth.getUser().then(({ data }) => {
-      if (!data.user) {
-        alert("Сначала зарегистрируйся или войди в аккаунт!");
-        showSection("account");
-      } else {
-        alert("Игра «" + name + "» скоро появится!");
-      }
-    });
-  }
-
-  // Проверяем, есть ли уже активный вход
-  db.auth.getSession().then(({ data }) => {
-    if (data.session) loadProfile(data.session.user);
+  message("authMessage","Создаём аккаунт...");
+  const {data,error}=await db.auth.signUp({
+    email,password,
+    options:{data:{username},emailRedirectTo:location.origin+location.pathname}
   });
+  if(error){message("authMessage",error.message,true);return;}
+  if(data.session) await loadProfile(data.user);
+  else message("authMessage","Проверь почту и подтверди Email, затем войди.");
+}
 
-  // Следим за входом и выходом
-  db.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_OUT") showLoggedOut();
-    if (event === "SIGNED_IN" && session) loadProfile(session.user);
+async function signIn() {
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  if(!email||!password){message("authMessage","Введи Email и пароль.",true);return;}
+  message("authMessage","Входим...");
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error){message("authMessage",error.message,true);return;}
+  await loadProfile(data.user);
+}
+
+async function loadProfile(user) {
+  if(!user)return;
+  currentUser=user;
+  const {data,error}=await db.from("profiles")
+    .select("username,role,coins,skin")
+    .eq("id",user.id).single();
+
+  if(error){
+    message("authMessage","Не удалось загрузить профиль: "+error.message,true);
+    return;
+  }
+  currentProfile=data;
+  document.getElementById("loggedPanel").classList.remove("hidden");
+  document.getElementById("loggedName").textContent=
+    data.username+" · "+data.coins+" монет";
+  document.getElementById("accountNav").textContent=data.username;
+  document.getElementById("adminNav").classList.toggle("hidden",data.role!=="admin");
+  document.getElementById("profileInfo").innerHTML="";
+  const info=document.createElement("h3");
+  info.textContent="Привет, "+data.username+"!";
+  const coins=document.createElement("p");
+  coins.textContent="🪙 Монеты: "+data.coins;
+  const role=document.createElement("p");
+  role.textContent=data.role==="admin"?"Администратор Belblox":"Игрок Belblox";
+  document.getElementById("profileInfo").append(info,coins,role);
+  document.getElementById("skinEditor").classList.remove("hidden");
+
+  savedSkin=data.skin||savedSkin;
+  document.getElementById("bodyColor").value=savedSkin.body||"#36b879";
+  document.getElementById("hairColor").value=savedSkin.hair||"#35251d";
+  document.getElementById("shirtColor").value=savedSkin.shirt||"#3977e8";
+  updateSkinPreview();
+}
+
+async function saveSkin() {
+  if(!currentUser){message("skinMessage","Сначала войди в аккаунт.",true);return;}
+  const skin={
+    body:document.getElementById("bodyColor").value,
+    hair:document.getElementById("hairColor").value,
+    shirt:document.getElementById("shirtColor").value
+  };
+  const {error}=await db.rpc("update_my_skin",{p_skin:skin});
+  if(error){message("skinMessage","Ошибка сохранения: "+error.message,true);return;}
+  savedSkin=skin;
+  message("skinMessage","Скин успешно сохранён! 🎉");
+}
+
+async function signOut() {
+  const {error}=await db.auth.signOut();
+  if(error){alert(error.message);return;}
+  currentUser=null;currentProfile=null;
+  document.getElementById("loggedPanel").classList.add("hidden");
+  document.getElementById("skinEditor").classList.add("hidden");
+  document.getElementById("profileInfo").textContent="Войди в аккаунт, чтобы открыть профиль.";
+  document.getElementById("adminNav").classList.add("hidden");
+  document.getElementById("accountNav").textContent="Войти";
+  showPage("games");
+}
+
+function safeFileName(name) {
+  return name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-90);
+}
+
+async function publishGame() {
+  if(currentProfile?.role!=="admin"){
+    message("uploadMessage","Нет доступа. Нужна роль администратора.",true);
+    return;
+  }
+  const title=document.getElementById("gameTitle").value.trim();
+  const description=document.getElementById("gameDescription").value.trim();
+  const gameFile=document.getElementById("gameFile").files[0];
+  const cover=document.getElementById("gameCover").files[0];
+
+  if(!title||!gameFile){
+    message("uploadMessage","Укажи название и выбери HTML-файл игры.",true);
+    return;
+  }
+  if(!gameFile.name.toLowerCase().endsWith(".html")||
+     gameFile.size>20*1024*1024){
+    message("uploadMessage","Нужен HTML-файл размером до 20 МБ.",true);
+    return;
+  }
+  if(cover && (!["image/png","image/jpeg","image/webp"].includes(cover.type)
+     || cover.size>5*1024*1024)){
+    message("uploadMessage","Обложка должна быть PNG, JPG или WEBP до 5 МБ.",true);
+    return;
+  }
+
+  const btn=document.getElementById("publishButton");
+  btn.disabled=true;
+  message("uploadMessage","Загружаем файлы...");
+  const folder=crypto.randomUUID();
+  const gamePath=folder+"/"+safeFileName(gameFile.name);
+  let coverPath=null;
+
+  try {
+    const {error:gameError}=await db.storage.from(BUCKET)
+      .upload(gamePath,gameFile,{contentType:"text/html",upsert:false});
+    if(gameError)throw gameError;
+
+    if(cover){
+      coverPath=folder+"/cover_"+safeFileName(cover.name);
+      const {error:coverError}=await db.storage.from(BUCKET)
+        .upload(coverPath,cover,{contentType:cover.type,upsert:false});
+      if(coverError)throw coverError;
+    }
+
+    const {error:insertError}=await db.from("games").insert({
+      title,description,
+      game_file_path:gamePath,
+      cover_path:coverPath,
+      published:true
+    });
+    if(insertError)throw insertError;
+
+    message("uploadMessage","Игра опубликована! 🎉");
+    document.getElementById("gameTitle").value="";
+    document.getElementById("gameDescription").value="";
+    document.getElementById("gameFile").value="";
+    document.getElementById("gameCover").value="";
+    await loadGames();
+    await loadAdminGames();
+  } catch(error) {
+    message("uploadMessage","Ошибка: "+error.message,true);
+  } finally {
+    btn.disabled=false;
+  }
+}
+
+function publicFile(path) {
+  return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+async function loadGames() {
+  const container=document.getElementById("gamesList");
+  const status=document.getElementById("gamesMessage");
+  container.replaceChildren();
+  const {data,error}=await db.from("games")
+    .select("id,title,description,game_file_path,cover_path,created_at")
+    .eq("published",true).order("created_at",{ascending:false});
+
+  if(error){status.textContent="Не удалось загрузить каталог: "+error.message;return;}
+  if(!data.length){status.textContent="Пока игр нет. Скоро здесь появятся приключения!";return;}
+  status.textContent="";
+
+  data.forEach(game=>{
+    const card=document.createElement("article");
+    card.className="game";
+    if(game.cover_path){
+      const img=document.createElement("img");
+      img.src=publicFile(game.cover_path);
+      img.alt=game.title;
+      card.append(img);
+    }else{
+      const art=document.createElement("div");
+      art.className="preview";
+      art.textContent="🎮";
+      card.append(art);
+    }
+    const title=document.createElement("h3");
+    title.textContent=game.title;
+    const desc=document.createElement("p");
+    desc.className="muted";
+    desc.textContent=game.description||"Игра Belblox";
+    const play=document.createElement("button");
+    play.textContent="Играть";
+    play.onclick=()=>window.open(publicFile(game.game_file_path),"_blank","noopener");
+    card.append(title,desc,play);
+    container.append(card);
   });
+}
+
+async function loadAdminGames() {
+  if(currentProfile?.role!=="admin")return;
+  const area=document.getElementById("adminGames");
+  area.textContent="Загружаем...";
+  const {data,error}=await db.from("games")
+    .select("id,title,published").order("created_at",{ascending:false});
+  if(error){area.textContent=error.message;return;}
+  area.replaceChildren();
+  if(!data.length){area.textContent="Пока игр нет.";return;}
+
+  data.forEach(game=>{
+    const line=document.createElement("div");
+    line.className="row";
+    const name=document.createElement("span");
+    name.textContent=game.title+" — "+(game.published?"Опубликована":"Черновик");
+    const del=document.createElement("button");
+    del.className="secondary";
+    del.textContent="Удалить";
+    del.onclick=()=>deleteGame(game.id);
+    line.append(name,del);
+    area.append(line);
+  });
+}
+
+async function deleteGame(id) {
+  if(currentProfile?.role!=="admin")return;
+  if(!confirm("Удалить игру из каталога?"))return;
+  const {data,error}=await db.from("games")
+    .select("game_file_path,cover_path").eq("id",id).single();
+  if(error){alert(error.message);return;}
+  const paths=[data.game_file_path,data.cover_path].filter(Boolean);
+  const {error:deleteError}=await db.from("games").delete().eq("id",id);
+  if(deleteError){alert(deleteError.message);return;}
+  if(paths.length){
+    const {error:storageError}=await db.storage.from(BUCKET).remove(paths);
+    if(storageError)alert("Игра удалена, но файлы не удалились: "+storageError.message);
+  }
+  await loadGames();
+  await loadAdminGames();
+}
+
+db.auth.getSession().then(({data})=>{
+  if(data.session)loadProfile(data.session.user);
+});
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+    currentUser=null;currentProfile=null;
+    document.getElementById("adminNav").classList.add("hidden");
+    document.getElementById("accountNav").textContent="Войти";
+    document.getElementById("loggedPanel").classList.add("hidden");
+    document.getElementById("skinEditor").classList.add("hidden");
+  }
+  if(event==="SIGNED_IN"&&session){
+    setTimeout(()=>loadProfile(session.user),0);
+  }
+});
+
+loadGames();
 </script>
 </body>
 </html>
