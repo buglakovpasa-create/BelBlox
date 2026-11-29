@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belblox — Играй и открывай миры</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #202538;
+    }
+    header {
+      background: white;
+      padding: 16px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px #17213a12;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .logo { font-size: 26px; font-weight: 900; color: #36b879; }
+    nav { display: flex; gap: 10px; align-items: center; }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 17px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #36b879;
+      color: white;
+    }
+    button.secondary { background: #edf2f7; color: #30394c; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    main { max-width: 1100px; margin: auto; padding: 25px 18px; }
+    .hero {
+      background: linear-gradient(120deg, #d9f9e9, #e4edff);
+      border-radius: 24px;
+      padding: 38px 28px;
+      margin-bottom: 25px;
+    }
+    .hero h1 { font-size: clamp(30px, 6vw, 48px); margin: 0 0 12px; }
+    .hero p { color: #596579; font-size: 17px; }
+    .section-title { margin: 28px 0 15px; }
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .game, .panel {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 3px 15px #17213a0b;
+    }
+    .game-art {
+      height: 125px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 54px;
+      margin-bottom: 14px;
+      background: #e7f8ef;
+    }
+    .game:nth-child(2) .game-art { background: #e9edff; }
+    .game:nth-child(3) .game-art { background: #fff1dc; }
+    .game:nth-child(4) .game-art { background: #f9e5f3; }
+    .game:nth-child(5) .game-art { background: #e2f5fa; }
+    .game:nth-child(6) .game-art { background: #f0eaff; }
+    .game h3 { margin: 8px 0; }
+    .muted { color: #7a8495; font-size: 14px; }
+    .panel { margin-top: 20px; }
+    .hidden { display: none !important; }
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dce2eb;
+      border-radius: 11px;
+      margin: 7px 0 13px;
+      font-size: 16px;
+    }
+    label { font-size: 14px; font-weight: bold; }
+    .auth-buttons { display: flex; gap: 9px; flex-wrap: wrap; }
+    #message { margin-top: 12px; font-size: 14px; color: #287c55; }
+    footer { text-align: center; padding: 30px; color: #8791a1; }
+    @media(max-width: 520px) {
+      header { padding: 13px; }
+      .logo { font-size: 22px; }
+      nav button { padding: 9px 11px; }
+      .hero { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🟩 Belblox</div>
+  <nav>
+    <button class="secondary" onclick="showSection('games')">Игры</button>
+    <button onclick="showSection('account')">Профиль</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Добро пожаловать в Belblox!</h1>
+    <p>Открывай новые миры, выбирай игры и начинай приключение.</p>
+    <button onclick="showSection('games')">Смотреть игры</button>
+  </section>
+
+  <section id="games">
+    <h2 class="section-title">🎮 Каталог игр</h2>
+    <div class="games">
+      <article class="game">
+        <div class="game-art">🏙️</div>
+        <h3>Город мечты</h3>
+        <p class="muted">Исследуй большой город.</p>
+        <button onclick="playGame('Город мечты')">Играть</button>
+      </article>
+      <article class="game">
+        <div class="game-art">🏝️</div>
+        <h3>Остров приключений</h3>
+        <p class="muted">Отправляйся на остров.</p>
+        <button onclick="playGame('Остров приключений')">Играть</button>
+      </article>
+      <article class="game">
+        <div class="game-art">🚗</div>
+        <h3>Гонки Belblox</h3>
+        <p class="muted">Проверь свою скорость.</p>
+        <button onclick="playGame('Гонки Belblox')">Играть</button>
+      </article>
+      <article class="game">
+        <div class="game-art">🏰</div>
+        <h3>Замок тайны</h3>
+        <p class="muted">Найди секреты замка.</p>
+        <button onclick="playGame('Замок тайны')">Играть</button>
+      </article>
+      <article class="game">
+        <div class="game-art">🐾</div>
+        <h3>Мир питомцев</h3>
+        <p class="muted">Познакомься с питомцами.</p>
+        <button onclick="playGame('Мир питомцев')">Играть</button>
+      </article>
+      <article class="game">
+        <div class="game-art">🚀</div>
+        <h3>Космическое путешествие</h3>
+        <p class="muted">Исследуй космос.</p>
+        <button onclick="playGame('Космическое путешествие')">Играть</button>
+      </article>
+    </div>
+
+    <div class="panel">
+      <h3>⭐ Популярные игры</h3>
+      <p class="muted">Скоро здесь появятся популярные игры!</p>
+    </div>
+  </section>
+
+  <section id="account" class="hidden">
+    <h2 class="section-title">👤 Профиль</h2>
+
+    <div id="authPanel" class="panel">
+      <h3>Войти или зарегистрироваться</h3>
+      <label for="username">Никнейм (для регистрации)</label>
+      <input id="username" maxlength="20" placeholder="Например, Player123">
+
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com">
+
+      <label for="password">Пароль</label>
+      <input id="password" type="password" minlength="6" placeholder="Минимум 6 символов">
+
+      <div class="auth-buttons">
+        <button id="signupBtn" onclick="signUp()">Регистрация</button>
+        <button class="secondary" id="loginBtn" onclick="signIn()">Войти</button>
+      </div>
+      <p id="message"></p>
+    </div>
+
+    <div id="profilePanel" class="panel hidden">
+      <h3>Привет, <span id="profileName">Игрок</span>!</h3>
+      <p>🪙 Монеты: <strong id="coins">0</strong></p>
+      <p class="muted" id="roleText">Игрок Belblox</p>
+      <button class="secondary" onclick="signOut()">Выйти из аккаунта</button>
+    </div>
+
+    <div id="adminPanel" class="panel hidden">
+      <h3>🛠️ Панель администратора</h3>
+      <p class="muted">Администраторский доступ подтверждается ролью в базе данных.</p>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Belblox. Все права защищены.</footer>
+
+<script>
+  // Подключение к Supabase
+  const SUPABASE_URL = "https://scnycbinpibhmtnfiwrj.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_aSF1eD6PDwQIokylJ5t2xA_8jDDf6y4";
+
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const SITE_URL = "https://buglakovpasa-create.github.io/BelBlox/";
+
+  function showSection(section) {
+    document.getElementById("games").classList.toggle("hidden", section !== "games");
+    document.getElementById("account").classList.toggle("hidden", section !== "account");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function showMessage(text, isError = false) {
+    const el = document.getElementById("message");
+    el.textContent = text;
+    el.style.color = isError ? "#c0392b" : "#287c55";
+  }
+
+  async function signUp() {
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!username || !email || password.length < 6) {
+      showMessage("Укажи ник, Email и пароль минимум из 6 символов.", true);
+      return;
+    }
+
+    document.getElementById("signupBtn").disabled = true;
+    showMessage("Создаём аккаунт...");
+
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { username },
+        emailRedirectTo: SITE_URL
+      }
+    });
+
+    document.getElementById("signupBtn").disabled = false;
+
+    if (error) {
+      showMessage(error.message, true);
+      return;
+    }
+
+    if (data.session) {
+      showMessage("Аккаунт создан! Ты вошёл в Belblox.");
+      await loadProfile(data.session.user);
+    } else {
+      showMessage("Регистрация почти готова! Проверь почту и подтверди Email.");
+    }
+  }
+
+  async function signIn() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!email || !password) {
+      showMessage("Введи Email и пароль.", true);
+      return;
+    }
+
+    document.getElementById("loginBtn").disabled = true;
+    showMessage("Выполняем вход...");
+
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    document.getElementById("loginBtn").disabled = false;
+
+    if (error) {
+      showMessage(error.message, true);
+      return;
+    }
+
+    await loadProfile(data.user);
+    showMessage("");
+  }
+
+  async function loadProfile(user) {
+    if (!user) return;
+
+    const { data, error } = await db
+      .from("profiles")
+      .select("username, role, coins")
+      .eq("id", user.id)
+      .single();
+
+    if (error) {
+      showMessage("Вход выполнен, но профиль не загрузился: " + error.message, true);
+      return;
+    }
+
+    document.getElementById("authPanel").classList.add("hidden");
+    document.getElementById("profilePanel").classList.remove("hidden");
+    document.getElementById("profileName").textContent = data.username;
+    document.getElementById("coins").textContent = data.coins;
+    document.getElementById("roleText").textContent =
+      data.role === "admin" ? "Администратор Belblox" : "Игрок Belblox";
+
+    document.getElementById("adminPanel").classList.toggle(
+      "hidden", data.role !== "admin"
+    );
+  }
+
+  async function signOut() {
+    const { error } = await db.auth.signOut();
+    if (error) {
+      alert(error.message);
+      return;
+    }
+    showLoggedOut();
+  }
+
+  function showLoggedOut() {
+    document.getElementById("authPanel").classList.remove("hidden");
+    document.getElementById("profilePanel").classList.add("hidden");
+    document.getElementById("adminPanel").classList.add("hidden");
+  }
+
+  function playGame(name) {
+    db.auth.getUser().then(({ data }) => {
+      if (!data.user) {
+        alert("Сначала зарегистрируйся или войди в аккаунт!");
+        showSection("account");
+      } else {
+        alert("Игра «" + name + "» скоро появится!");
+      }
+    });
+  }
+
+  // Проверяем, есть ли уже активный вход
+  db.auth.getSession().then(({ data }) => {
+    if (data.session) loadProfile(data.session.user);
+  });
+
+  // Следим за входом и выходом
+  db.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT") showLoggedOut();
+    if (event === "SIGNED_IN" && session) loadProfile(session.user);
+  });
+</script>
+</body>
+</html>
