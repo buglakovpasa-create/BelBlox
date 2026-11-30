@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,26 +9,32 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f7fb;color:#20283a;font-family:Arial,sans-serif}
-header{background:white;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 2px 12px #0001;position:sticky;top:0;z-index:10}
-.logo{font-size:25px;font-weight:900;color:#32b879;cursor:pointer}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-button{border:0;border-radius:11px;padding:10px 15px;background:#32b879;color:white;font-weight:bold;cursor:pointer;transition:.15s}
+header{background:white;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 2px 12px #0001;position:sticky;top:0;z-index:20}
+.logo{font-size:26px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,#d22730 0%,#d22730 58%,#009739 58%,#009739 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.5px;user-select:none}
+nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dropdown{position:relative;display:inline-block}
+.dropdown-menu{position:absolute;right:0;top:calc(100% + 6px);background:white;border-radius:14px;box-shadow:0 8px 24px #17213a1f;border:1px solid #e4eaf2;min-width:190px;padding:6px;display:flex;flex-direction:column;gap:4px;z-index:30}
+.dropdown-menu button{width:100%;text-align:left;background:transparent;color:#20283a;padding:9px 12px;border-radius:9px;font-weight:bold}
+.dropdown-menu button:hover{background:#f0f4f9}
+button{border:0;border-radius:11px;padding:10px 14px;background:#32b879;color:white;font-weight:bold;cursor:pointer;transition:.15s}
 button:hover{filter:brightness(.97)}
 button.secondary{background:#eaf0f6;color:#30394c}
 button.danger{background:#e74c3c;color:white}
 button.small{padding:7px 11px;font-size:13px;border-radius:9px}
 button:disabled{opacity:.5;cursor:not-allowed}
-main{max-width:1120px;margin:auto;padding:22px 16px}
-.hero{padding:34px;border-radius:22px;background:linear-gradient(120deg,#d9f9e9,#e4edff);margin-bottom:24px}
-.hero h1{font-size:clamp(28px,6vw,44px);margin:0 0 10px}
+main{max-width:1120px;margin:auto;padding:20px 16px}
+.hero{padding:28px;border-radius:22px;background:linear-gradient(120deg,#ffe8ea,#e5f8ee);margin-bottom:22px}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:0 0 8px}
+.section-title{margin:24px 0 12px;font-size:21px;display:flex;align-items:center;gap:8px}
 .muted{color:#7a8495;font-size:14px}
-.panel,.game{background:white;padding:20px;border-radius:17px;box-shadow:0 3px 15px #17213a0b;margin:15px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}
-.game img{width:100%;height:150px;object-fit:cover;border-radius:12px;background:#e9eff5}
-.thumb-placeholder{width:100%;height:150px;border-radius:12px;background:linear-gradient(135deg,#e8f8f0,#e8efff);display:grid;place-items:center;font-size:48px}
-input,textarea,select{width:100%;padding:11px 12px;border:1px solid #dce2eb;border-radius:10px;margin:6px 0 14px;font:inherit;background:white}
-textarea{min-height:88px;resize:vertical}
-label{font-weight:bold;font-size:14px;display:block}
+.panel,.game{background:white;padding:18px;border-radius:17px;box-shadow:0 3px 15px #17213a0b;margin:14px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.game{margin:0;display:flex;flex-direction:column;justify-content:space-between}
+.game img{width:100%;height:145px;object-fit:cover;border-radius:12px;background:#e9eff5}
+.thumb-placeholder{width:100%;height:145px;border-radius:12px;background:linear-gradient(135deg,#e8f8f0,#e8efff);display:grid;place-items:center;font-size:46px}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid #dce2eb;border-radius:10px;margin:5px 0 12px;font:inherit;background:white}
+textarea{min-height:84px;resize:vertical}
+label{font-weight:bold;font-size:13px;display:block;color:#2c3648}
 .hidden{display:none!important}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1}
@@ -45,183 +51,379 @@ label{font-weight:bold;font-size:14px;display:block}
 .badge-choice{padding:6px 11px;border-radius:999px;border:1px solid #d5dde8;background:#f8fafc;color:#2c3648;font-size:13px;font-weight:bold;cursor:pointer;user-select:none}
 .badge-choice.selected{background:#32b879;border-color:#32b879;color:white}
 .avatar-layout{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:20px;align-items:start}
-#avatar3dBox{width:100%;height:320px;border-radius:16px;overflow:hidden;border:2px solid #e1e7ef;background:linear-gradient(180deg,#eef6ff,#f7fbf9);position:relative;touch-action:none}
+#avatar3dBox{width:100%;height:340px;border-radius:16px;overflow:hidden;border:2px solid #e1e7ef;background:linear-gradient(180deg,#eef6ff,#f7fbf9);position:relative;touch-action:none}
 .avatar-hint{position:absolute;bottom:8px;left:10px;right:10px;text-align:center;font-size:12px;color:#5f6b7d;background:#ffffffcc;padding:4px 8px;border-radius:8px;pointer-events:none}
-.admin-item{border:1px solid #e8edf3;border-radius:14px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-.ban-box{background:#fff3f2;border:1px solid #f5c2be;color:#9b2c2c;padding:16px;border-radius:14px;margin:12px 0}
+.admin-item{border:1px solid #e8edf3;border-radius:14px;padding:13px;margin:9px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.ban-box{background:#fff3f2;border:1px solid #f5c2be;color:#9b2c2c;padding:14px;border-radius:14px;margin:12px 0}
+.game-modal{position:fixed;inset:0;background:#0f172ae6;z-index:100;display:flex;flex-direction:column}
+.game-modal-bar{background:#161e2e;color:white;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.game-modal iframe{flex:1;width:100%;border:0;background:white}
 footer{text-align:center;color:#8791a1;padding:30px}
+@media(max-width:820px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.avatar-layout{grid-template-columns:1fr}}
-@media(max-width:520px){header{padding:12px}.logo{font-size:21px}nav button{padding:8px 11px;font-size:12px}.hero{padding:22px}}
+@media(max-width:540px){.grid-3{grid-template-columns:1fr}header{padding:10px 12px}.logo{font-size:22px}nav button{padding:8px 10px;font-size:12px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo" onclick="showPage('games')">🟩 Belblox</div>
+  <div class="logo" onclick="showPage('home')">Belblox</div>
   <nav>
-    <button class="secondary" onclick="showPage('games')">Игры</button>
-    <button class="secondary" onclick="showPage('profile')">Профиль</button>
-    <button id="adminNav" class="hidden" onclick="showPage('admin')">Админ-панель</button>
-    <button id="accountNav" onclick="showPage('account')">Войти</button>
+    <button class="secondary" onclick="showPage('home')">Home</button>
+    <button class="secondary" onclick="showPage('top')">Top</button>
+    <button class="secondary" onclick="showPage('profile')">Profile</button>
+    <button class="secondary" onclick="showPage('chat')">Chat</button>
+    <div class="dropdown">
+      <button class="secondary" id="moreNavBtn" onclick="toggleMoreMenu(event)">More ▾</button>
+      <div id="moreMenu" class="dropdown-menu hidden">
+        <button onclick="openFromMore('profile')">👤 Profile</button>
+        <button onclick="openFromMore('chat')">💬 Messages</button>
+        <button id="moreCreateBtn" class="hidden" onclick="openFromMore('create')">🛠️ Create</button>
+        <button onclick="openFromMore('settings')">⚙️ Settings</button>
+        <button id="moreAdminBtn" class="hidden" onclick="openFromMore('admin')">🛡️ Admin Panel</button>
+      </div>
+    </div>
+    <button id="accountNav" onclick="showPage('account')">Sign In</button>
   </nav>
 </header>
 
 <main>
-  <!-- КАТАЛОГ ИГР -->
-  <section id="gamesPage">
+  <!-- HOME / GAMES -->
+  <section id="homePage">
     <div class="hero">
-      <h1>Добро пожаловать в Belblox!</h1>
-      <p>Открывай новые миры, настраивай своего 3D-персонажа и запускай HTML-игры прямо из каталога.</p>
-      <button onclick="scrollToGames()">Смотреть игры</button>
+      <h1>Welcome to Belblox!</h1>
+      <p>Discover worlds, customize your 3D avatar, and play HTML games directly in your browser.</p>
     </div>
-    <h2 id="catalogHeading">🎮 Игры Belblox</h2>
-    <div id="gamesList" class="grid"></div>
-    <p id="gamesMessage" class="muted">Загружаем игры...</p>
+
+    <h2 class="section-title">Recommended For You</h2>
+    <div id="recTopList" class="grid-3"></div>
+
+    <div id="continueSection" class="hidden">
+      <h2 class="section-title">Continue</h2>
+      <div id="continueList" class="grid-3"></div>
+    </div>
+
+    <h2 class="section-title">Recommended For You</h2>
+    <div id="recMoreList" class="grid-3"></div>
+    <p id="gamesMessage" class="muted">Loading games...</p>
   </section>
 
-  <!-- ПРОФИЛЬ И 3D-АВАТАР -->
+  <!-- TOP (COMING SOON) -->
+  <section id="topPage" class="hidden">
+    <div class="panel">
+      <h2>🏆 Top</h2>
+      <p class="muted">This feature is not available yet. Leaderboards and top charts are coming soon!</p>
+    </div>
+  </section>
+
+  <!-- CHAT / MESSAGES (COMING SOON) -->
+  <section id="chatPage" class="hidden">
+    <div class="panel">
+      <h2>💬 Chat & Messages</h2>
+      <p class="muted">This feature is not available yet. Player messaging is coming soon!</p>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settingsPage" class="hidden">
+    <h2>⚙️ Settings</h2>
+    <div class="panel">
+      <p class="muted">Manage your display name, 3D avatar appearance, or sign out of your Belblox account.</p>
+      <div class="row">
+        <button onclick="showPage('profile')">Edit 3D Avatar & Display Name</button>
+        <button class="secondary" onclick="showPage('account')">Account & Sign Out</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE & 3D AVATAR -->
   <section id="profilePage" class="hidden">
-    <h2>👤 Профиль игрока</h2>
+    <h2>👤 Player Profile</h2>
     <div id="profileInfo" class="panel">
-      <p>Войди в аккаунт, чтобы открыть профиль и 3D-аватар.</p>
-      <button onclick="showPage('account')">Войти</button>
+      <p>Sign in to view your profile and customize your 3D avatar.</p>
+      <button onclick="showPage('account')">Sign In</button>
     </div>
 
     <div id="skinEditor" class="panel hidden">
-      <h3>🧍 3D-аватар и редактор внешности</h3>
+      <h3>🧍 3D Avatar & Appearance Editor</h3>
       <div class="avatar-layout">
         <div>
           <div id="avatar3dBox">
-            <div class="avatar-hint">Тяни мышью или пальцем, чтобы крутить 3D-модель</div>
+            <div class="avatar-hint">Drag with mouse or finger to rotate 3D avatar</div>
           </div>
         </div>
         <div>
-          <label>Визуальный никнейм (отображается на сайте)</label>
-          <input id="displayNameInput" maxlength="28" placeholder="Например: Крутой_Блок">
+          <label>Visual Display Name</label>
+          <input id="displayNameInput" maxlength="28" placeholder="e.g. CoolBlox">
 
-          <label>Стиль головы / причёски</label>
-          <select id="headStyle">
-            <option value="block">Классический блок</option>
-            <option value="cap">Кепка Belblox</option>
-            <option value="spiky">Объёмная причёска</option>
+          <div class="row">
+            <div>
+              <label>Body Shape</label>
+              <select id="bodyShape">
+                <option value="blocky">Blocky (Square)</option>
+                <option value="rounded">Rounded</option>
+              </select>
+            </div>
+            <div>
+              <label>Hairstyle</label>
+              <select id="hairStyle">
+                <option value="none">None / Bald</option>
+                <option value="classic">Classic Crop</option>
+                <option value="spiky">Spiky Hair</option>
+                <option value="long">Long Hair</option>
+                <option value="mohawk">Mohawk</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Shirt Style</label>
+              <select id="shirtStyle">
+                <option value="plain">Plain T-Shirt</option>
+                <option value="striped">Striped T-Shirt</option>
+                <option value="belblox">Belblox Emblem Tee</option>
+              </select>
+            </div>
+            <div>
+              <label>Outerwear (Hoodie / Jacket)</label>
+              <select id="outerwear">
+                <option value="none">None</option>
+                <option value="hoodie">Hoodie</option>
+                <option value="jacket">Open Jacket</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Bottoms</label>
+              <select id="bottomType">
+                <option value="pants">Pants</option>
+                <option value="shorts">Shorts</option>
+              </select>
+            </div>
+            <div>
+              <label>Cap</label>
+              <select id="hasCap">
+                <option value="false">No Cap</option>
+                <option value="true">Wear Cap</option>
+              </select>
+            </div>
+          </div>
+
+          <label>Accessory</label>
+          <select id="accessory">
+            <option value="none">None</option>
+            <option value="glasses">Cool Glasses</option>
+            <option value="headphones">Headphones</option>
+            <option value="backpack">Backpack</option>
           </select>
 
           <div class="row">
             <div>
-              <label>Цвет кожи / тела</label>
+              <label>Skin Color</label>
               <input type="color" id="bodyColor" value="#f2c49b">
             </div>
             <div>
-              <label>Цвет волос / кепки</label>
+              <label>Hair / Cap Color</label>
               <input type="color" id="hairColor" value="#35251d">
             </div>
           </div>
 
           <div class="row">
             <div>
-              <label>Цвет футболки</label>
+              <label>Shirt Color</label>
               <input type="color" id="shirtColor" value="#32b879">
             </div>
             <div>
-              <label>Цвет штанов</label>
-              <input type="color" id="pantsColor" value="#2d5bd1">
+              <label>Outerwear Color</label>
+              <input type="color" id="outerColor" value="#1f2937">
             </div>
           </div>
 
-          <button id="saveAppearanceBtn" onclick="saveAppearance()">Сохранить внешность и ник</button>
+          <div class="row">
+            <div>
+              <label>Pants / Shorts Color</label>
+              <input type="color" id="pantsColor" value="#2d5bd1">
+            </div>
+            <div>
+              <label>Accessory Color</label>
+              <input type="color" id="accColor" value="#d22730">
+            </div>
+          </div>
+
+          <button id="saveAppearanceBtn" onclick="saveAppearance()">Save Appearance & Name</button>
           <p id="skinMessage" class="muted"></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- АККАУНТ -->
+  <!-- CREATE (FOR DEVELOPERS & STAFF) -->
+  <section id="createPage" class="hidden">
+    <h2>🛠️ Create — My Games</h2>
+    <div id="devNoAccessPanel" class="panel hidden">
+      <p class="muted">Only players with the <strong>Developer</strong> role (or higher) can publish games here.</p>
+    </div>
+
+    <div id="devCreateWrapper" class="hidden">
+      <div class="panel">
+        <h3 id="devFormHeading">➕ Publish New Game</h3>
+        <input type="hidden" id="devEditingGameId">
+
+        <label>Game Title</label>
+        <input id="devGameTitle" maxlength="80" placeholder="Game title">
+
+        <label>Game Description</label>
+        <textarea id="devGameDescription" maxlength="1200" placeholder="Describe your game..."></textarea>
+
+        <label>Game Badges</label>
+        <div id="devBadgePicker" class="badge-picker"></div>
+
+        <label>Visibility</label>
+        <select id="devGamePublished">
+          <option value="true">Published (Visible in Home)</option>
+          <option value="false">Draft (Hidden)</option>
+        </select>
+
+        <label id="devGameFileLabel">Game File (HTML, up to 500 MB)</label>
+        <input id="devGameFile" type="file" accept=".html,text/html">
+
+        <label id="devGameCoverLabel">Cover Image (PNG, JPG, WEBP, up to 10 MB)</label>
+        <input id="devGameCover" type="file" accept="image/png,image/jpeg,image/webp">
+
+        <div class="row">
+          <button id="devPublishBtn" onclick="saveGameFromEditor('dev')">Publish Game</button>
+          <button id="devCancelEditBtn" class="secondary hidden" type="button" onclick="resetEditorForm('dev')">Cancel Edit</button>
+        </div>
+        <p id="devUploadMessage" class="muted"></p>
+      </div>
+
+      <div class="panel">
+        <h3>📂 Your Created Games</h3>
+        <div id="devMyGamesList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT -->
   <section id="accountPage" class="hidden">
-    <h2>🔐 Аккаунт Belblox</h2>
+    <h2>🔐 Belblox Account</h2>
     <div id="authFormPanel" class="panel">
-      <label>Логин / никнейм (для регистрации)</label>
+      <label>Username (for Sign Up)</label>
       <input id="username" maxlength="20" placeholder="Player123">
       <label>Email</label>
       <input id="email" type="email" placeholder="you@example.com">
-      <label>Пароль</label>
-      <input id="password" type="password" placeholder="Минимум 6 символов">
+      <label>Password</label>
+      <input id="password" type="password" placeholder="At least 6 characters">
       <div class="row">
-        <button onclick="signUp()">Регистрация</button>
-        <button class="secondary" onclick="signIn()">Войти</button>
+        <button onclick="signUp()">Sign Up</button>
+        <button class="secondary" onclick="signIn()">Sign In</button>
       </div>
       <p id="authMessage"></p>
     </div>
 
     <div id="loggedPanel" class="panel hidden">
-      <h3>Ты вошёл в Belblox!</h3>
+      <h3>Signed in to Belblox</h3>
       <p id="loggedName"></p>
       <div id="userBanNotice" class="ban-box hidden"></div>
-      <button class="secondary" onclick="signOut()">Выйти</button>
+      <button class="secondary" onclick="signOut()">Sign Out</button>
     </div>
   </section>
 
-  <!-- АДМИН-ПАНЕЛЬ С ПОДКАТЕГОРИЯМИ -->
+  <!-- ADMIN PANEL -->
   <section id="adminPage" class="hidden">
-    <h2>🛠️ Админ-панель Belblox</h2>
+    <h2>🛡️ Admin Panel</h2>
 
     <div class="tabs">
-      <button id="tabGamesBtn" class="tab-btn active" onclick="switchAdminTab('games')">🎮 Создание и управление играми</button>
-      <button id="tabBansBtn" class="tab-btn secondary" onclick="switchAdminTab('bans')">🚫 Баны аккаунтов</button>
+      <button id="tabCreateBtn" class="tab-btn active" onclick="switchAdminTab('create')">🎮 Create (All Games)</button>
+      <button id="tabBansBtn" class="tab-btn secondary" onclick="switchAdminTab('bans')">🚫 Account Bans</button>
+      <button id="tabCreatorBtn" class="tab-btn secondary hidden" onclick="switchAdminTab('creator')">👑 Creator Studio</button>
     </div>
 
-    <!-- ПОДКАТЕГОРИЯ 1: ИГРЫ -->
-    <div id="adminGamesTab">
+    <!-- ADMIN TAB 1: CREATE (ALL GAMES) -->
+    <div id="adminCreateTab">
       <div class="panel">
-        <h3 id="gameFormHeading">➕ Добавить новую игру</h3>
-        <input type="hidden" id="editingGameId">
+        <h3 id="admFormHeading">➕ Add / Edit Any Game</h3>
+        <input type="hidden" id="admEditingGameId">
 
-        <label>Название игры</label>
-        <input id="gameTitle" maxlength="80" placeholder="Название игры">
+        <label>Game Title</label>
+        <input id="admGameTitle" maxlength="80" placeholder="Game title">
 
-        <label>Описание игры</label>
-        <textarea id="gameDescription" maxlength="1200" placeholder="Расскажи об игре..."></textarea>
+        <label>Game Description</label>
+        <textarea id="admGameDescription" maxlength="1200" placeholder="Describe the game..."></textarea>
 
-        <label>Значки игры</label>
-        <div id="gameBadgePicker" class="badge-picker"></div>
+        <label>Game Badges</label>
+        <div id="admBadgePicker" class="badge-picker"></div>
 
-        <label>Статус</label>
-        <select id="gamePublished">
-          <option value="true">Опубликована (видна в каталоге)</option>
-          <option value="false">Черновик (скрыта от игроков)</option>
+        <label>Visibility</label>
+        <select id="admGamePublished">
+          <option value="true">Published (Visible in Home)</option>
+          <option value="false">Draft (Hidden)</option>
         </select>
 
-        <label id="gameFileLabel">Файл игры (HTML, до 500 МБ)</label>
-        <input id="gameFile" type="file" accept=".html,text/html">
+        <label id="admGameFileLabel">Game File (HTML, up to 500 MB)</label>
+        <input id="admGameFile" type="file" accept=".html,text/html">
 
-        <label id="gameCoverLabel">Обложка игры (PNG, JPG, WEBP, до 10 МБ)</label>
-        <input id="gameCover" type="file" accept="image/png,image/jpeg,image/webp">
+        <label id="admGameCoverLabel">Cover Image (PNG, JPG, WEBP, up to 10 MB)</label>
+        <input id="admGameCover" type="file" accept="image/png,image/jpeg,image/webp">
 
         <div class="row">
-          <button id="publishButton" onclick="saveGame()">Опубликовать игру</button>
-          <button id="cancelEditBtn" class="secondary hidden" type="button" onclick="resetGameForm()">Отменить редактирование</button>
+          <button id="admPublishBtn" onclick="saveGameFromEditor('adm')">Publish Game</button>
+          <button id="admCancelEditBtn" class="secondary hidden" type="button" onclick="resetEditorForm('adm')">Cancel Edit</button>
         </div>
-        <p id="uploadMessage" class="muted"></p>
+        <p id="admUploadMessage" class="muted"></p>
       </div>
 
       <div class="panel">
-        <h3>📚 Каталог игр (редактирование и удаление)</h3>
-        <div id="adminGames"></div>
+        <h3>📚 All Platform Games (Edit & Delete)</h3>
+        <div id="adminAllGamesList"></div>
       </div>
     </div>
 
-    <!-- ПОДКАТЕГОРИЯ 2: БАНЫ АККАУНТОВ -->
+    <!-- ADMIN TAB 2: ACCOUNT BANS -->
     <div id="adminBansTab" class="hidden">
       <div class="panel">
-        <h3>🚫 Управление банами аккаунтов</h3>
-        <p class="muted">Найди игрока по логину, визуальному нику или ID и заблокируй / разблокируй аккаунт.</p>
+        <h3>🚫 Ban Management</h3>
         <div class="row">
-          <input id="banSearchInput" placeholder="Поиск по нику или ID..." oninput="renderAdminUsers()">
-          <button class="secondary small" onclick="loadAdminUsers()">Обновить список</button>
+          <input id="banSearchInput" placeholder="Search player by username, display name, or ID..." oninput="renderBanLists()">
+          <button class="secondary small" onclick="loadAdminUsers()">Refresh</button>
         </div>
-        <div id="adminUsersList">Загрузка списка игроков...</div>
+
+        <h4>🔴 Banned Accounts (Unban)</h4>
+        <div id="bannedUsersList">Loading...</div>
+
+        <h4 style="margin-top:20px">🟢 Active Players (Ban)</h4>
+        <div id="activeUsersList">Loading...</div>
+      </div>
+    </div>
+
+    <!-- ADMIN TAB 3: CREATOR ONLY -->
+    <div id="adminCreatorTab" class="hidden">
+      <div class="panel">
+        <h3>👑 Creator Controls — Roles & Donate Currency</h3>
+        <p class="muted">Exclusive to the Creator role: assign or revoke <strong>Admin</strong>, <strong>Head Admin</strong>, <strong>Developer</strong>, or <strong>User</strong> roles, and grant any amount of donate currency.</p>
+        <div class="row">
+          <input id="creatorSearchInput" placeholder="Search player by username, display name, or ID..." oninput="renderCreatorUsers()">
+          <button class="secondary small" onclick="loadAdminUsers()">Refresh</button>
+        </div>
+        <div id="creatorUsersList">Loading...</div>
       </div>
     </div>
   </section>
 </main>
+
+<!-- IN-APP GAME PLAYER MODAL -->
+<div id="gamePlayerModal" class="game-modal hidden">
+  <div class="game-modal-bar">
+    <strong id="gameModalTitle">Belblox Player</strong>
+    <div class="row" style="flex:0 0 auto">
+      <a id="gameModalExternal" href="#" target="_blank" rel="noopener" style="color:#7ee2b8;font-size:13px;font-weight:bold;text-decoration:none">Open in New Tab ↗</a>
+      <button class="danger small" onclick="closeGameModal()">Close ✕</button>
+    </div>
+  </div>
+  <iframe id="gameModalFrame" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-popups"></iframe>
+</div>
 
 <footer>© 2026 Belblox</footer>
 
@@ -230,51 +432,83 @@ const SUPABASE_URL = "https://scnycbinpibhmtnfiwrj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_aSF1eD6PDwQIokylJ5t2xA_8jDDf6y4";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const BUCKET = "game-assets";
-const MAX_GAME_BYTES = 500 * 1024 * 1024; // 500 МБ
-const MAX_COVER_BYTES = 10 * 1024 * 1024; // 10 МБ
+const MAX_GAME_BYTES = 500 * 1024 * 1024;
+const MAX_COVER_BYTES = 10 * 1024 * 1024;
+const CREATOR_EMAIL = "buglakovpasa093@gmail.com";
 
 const AVAILABLE_BADGES = [
-  { id: "new", label: "Новинка", cls: "" },
-  { id: "hot", label: "Хит", cls: "hot" },
-  { id: "exclusive", label: "Эксклюзив", cls: "exclusive" },
-  { id: "beta", label: "Бета", cls: "beta" },
-  { id: "horror", label: "Хоррор", cls: "horror" },
-  { id: "sim", label: "Симулятор", cls: "sim" }
+  { id: "new", label: "New", cls: "" },
+  { id: "hot", label: "Hot", cls: "hot" },
+  { id: "exclusive", label: "Exclusive", cls: "exclusive" },
+  { id: "beta", label: "Beta", cls: "beta" },
+  { id: "horror", label: "Horror", cls: "horror" },
+  { id: "sim", label: "Simulator", cls: "sim" }
 ];
 
 let currentUser = null;
 let currentProfile = null;
-let selectedBadges = new Set();
+let allPublishedGames = [];
 let adminGamesCache = [];
 let adminUsersCache = [];
+let devSelectedBadges = new Set();
+let admSelectedBadges = new Set();
 
 let savedSkin = {
-  headStyle: "block",
+  bodyShape: "blocky",
+  hairStyle: "classic",
+  shirtStyle: "plain",
+  outerwear: "none",
+  bottomType: "pants",
+  hasCap: false,
+  accessory: "none",
   body: "#f2c49b",
   hair: "#35251d",
   shirt: "#32b879",
-  pants: "#2d5bd1"
+  outer: "#1f2937",
+  pants: "#2d5bd1",
+  acc: "#d22730"
 };
 
-// --- 3D АВАТАР (THREE.JS) ---
+// --- ROLE HELPERS ---
+function getEffectiveRole(profile, user) {
+  if (user && user.email && user.email.toLowerCase() === CREATOR_EMAIL) return "creator";
+  return (profile && profile.role) || "user";
+}
+
+function isCreatorRole() {
+  return getEffectiveRole(currentProfile, currentUser) === "creator";
+}
+
+function isAdminTier() {
+  const r = getEffectiveRole(currentProfile, currentUser);
+  return r === "admin" || r === "head_admin" || r === "creator";
+}
+
+function isDeveloperTier() {
+  const r = getEffectiveRole(currentProfile, currentUser);
+  return r === "developer" || isAdminTier();
+}
+
+function formatRoleLabel(role) {
+  const labels = {
+    creator: "Creator",
+    head_admin: "Head Admin",
+    admin: "Admin",
+    developer: "Developer",
+    user: "Player"
+  };
+  return labels[role] || role || "Player";
+}
+
+// --- 3D AVATAR (THREE.JS) ---
 let avatar3D = {
   scene: null,
   camera: null,
   renderer: null,
   root: null,
-  headMesh: null,
-  hairMesh: null,
-  capMesh: null,
-  spikyMesh: null,
-  torsoMesh: null,
+  partsGroup: null,
   leftArm: null,
   rightArm: null,
-  leftLeg: null,
-  rightLeg: null,
-  bodyMat: null,
-  hairMat: null,
-  shirtMat: null,
-  pantsMat: null,
   dragging: false,
   prevX: 0,
   targetRotY: 0.4,
@@ -283,211 +517,329 @@ let avatar3D = {
 
 function init3DAvatar() {
   const box = document.getElementById("avatar3dBox");
-  if (!box || !window.THREE || avatar3D.renderer) return;
+  if (!box || !window.THREE) return;
 
-  const w = box.clientWidth || 300;
-  const h = box.clientHeight || 320;
+  if (!avatar3D.renderer) {
+    const w = box.clientWidth || 300;
+    const h = box.clientHeight || 340;
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-  camera.position.set(0, 1.55, 4.4);
-  camera.lookAt(0, 1.25, 0);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+    camera.position.set(0, 1.55, 4.55);
+    camera.lookAt(0, 1.25, 0);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(w, h);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  box.prepend(renderer.domElement);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(w, h);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    box.prepend(renderer.domElement);
 
-  const ambient = new THREE.AmbientLight(0xffffff, 1.15);
-  scene.add(ambient);
+    scene.add(new THREE.AmbientLight(0xffffff, 1.15));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.25);
+    dirLight.position.set(3, 5, 4);
+    scene.add(dirLight);
 
-  const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
-  dirLight.position.set(3, 5, 4);
-  scene.add(dirLight);
+    const root = new THREE.Group();
+    root.position.y = -0.25;
+    scene.add(root);
 
-  const root = new THREE.Group();
-  root.position.y = -0.25;
-  scene.add(root);
+    const partsGroup = new THREE.Group();
+    root.add(partsGroup);
 
-  const bodyMat = new THREE.MeshStandardMaterial({ color: savedSkin.body, roughness: 0.55 });
-  const hairMat = new THREE.MeshStandardMaterial({ color: savedSkin.hair, roughness: 0.65 });
-  const shirtMat = new THREE.MeshStandardMaterial({ color: savedSkin.shirt, roughness: 0.5 });
-  const pantsMat = new THREE.MeshStandardMaterial({ color: savedSkin.pants, roughness: 0.55 });
-  const eyeMat = new THREE.MeshStandardMaterial({ color: 0x1b2230, roughness: 0.3 });
+    avatar3D.scene = scene;
+    avatar3D.camera = camera;
+    avatar3D.renderer = renderer;
+    avatar3D.root = root;
+    avatar3D.partsGroup = partsGroup;
 
-  const headMesh = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.86, 0.86), bodyMat);
-  headMesh.position.set(0, 2.28, 0);
-  root.add(headMesh);
+    const el = renderer.domElement;
+    el.addEventListener("pointerdown", function(e) {
+      avatar3D.dragging = true;
+      avatar3D.prevX = e.clientX;
+    });
+    window.addEventListener("pointerup", function() {
+      avatar3D.dragging = false;
+    });
+    window.addEventListener("pointermove", function(e) {
+      if (!avatar3D.dragging) return;
+      const dx = e.clientX - avatar3D.prevX;
+      avatar3D.prevX = e.clientX;
+      avatar3D.targetRotY += dx * 0.012;
+    });
 
-  const leftEye = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.14, 0.06), eyeMat);
-  leftEye.position.set(-0.18, 2.32, 0.44);
-  const rightEye = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.14, 0.06), eyeMat);
-  rightEye.position.set(0.18, 2.32, 0.44);
-  root.add(leftEye, rightEye);
+    window.addEventListener("resize", function() {
+      if (!avatar3D.renderer || !avatar3D.camera) return;
+      const nw = box.clientWidth || 300;
+      const nh = box.clientHeight || 340;
+      avatar3D.camera.aspect = nw / nh;
+      avatar3D.camera.updateProjectionMatrix();
+      avatar3D.renderer.setSize(nw, nh);
+    });
 
-  const hairMesh = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.24, 0.9), hairMat);
-  hairMesh.position.set(0, 2.76, -0.02);
-
-  const capMesh = new THREE.Group();
-  capMesh.position.set(0, 2.75, 0);
-  const capTop = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.26, 0.92), hairMat);
-  const capVisor = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.09, 0.45), hairMat);
-  capVisor.position.set(0, -0.06, 0.6);
-  capMesh.add(capTop, capVisor);
-
-  const spikyMesh = new THREE.Group();
-  spikyMesh.position.set(0, 2.78, 0);
-  for (let i = -1; i <= 1; i++) {
-    for (let j = -1; j <= 1; j++) {
-      const spike = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.36, 5), hairMat);
-      spike.position.set(i * 0.26, 0.18, j * 0.26);
-      spikyMesh.add(spike);
-    }
+    const animate = function(t = 0) {
+      avatar3D.animId = requestAnimationFrame(animate);
+      if (!avatar3D.dragging) avatar3D.targetRotY += 0.0035;
+      if (avatar3D.root) {
+        avatar3D.root.rotation.y += (avatar3D.targetRotY - avatar3D.root.rotation.y) * 0.14;
+        const sway = Math.sin(t * 0.0022) * 0.05;
+        if (avatar3D.leftArm) avatar3D.leftArm.rotation.x = sway;
+        if (avatar3D.rightArm) avatar3D.rightArm.rotation.x = -sway;
+      }
+      avatar3D.renderer.render(avatar3D.scene, avatar3D.camera);
+    };
+    animate();
   }
-  root.add(hairMesh, capMesh, spikyMesh);
 
-  const torsoMesh = new THREE.Mesh(new THREE.BoxGeometry(0.96, 1.05, 0.52), shirtMat);
-  torsoMesh.position.set(0, 1.32, 0);
-  root.add(torsoMesh);
-
-  const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.36, 1.02, 0.36), bodyMat);
-  leftArm.position.set(-0.7, 1.33, 0);
-  const rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.36, 1.02, 0.36), bodyMat);
-  rightArm.position.set(0.7, 1.33, 0);
-  root.add(leftArm, rightArm);
-
-  const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.85, 0.44), pantsMat);
-  leftLeg.position.set(-0.24, 0.38, 0);
-  const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.85, 0.44), pantsMat);
-  rightLeg.position.set(0.24, 0.38, 0);
-  root.add(leftLeg, rightLeg);
-
-  avatar3D.scene = scene;
-  avatar3D.camera = camera;
-  avatar3D.renderer = renderer;
-  avatar3D.root = root;
-  avatar3D.headMesh = headMesh;
-  avatar3D.hairMesh = hairMesh;
-  avatar3D.capMesh = capMesh;
-  avatar3D.spikyMesh = spikyMesh;
-  avatar3D.torsoMesh = torsoMesh;
-  avatar3D.leftArm = leftArm;
-  avatar3D.rightArm = rightArm;
-  avatar3D.leftLeg = leftLeg;
-  avatar3D.rightLeg = rightLeg;
-  avatar3D.bodyMat = bodyMat;
-  avatar3D.hairMat = hairMat;
-  avatar3D.shirtMat = shirtMat;
-  avatar3D.pantsMat = pantsMat;
-
-  const el = renderer.domElement;
-  el.addEventListener("pointerdown", function(e) {
-    avatar3D.dragging = true;
-    avatar3D.prevX = e.clientX;
-  });
-  window.addEventListener("pointerup", function() {
-    avatar3D.dragging = false;
-  });
-  window.addEventListener("pointermove", function(e) {
-    if (!avatar3D.dragging) return;
-    const dx = e.clientX - avatar3D.prevX;
-    avatar3D.prevX = e.clientX;
-    avatar3D.targetRotY += dx * 0.012;
-  });
-
-  window.addEventListener("resize", function() {
-    if (!avatar3D.renderer || !avatar3D.camera) return;
-    const nw = box.clientWidth || 300;
-    const nh = box.clientHeight || 320;
-    avatar3D.camera.aspect = nw / nh;
-    avatar3D.camera.updateProjectionMatrix();
-    avatar3D.renderer.setSize(nw, nh);
-  });
-
-  apply3DSkinVisuals();
-
-  const animate = function(t = 0) {
-    avatar3D.animId = requestAnimationFrame(animate);
-    if (!avatar3D.dragging) {
-      avatar3D.targetRotY += 0.0035;
-    }
-    if (avatar3D.root) {
-      avatar3D.root.rotation.y += (avatar3D.targetRotY - avatar3D.root.rotation.y) * 0.14;
-      const sway = Math.sin(t * 0.0022) * 0.05;
-      if (avatar3D.leftArm) avatar3D.leftArm.rotation.x = sway;
-      if (avatar3D.rightArm) avatar3D.rightArm.rotation.x = -sway;
-    }
-    avatar3D.renderer.render(avatar3D.scene, avatar3D.camera);
-  };
-  animate();
+  rebuild3DAvatarMesh();
 }
 
 function getCurrentSkinFromInputs() {
-  const headEl = document.getElementById("headStyle");
-  const bodyEl = document.getElementById("bodyColor");
-  const hairEl = document.getElementById("hairColor");
-  const shirtEl = document.getElementById("shirtColor");
-  const pantsEl = document.getElementById("pantsColor");
   return {
-    headStyle: headEl ? headEl.value : "block",
-    body: bodyEl ? bodyEl.value : "#f2c49b",
-    hair: hairEl ? hairEl.value : "#35251d",
-    shirt: shirtEl ? shirtEl.value : "#32b879",
-    pants: pantsEl ? pantsEl.value : "#2d5bd1"
+    bodyShape: document.getElementById("bodyShape")?.value || "blocky",
+    hairStyle: document.getElementById("hairStyle")?.value || "classic",
+    shirtStyle: document.getElementById("shirtStyle")?.value || "plain",
+    outerwear: document.getElementById("outerwear")?.value || "none",
+    bottomType: document.getElementById("bottomType")?.value || "pants",
+    hasCap: document.getElementById("hasCap")?.value === "true",
+    accessory: document.getElementById("accessory")?.value || "none",
+    body: document.getElementById("bodyColor")?.value || "#f2c49b",
+    hair: document.getElementById("hairColor")?.value || "#35251d",
+    shirt: document.getElementById("shirtColor")?.value || "#32b879",
+    outer: document.getElementById("outerColor")?.value || "#1f2937",
+    pants: document.getElementById("pantsColor")?.value || "#2d5bd1",
+    acc: document.getElementById("accColor")?.value || "#d22730"
   };
 }
 
-function apply3DSkinVisuals() {
-  const s = getCurrentSkinFromInputs();
-  if (!avatar3D.renderer) return;
-  avatar3D.bodyMat.color.set(s.body);
-  avatar3D.hairMat.color.set(s.hair);
-  avatar3D.shirtMat.color.set(s.shirt);
-  avatar3D.pantsMat.color.set(s.pants);
+function rebuild3DAvatarMesh() {
+  if (!avatar3D.partsGroup || !window.THREE) return;
+  const g = avatar3D.partsGroup;
+  while (g.children.length) g.remove(g.children[0]);
 
-  avatar3D.hairMesh.visible = s.headStyle === "block";
-  avatar3D.capMesh.visible = s.headStyle === "cap";
-  avatar3D.spikyMesh.visible = s.headStyle === "spiky";
+  const s = getCurrentSkinFromInputs();
+  const rounded = s.bodyShape === "rounded";
+
+  const skinMat = new THREE.MeshStandardMaterial({ color: s.body, roughness: 0.55 });
+  const hairMat = new THREE.MeshStandardMaterial({ color: s.hair, roughness: 0.65 });
+  const shirtMat = new THREE.MeshStandardMaterial({ color: s.shirt, roughness: 0.5 });
+  const outerMat = new THREE.MeshStandardMaterial({ color: s.outer, roughness: 0.55 });
+  const pantsMat = new THREE.MeshStandardMaterial({ color: s.pants, roughness: 0.55 });
+  const accMat = new THREE.MeshStandardMaterial({ color: s.acc, roughness: 0.35 });
+  const eyeMat = new THREE.MeshStandardMaterial({ color: 0x1b2230, roughness: 0.3 });
+  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
+
+  // Head
+  const headGeo = rounded
+    ? new THREE.SphereGeometry(0.47, 24, 20)
+    : new THREE.BoxGeometry(0.86, 0.86, 0.86);
+  const head = new THREE.Mesh(headGeo, skinMat);
+  head.position.set(0, 2.28, 0);
+  g.add(head);
+
+  // Eyes
+  const eyeZ = rounded ? 0.44 : 0.44;
+  const leftEye = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.13, 0.06), eyeMat);
+  leftEye.position.set(-0.17, 2.32, eyeZ);
+  const rightEye = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.13, 0.06), eyeMat);
+  rightEye.position.set(0.17, 2.32, eyeZ);
+  g.add(leftEye, rightEye);
+
+  // Hairstyles
+  if (s.hairStyle === "classic") {
+    const hGeo = rounded ? new THREE.SphereGeometry(0.49, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.48) : new THREE.BoxGeometry(0.9, 0.24, 0.9);
+    const hair = new THREE.Mesh(hGeo, hairMat);
+    hair.position.set(0, rounded ? 2.32 : 2.75, -0.01);
+    g.add(hair);
+  } else if (s.hairStyle === "spiky") {
+    for (let i = -1; i <= 1; i++) {
+      for (let j = -1; j <= 1; j++) {
+        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.36, 5), hairMat);
+        spike.position.set(i * 0.24, 2.86, j * 0.24);
+        g.add(spike);
+      }
+    }
+  } else if (s.hairStyle === "long") {
+    const top = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.22, 0.92), hairMat);
+    top.position.set(0, 2.75, 0);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.95, 0.24), hairMat);
+    back.position.set(0, 2.28, -0.38);
+    g.add(top, back);
+  } else if (s.hairStyle === "mohawk") {
+    for (let z = -0.3; z <= 0.31; z += 0.2) {
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.36, 0.18), hairMat);
+      fin.position.set(0, 2.86, z);
+      g.add(fin);
+    }
+  }
+
+  // Cap
+  if (s.hasCap) {
+    const capGroup = new THREE.Group();
+    capGroup.position.set(0, 2.76, 0);
+    const capTop = new THREE.Mesh(
+      rounded ? new THREE.CylinderGeometry(0.46, 0.48, 0.22, 20) : new THREE.BoxGeometry(0.92, 0.22, 0.92),
+      hairMat
+    );
+    const visor = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.08, 0.46), hairMat);
+    visor.position.set(0, -0.06, 0.58);
+    capGroup.add(capTop, visor);
+    g.add(capGroup);
+  }
+
+  // Torso & Shirt
+  const torsoGeo = rounded
+    ? new THREE.CylinderGeometry(0.48, 0.46, 1.05, 20)
+    : new THREE.BoxGeometry(0.96, 1.05, 0.52);
+  const torso = new THREE.Mesh(torsoGeo, shirtMat);
+  torso.position.set(0, 1.32, 0);
+  g.add(torso);
+
+  if (s.shirtStyle === "striped") {
+    const stripe = new THREE.Mesh(
+      rounded ? new THREE.CylinderGeometry(0.49, 0.49, 0.22, 20) : new THREE.BoxGeometry(0.98, 0.22, 0.54),
+      whiteMat
+    );
+    stripe.position.set(0, 1.35, 0);
+    g.add(stripe);
+  } else if (s.shirtStyle === "belblox") {
+    const emblem = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 0.05), accMat);
+    emblem.position.set(0, 1.42, rounded ? 0.47 : 0.27);
+    g.add(emblem);
+  }
+
+  // Outerwear (Hoodie or Open Jacket)
+  if (s.outerwear === "hoodie") {
+    const hoodie = new THREE.Mesh(
+      rounded ? new THREE.CylinderGeometry(0.51, 0.5, 1.06, 20) : new THREE.BoxGeometry(1.02, 1.06, 0.58),
+      outerMat
+    );
+    hoodie.position.set(0, 1.32, 0);
+    const hood = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.34, 0.26), outerMat);
+    hood.position.set(0, 1.76, -0.34);
+    g.add(hoodie, hood);
+  } else if (s.outerwear === "jacket") {
+    const leftPanel = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.06, 0.6), outerMat);
+    leftPanel.position.set(-0.35, 1.32, 0);
+    const rightPanel = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.06, 0.6), outerMat);
+    rightPanel.position.set(0.35, 1.32, 0);
+    const backPanel = new THREE.Mesh(new THREE.BoxGeometry(1.02, 1.06, 0.16), outerMat);
+    backPanel.position.set(0, 1.32, -0.22);
+    g.add(leftPanel, rightPanel, backPanel);
+  }
+
+  // Arms (with sleeves if outerwear)
+  const armMat = s.outerwear !== "none" ? outerMat : skinMat;
+  const armGeo = rounded ? new THREE.CylinderGeometry(0.17, 0.16, 1.0, 16) : new THREE.BoxGeometry(0.36, 1.02, 0.36);
+  const leftArm = new THREE.Mesh(armGeo, armMat);
+  leftArm.position.set(-0.7, 1.33, 0);
+  const rightArm = new THREE.Mesh(armGeo, armMat);
+  rightArm.position.set(0.7, 1.33, 0);
+  g.add(leftArm, rightArm);
+  avatar3D.leftArm = leftArm;
+  avatar3D.rightArm = rightArm;
+
+  // Bottoms: Pants vs Shorts
+  if (s.bottomType === "shorts") {
+    const shortGeo = rounded ? new THREE.CylinderGeometry(0.21, 0.21, 0.44, 16) : new THREE.BoxGeometry(0.42, 0.44, 0.44);
+    const legGeo = rounded ? new THREE.CylinderGeometry(0.18, 0.17, 0.42, 16) : new THREE.BoxGeometry(0.38, 0.42, 0.4);
+    const lShort = new THREE.Mesh(shortGeo, pantsMat);
+    lShort.position.set(-0.24, 0.58, 0);
+    const rShort = new THREE.Mesh(shortGeo, pantsMat);
+    rShort.position.set(0.24, 0.58, 0);
+    const lSkin = new THREE.Mesh(legGeo, skinMat);
+    lSkin.position.set(-0.24, 0.17, 0);
+    const rSkin = new THREE.Mesh(legGeo, skinMat);
+    rSkin.position.set(0.24, 0.17, 0);
+    g.add(lShort, rShort, lSkin, rSkin);
+  } else {
+    const legGeo = rounded ? new THREE.CylinderGeometry(0.2, 0.19, 0.85, 16) : new THREE.BoxGeometry(0.42, 0.85, 0.44);
+    const lLeg = new THREE.Mesh(legGeo, pantsMat);
+    lLeg.position.set(-0.24, 0.38, 0);
+    const rLeg = new THREE.Mesh(legGeo, pantsMat);
+    rLeg.position.set(0.24, 0.38, 0);
+    g.add(lLeg, rLeg);
+  }
+
+  // Accessories
+  if (s.accessory === "glasses") {
+    const frameL = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, 0.08), accMat);
+    frameL.position.set(-0.18, 2.32, 0.46);
+    const frameR = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, 0.08), accMat);
+    frameR.position.set(0.18, 2.32, 0.46);
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.05, 0.08), accMat);
+    bridge.position.set(0, 2.34, 0.46);
+    g.add(frameL, frameR, bridge);
+  } else if (s.accessory === "headphones") {
+    const band = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.1, 0.16), accMat);
+    band.position.set(0, 2.78, 0);
+    const earL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.34, 0.32), accMat);
+    earL.position.set(-0.5, 2.3, 0);
+    const earR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.34, 0.32), accMat);
+    earR.position.set(0.5, 2.3, 0);
+    g.add(band, earL, earR);
+  } else if (s.accessory === "backpack") {
+    const pack = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.78, 0.32), accMat);
+    pack.position.set(0, 1.34, -0.42);
+    g.add(pack);
+  }
 }
 
-["headStyle", "bodyColor", "hairColor", "shirtColor", "pantsColor"].forEach(function(id) {
-  const node = document.getElementById(id);
-  if (node) {
-    node.addEventListener("input", apply3DSkinVisuals);
-    node.addEventListener("change", apply3DSkinVisuals);
+["bodyShape", "hairStyle", "shirtStyle", "outerwear", "bottomType", "hasCap", "accessory", "bodyColor", "hairColor", "shirtColor", "outerColor", "pantsColor", "accColor"].forEach(function(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.addEventListener("input", rebuild3DAvatarMesh);
+    el.addEventListener("change", rebuild3DAvatarMesh);
   }
 });
 
-// --- НАВИГАЦИЯ И СООБЩЕНИЯ ---
+// --- NAVIGATION & MORE DROPDOWN ---
+function toggleMoreMenu(e) {
+  if (e) e.stopPropagation();
+  document.getElementById("moreMenu").classList.toggle("hidden");
+}
+
+window.addEventListener("click", function() {
+  document.getElementById("moreMenu")?.classList.add("hidden");
+});
+
+function openFromMore(page) {
+  document.getElementById("moreMenu").classList.add("hidden");
+  showPage(page);
+}
+
 function showPage(name) {
-  ["gamesPage", "profilePage", "accountPage", "adminPage"].forEach(function(id) {
-    const sec = document.getElementById(id);
-    if (sec) sec.classList.add("hidden");
+  const pages = ["homePage", "topPage", "chatPage", "settingsPage", "profilePage", "createPage", "accountPage", "adminPage"];
+  pages.forEach(function(id) {
+    document.getElementById(id)?.classList.add("hidden");
   });
+
   const map = {
-    games: "gamesPage",
+    home: "homePage",
+    top: "topPage",
+    chat: "chatPage",
+    settings: "settingsPage",
     profile: "profilePage",
+    create: "createPage",
     account: "accountPage",
     admin: "adminPage"
   };
-  const target = map[name] || "gamesPage";
-  const targetEl = document.getElementById(target);
-  if (targetEl) targetEl.classList.remove("hidden");
 
+  const target = map[name] || "homePage";
+  document.getElementById(target)?.classList.remove("hidden");
+
+  if (name === "home") {
+    renderHomeCatalog();
+  }
   if (name === "profile") {
     setTimeout(init3DAvatar, 30);
   }
-  if (name === "admin" && currentProfile && currentProfile.role === "admin") {
+  if (name === "create") {
+    setupCreatePage();
+  }
+  if (name === "admin" && isAdminTier()) {
     loadAdminGames();
     loadAdminUsers();
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function scrollToGames() {
-  showPage("games");
-  const heading = document.getElementById("catalogHeading");
-  if (heading) heading.scrollIntoView({ behavior: "smooth" });
 }
 
 function message(id, text, error = false) {
@@ -498,27 +850,27 @@ function message(id, text, error = false) {
 }
 
 function getDisplayName(profile) {
-  if (!profile) return "Игрок";
+  if (!profile) return "Player";
   if (profile.display_name && String(profile.display_name).trim()) {
     return String(profile.display_name).trim();
   }
-  return profile.username || "Игрок";
+  return profile.username || "Player";
 }
 
 function isUserBanned() {
   return Boolean(currentProfile && currentProfile.is_banned);
 }
 
-// --- АВТОРИЗАЦИЯ И ПРОФИЛЬ ---
+// --- AUTH & PROFILE ---
 async function signUp() {
   const username = document.getElementById("username").value.trim();
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   if (!username || !email || password.length < 6) {
-    message("authMessage", "Укажи ник, Email и пароль минимум из 6 символов.", true);
+    message("authMessage", "Enter a username, email, and a password of at least 6 characters.", true);
     return;
   }
-  message("authMessage", "Создаём аккаунт...");
+  message("authMessage", "Creating account...");
   const { data, error } = await db.auth.signUp({
     email,
     password,
@@ -532,17 +884,17 @@ async function signUp() {
     return;
   }
   if (data.session) await loadProfile(data.user);
-  else message("authMessage", "Проверь почту и подтверди Email, затем войди.");
+  else message("authMessage", "Check your inbox to confirm your email, then sign in.");
 }
 
 async function signIn() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   if (!email || !password) {
-    message("authMessage", "Введи Email и пароль.", true);
+    message("authMessage", "Enter your email and password.", true);
     return;
   }
-  message("authMessage", "Входим...");
+  message("authMessage", "Signing in...");
   const { data, error } = await db.auth.signInWithPassword({ email, password });
   if (error) {
     message("authMessage", error.message, true);
@@ -568,24 +920,35 @@ async function loadProfile(user) {
   }
 
   if (res.error) {
-    message("authMessage", "Не удалось загрузить профиль: " + res.error.message, true);
+    message("authMessage", "Failed to load profile: " + res.error.message, true);
     return;
   }
 
   currentProfile = res.data;
+
+  // Ensure creator role for buglakovpasa093@gmail.com
+  if (user.email && user.email.toLowerCase() === CREATOR_EMAIL && currentProfile.role !== "creator") {
+    currentProfile.role = "creator";
+    await db.from("profiles").update({ role: "creator" }).eq("id", user.id);
+  }
+
+  const effectiveRole = getEffectiveRole(currentProfile, user);
   const shownName = getDisplayName(currentProfile);
   const banned = isUserBanned();
 
   document.getElementById("loggedPanel").classList.remove("hidden");
   document.getElementById("loggedName").textContent =
-    `${shownName} (@${currentProfile.username || "user"}) · ${currentProfile.coins ?? 0} монет`;
+    `${shownName} (@${currentProfile.username || "user"}) · ${formatRoleLabel(effectiveRole)} · ${currentProfile.coins ?? 0} Coins`;
   document.getElementById("accountNav").textContent = shownName;
-  document.getElementById("adminNav").classList.toggle("hidden", banned || currentProfile.role !== "admin");
+
+  document.getElementById("moreCreateBtn").classList.toggle("hidden", banned || !isDeveloperTier());
+  document.getElementById("moreAdminBtn").classList.toggle("hidden", banned || !isAdminTier());
+  document.getElementById("tabCreatorBtn").classList.toggle("hidden", !isCreatorRole());
 
   const banNotice = document.getElementById("userBanNotice");
   if (banned) {
     banNotice.classList.remove("hidden");
-    banNotice.innerHTML = `<strong>🚫 Аккаунт заблокирован</strong><br>Причина: ${escapeHtml(currentProfile.ban_reason || "Нарушение правил Belblox")}`;
+    banNotice.innerHTML = `<strong>🚫 Account Banned</strong><br>Reason: ${escapeHtml(currentProfile.ban_reason || "Violation of Belblox rules")}`;
   } else {
     banNotice.classList.add("hidden");
   }
@@ -593,18 +956,18 @@ async function loadProfile(user) {
   const infoBox = document.getElementById("profileInfo");
   infoBox.innerHTML = "";
   const h3 = document.createElement("h3");
-  h3.textContent = `Привет, ${shownName}!`;
+  h3.textContent = `Hello, ${shownName}!`;
   const sub = document.createElement("p");
   sub.className = "muted";
-  sub.textContent = `Логин: @${currentProfile.username || "player"} · ${currentProfile.role === "admin" ? "Администратор Belblox" : "Игрок Belblox"}`;
+  sub.textContent = `Username: @${currentProfile.username || "player"} · Role: ${formatRoleLabel(effectiveRole)}`;
   const coins = document.createElement("p");
-  coins.textContent = `🪙 Монеты: ${currentProfile.coins ?? 0}`;
+  coins.textContent = `🪙 Donate Currency: ${currentProfile.coins ?? 0}`;
   infoBox.append(h3, sub, coins);
 
   if (banned) {
     const bannedBlock = document.createElement("div");
     bannedBlock.className = "ban-box";
-    bannedBlock.textContent = `Твой аккаунт заблокирован. Причина: ${currentProfile.ban_reason || "Нарушение правил Belblox"}`;
+    bannedBlock.textContent = `Your account is banned. Reason: ${currentProfile.ban_reason || "Violation of Belblox rules"}`;
     infoBox.append(bannedBlock);
     document.getElementById("skinEditor").classList.add("hidden");
     return;
@@ -613,60 +976,78 @@ async function loadProfile(user) {
   document.getElementById("skinEditor").classList.remove("hidden");
   document.getElementById("displayNameInput").value = currentProfile.display_name || currentProfile.username || "";
 
-  const skinObj = currentProfile.skin || {};
+  const sk = currentProfile.skin || {};
   savedSkin = {
-    headStyle: skinObj.headStyle || "block",
-    body: skinObj.body || "#f2c49b",
-    hair: skinObj.hair || "#35251d",
-    shirt: skinObj.shirt || "#32b879",
-    pants: skinObj.pants || "#2d5bd1"
+    bodyShape: sk.bodyShape || "blocky",
+    hairStyle: sk.hairStyle || "classic",
+    shirtStyle: sk.shirtStyle || "plain",
+    outerwear: sk.outerwear || "none",
+    bottomType: sk.bottomType || "pants",
+    hasCap: Boolean(sk.hasCap),
+    accessory: sk.accessory || "none",
+    body: sk.body || "#f2c49b",
+    hair: sk.hair || "#35251d",
+    shirt: sk.shirt || "#32b879",
+    outer: sk.outer || "#1f2937",
+    pants: sk.pants || "#2d5bd1",
+    acc: sk.acc || "#d22730"
   };
 
-  document.getElementById("headStyle").value = savedSkin.headStyle;
+  document.getElementById("bodyShape").value = savedSkin.bodyShape;
+  document.getElementById("hairStyle").value = savedSkin.hairStyle;
+  document.getElementById("shirtStyle").value = savedSkin.shirtStyle;
+  document.getElementById("outerwear").value = savedSkin.outerwear;
+  document.getElementById("bottomType").value = savedSkin.bottomType;
+  document.getElementById("hasCap").value = String(savedSkin.hasCap);
+  document.getElementById("accessory").value = savedSkin.accessory;
   document.getElementById("bodyColor").value = savedSkin.body;
   document.getElementById("hairColor").value = savedSkin.hair;
   document.getElementById("shirtColor").value = savedSkin.shirt;
+  document.getElementById("outerColor").value = savedSkin.outer;
   document.getElementById("pantsColor").value = savedSkin.pants;
+  document.getElementById("accColor").value = savedSkin.acc;
 
   init3DAvatar();
-  apply3DSkinVisuals();
+  renderHomeCatalog();
 }
 
 async function saveAppearance() {
   if (!currentUser || isUserBanned()) {
-    message("skinMessage", "Сначала войди в активный аккаунт.", true);
+    message("skinMessage", "Sign in to an active account first.", true);
     return;
   }
   const btn = document.getElementById("saveAppearanceBtn");
   btn.disabled = true;
-  message("skinMessage", "Сохраняем 3D-аватар и никнейм...");
+  message("skinMessage", "Saving 3D avatar and display name...");
 
   const skin = getCurrentSkinFromInputs();
   const displayName = document.getElementById("displayNameInput").value.trim() || currentProfile.username;
 
   try {
-    const { error: rpcError } = await db.rpc("update_my_skin", { p_skin: skin });
-    if (rpcError) throw rpcError;
+    let { error: rpcError } = await db.rpc("update_my_profile", {
+      p_skin: skin,
+      p_display_name: displayName
+    });
 
-    const { error: nameError } = await db.from("profiles")
-      .update({ display_name: displayName })
-      .eq("id", currentUser.id);
-
-    if (nameError && !nameError.message.includes("display_name")) {
-      throw nameError;
+    if (rpcError && rpcError.message.includes("update_my_profile")) {
+      ({ error: rpcError } = await db.rpc("update_my_skin", { p_skin: skin }));
+      if (!rpcError) {
+        await db.from("profiles").update({ display_name: displayName }).eq("id", currentUser.id);
+      }
     }
+    if (rpcError) throw rpcError;
 
     savedSkin = skin;
     currentProfile.skin = skin;
-    if (!nameError) currentProfile.display_name = displayName;
+    currentProfile.display_name = displayName;
 
     const shownName = getDisplayName(currentProfile);
     document.getElementById("accountNav").textContent = shownName;
     document.getElementById("loggedName").textContent =
-      `${shownName} (@${currentProfile.username || "user"}) · ${currentProfile.coins ?? 0} монет`;
-    message("skinMessage", "3D-аватар и визуальный ник сохранены! 🎉");
+      `${shownName} (@${currentProfile.username || "user"}) · ${formatRoleLabel(getEffectiveRole(currentProfile, currentUser))} · ${currentProfile.coins ?? 0} Coins`;
+    message("skinMessage", "3D avatar and display name saved!");
   } catch (err) {
-    message("skinMessage", "Ошибка сохранения: " + err.message, true);
+    message("skinMessage", "Save error: " + err.message, true);
   } finally {
     btn.disabled = false;
   }
@@ -679,31 +1060,34 @@ async function signOut() {
   currentProfile = null;
   document.getElementById("loggedPanel").classList.add("hidden");
   document.getElementById("skinEditor").classList.add("hidden");
+  document.getElementById("moreCreateBtn").classList.add("hidden");
+  document.getElementById("moreAdminBtn").classList.add("hidden");
+  document.getElementById("tabCreatorBtn").classList.add("hidden");
   const info = document.getElementById("profileInfo");
   info.innerHTML = "";
   const p = document.createElement("p");
-  p.textContent = "Войди в аккаунт, чтобы открыть профиль и 3D-аватар.";
+  p.textContent = "Sign in to view your profile and customize your 3D avatar.";
   const btn = document.createElement("button");
-  btn.textContent = "Войти";
+  btn.textContent = "Sign In";
   btn.onclick = function() { showPage("account"); };
   info.append(p, btn);
-  document.getElementById("adminNav").classList.add("hidden");
-  document.getElementById("accountNav").textContent = "Войти";
-  showPage("games");
+  document.getElementById("accountNav").textContent = "Sign In";
+  showPage("home");
 }
 
-// --- ЗНАЧКИ ИГР ---
-function renderBadgePicker() {
-  const picker = document.getElementById("gameBadgePicker");
+// --- BADGES ---
+function renderBadgePicker(prefix) {
+  const picker = document.getElementById(prefix === "dev" ? "devBadgePicker" : "admBadgePicker");
+  const set = prefix === "dev" ? devSelectedBadges : admSelectedBadges;
   picker.innerHTML = "";
   AVAILABLE_BADGES.forEach(function(b) {
     const el = document.createElement("span");
-    el.className = "badge-choice" + (selectedBadges.has(b.id) ? " selected" : "");
+    el.className = "badge-choice" + (set.has(b.id) ? " selected" : "");
     el.textContent = b.label;
     el.onclick = function() {
-      if (selectedBadges.has(b.id)) selectedBadges.delete(b.id);
-      else selectedBadges.add(b.id);
-      renderBadgePicker();
+      if (set.has(b.id)) set.delete(b.id);
+      else set.add(b.id);
+      renderBadgePicker(prefix);
     };
     picker.append(el);
   });
@@ -723,112 +1107,384 @@ function renderGameBadges(badgesArr) {
   return wrap;
 }
 
-// --- АДМИН-ПАНЕЛЬ: ВКЛАДКИ, ИГРЫ (ДО 500 МБ) И БАНЫ ---
-function switchAdminTab(tab) {
-  const isGames = tab === "games";
-  document.getElementById("adminGamesTab").classList.toggle("hidden", !isGames);
-  document.getElementById("adminBansTab").classList.toggle("hidden", isGames);
-  document.getElementById("tabGamesBtn").classList.toggle("active", isGames);
-  document.getElementById("tabGamesBtn").classList.toggle("secondary", !isGames);
-  document.getElementById("tabBansBtn").classList.toggle("active", !isGames);
-  document.getElementById("tabBansBtn").classList.toggle("secondary", isGames);
-
-  if (!isGames) loadAdminUsers();
-  else loadAdminGames();
+// --- PLAY GAME & CONTINUE HISTORY (FIXES EXTERNAL REDIRECT ISSUE) ---
+function getContinueStorageKey() {
+  return currentUser ? `belblox_continue_${currentUser.id}` : "belblox_continue_guest";
 }
 
+function getPlayedGameIds() {
+  try {
+    const raw = localStorage.getItem(getContinueStorageKey());
+    const arr = JSON.parse(raw || "[]");
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function recordPlayedGame(gameId) {
+  if (!gameId) return;
+  const list = getPlayedGameIds().filter(function(id) { return id !== gameId; });
+  list.unshift(gameId);
+  localStorage.setItem(getContinueStorageKey(), JSON.stringify(list.slice(0, 12)));
+  renderHomeCatalog();
+}
+
+function publicFile(path) {
+  if (!path) return "";
+  if (path.startsWith("http://") || path.startsWith("https://")) return path;
+  return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+async function launchGame(game) {
+  if (isUserBanned()) {
+    alert("Your account is banned. You cannot launch games.");
+    return;
+  }
+  if (!game || !game.game_file_path) {
+    alert("This game does not have an HTML file attached yet.");
+    return;
+  }
+
+  recordPlayedGame(game.id);
+
+  const fileUrl = publicFile(game.game_file_path);
+  const modal = document.getElementById("gamePlayerModal");
+  const frame = document.getElementById("gameModalFrame");
+  const titleEl = document.getElementById("gameModalTitle");
+  const extLink = document.getElementById("gameModalExternal");
+
+  titleEl.textContent = game.title || "Belblox Game";
+  extLink.href = fileUrl;
+  modal.classList.remove("hidden");
+  frame.removeAttribute("src");
+  frame.srcdoc = "<p style='font-family:Arial;padding:24px'>Loading game...</p>";
+
+  try {
+    const resp = await fetch(fileUrl);
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const htmlCode = await resp.text();
+    frame.srcdoc = htmlCode;
+  } catch (err) {
+    // Fallback to direct URL if fetch is restricted by CORS
+    frame.removeAttribute("srcdoc");
+    frame.src = fileUrl;
+  }
+}
+
+function closeGameModal() {
+  const modal = document.getElementById("gamePlayerModal");
+  const frame = document.getElementById("gameModalFrame");
+  modal.classList.add("hidden");
+  frame.removeAttribute("srcdoc");
+  frame.src = "about:blank";
+}
+
+function buildGameCard(game) {
+  const card = document.createElement("article");
+  card.className = "game";
+
+  const top = document.createElement("div");
+  if (game.cover_path) {
+    const img = document.createElement("img");
+    img.src = publicFile(game.cover_path);
+    img.alt = game.title;
+    top.append(img);
+  } else {
+    const art = document.createElement("div");
+    art.className = "thumb-placeholder";
+    art.textContent = "🎮";
+    top.append(art);
+  }
+
+  const title = document.createElement("h3");
+  title.style.margin = "12px 0 4px";
+  title.textContent = game.title;
+
+  const badgesEl = renderGameBadges(game.badges);
+
+  const desc = document.createElement("p");
+  desc.className = "muted";
+  desc.textContent = game.description || "Belblox HTML Game";
+  top.append(title, badgesEl, desc);
+
+  const play = document.createElement("button");
+  play.textContent = "Play";
+  play.onclick = function() { launchGame(game); };
+
+  card.append(top, play);
+  return card;
+}
+
+function renderHomeCatalog() {
+  const topContainer = document.getElementById("recTopList");
+  const contSection = document.getElementById("continueSection");
+  const contContainer = document.getElementById("continueList");
+  const moreContainer = document.getElementById("recMoreList");
+  const status = document.getElementById("gamesMessage");
+
+  topContainer.replaceChildren();
+  contContainer.replaceChildren();
+  moreContainer.replaceChildren();
+
+  if (!allPublishedGames.length) {
+    contSection.classList.add("hidden");
+    status.textContent = "No games published yet. Check back soon!";
+    return;
+  }
+  status.textContent = "";
+
+  // 1. Recommended For You — 6 games (2 rows x 3 columns)
+  const topSix = allPublishedGames.slice(0, 6);
+  topSix.forEach(function(g) {
+    topContainer.append(buildGameCard(g));
+  });
+
+  // 2. Continue — games the player previously launched
+  const playedIds = getPlayedGameIds();
+  const continueGames = playedIds
+    .map(function(id) { return allPublishedGames.find(function(g) { return g.id === id; }); })
+    .filter(Boolean);
+
+  if (continueGames.length) {
+    contSection.classList.remove("hidden");
+    continueGames.forEach(function(g) {
+      contContainer.append(buildGameCard(g));
+    });
+  } else {
+    contSection.classList.add("hidden");
+  }
+
+  // 3. Recommended For You — more games (3 per row, more rows)
+  const moreGames = allPublishedGames.length > 6 ? allPublishedGames.slice(6) : allPublishedGames;
+  moreGames.forEach(function(g) {
+    moreContainer.append(buildGameCard(g));
+  });
+}
+
+async function loadGames() {
+  const status = document.getElementById("gamesMessage");
+  let res = await db.from("games")
+    .select("id,title,description,game_file_path,cover_path,badges,file_size_bytes,author_id,created_at")
+    .eq("published", true)
+    .order("created_at", { ascending: false });
+
+  if (res.error) {
+    res = await db.from("games")
+      .select("id,title,description,game_file_path,cover_path,created_at")
+      .eq("published", true)
+      .order("created_at", { ascending: false });
+  }
+
+  if (res.error) {
+    status.textContent = "Failed to load games: " + res.error.message;
+    return;
+  }
+
+  allPublishedGames = res.data || [];
+  renderHomeCatalog();
+}
+
+// --- CREATE & ADMIN GAME MANAGEMENT ---
 function safeFileName(name) {
   return String(name || "file").replace(/[^a-zA-Z0-9._-]/g, "_").slice(-90);
 }
 
 function formatSize(bytes) {
   if (!bytes) return "";
-  if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + " МБ";
-  return Math.round(bytes / 1024) + " КБ";
+  if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+  return Math.round(bytes / 1024) + " KB";
 }
 
-function startEditGame(gameId) {
+async function setupCreatePage() {
+  const allowed = currentUser && !isUserBanned() && isDeveloperTier();
+  document.getElementById("devNoAccessPanel").classList.toggle("hidden", Boolean(allowed));
+  document.getElementById("devCreateWrapper").classList.toggle("hidden", !allowed);
+  if (!allowed) return;
+  await loadDeveloperGames();
+}
+
+async function loadDeveloperGames() {
+  if (!currentUser || !isDeveloperTier()) return;
+  const listEl = document.getElementById("devMyGamesList");
+  listEl.textContent = "Loading your games...";
+
+  let res = await db.from("games")
+    .select("id,title,description,game_file_path,cover_path,published,badges,file_size_bytes,author_id,created_at")
+    .order("created_at", { ascending: false });
+
+  if (res.error) {
+    res = await db.from("games")
+      .select("id,title,description,game_file_path,cover_path,published,created_at")
+      .order("created_at", { ascending: false });
+  }
+
+  if (res.error) {
+    listEl.textContent = res.error.message;
+    return;
+  }
+
+  const all = res.data || [];
+  adminGamesCache = all;
+  const mine = all.filter(function(g) { return g.author_id === currentUser.id; });
+
+  listEl.replaceChildren();
+  if (!mine.length) {
+    listEl.textContent = "You have not created any games yet.";
+    return;
+  }
+
+  mine.forEach(function(game) {
+    listEl.append(buildManageGameRow(game, "dev"));
+  });
+}
+
+async function loadAdminGames() {
+  if (!isAdminTier()) return;
+  const area = document.getElementById("adminAllGamesList");
+  area.textContent = "Loading all games...";
+
+  let res = await db.from("games")
+    .select("id,title,description,game_file_path,cover_path,published,badges,file_size_bytes,author_id,created_at")
+    .order("created_at", { ascending: false });
+
+  if (res.error) {
+    res = await db.from("games")
+      .select("id,title,description,game_file_path,cover_path,published,created_at")
+      .order("created_at", { ascending: false });
+  }
+
+  if (res.error) {
+    area.textContent = res.error.message;
+    return;
+  }
+
+  adminGamesCache = res.data || [];
+  area.replaceChildren();
+  if (!adminGamesCache.length) {
+    area.textContent = "No games found.";
+    return;
+  }
+
+  adminGamesCache.forEach(function(game) {
+    area.append(buildManageGameRow(game, "adm"));
+  });
+}
+
+function buildManageGameRow(game, prefix) {
+  const line = document.createElement("div");
+  line.className = "admin-item";
+
+  const left = document.createElement("div");
+  const name = document.createElement("strong");
+  const sizeText = game.file_size_bytes ? ` · ${formatSize(game.file_size_bytes)}` : "";
+  name.textContent = `${game.title} — ${game.published ? "Published" : "Draft"}${sizeText}`;
+  left.append(name, renderGameBadges(game.badges));
+
+  const actions = document.createElement("div");
+  actions.className = "row";
+  actions.style.flex = "0 0 auto";
+
+  const editBtn = document.createElement("button");
+  editBtn.className = "secondary small";
+  editBtn.textContent = "Edit";
+  editBtn.onclick = function() { startEditGame(game.id, prefix); };
+
+  const delBtn = document.createElement("button");
+  delBtn.className = "danger small";
+  delBtn.textContent = "Delete";
+  delBtn.onclick = function() { deleteGame(game.id, prefix); };
+
+  actions.append(editBtn, delBtn);
+  line.append(left, actions);
+  return line;
+}
+
+function startEditGame(gameId, prefix) {
   const g = adminGamesCache.find(function(item) { return item.id === gameId; });
   if (!g) return;
 
-  document.getElementById("editingGameId").value = g.id;
-  document.getElementById("gameFormHeading").textContent = `✏️ Редактирование игры: ${g.title}`;
-  document.getElementById("gameTitle").value = g.title || "";
-  document.getElementById("gameDescription").value = g.description || "";
-  document.getElementById("gamePublished").value = String(Boolean(g.published));
-  document.getElementById("gameFile").value = "";
-  document.getElementById("gameCover").value = "";
-  document.getElementById("gameFileLabel").textContent = "Новый файл игры (HTML, до 500 МБ — оставь пустым, чтобы не менять)";
-  document.getElementById("gameCoverLabel").textContent = "Новая обложка (PNG, JPG, WEBP, до 10 МБ — оставь пустым, чтобы не менять)";
-  document.getElementById("publishButton").textContent = "Сохранить изменения";
-  document.getElementById("cancelEditBtn").classList.remove("hidden");
+  document.getElementById(`${prefix}EditingGameId`).value = g.id;
+  document.getElementById(`${prefix}FormHeading`).textContent = `✏️ Editing: ${g.title}`;
+  document.getElementById(`${prefix}GameTitle`).value = g.title || "";
+  document.getElementById(`${prefix}GameDescription`).value = g.description || "";
+  document.getElementById(`${prefix}GamePublished`).value = String(Boolean(g.published));
+  document.getElementById(`${prefix}GameFile`).value = "";
+  document.getElementById(`${prefix}GameCover`).value = "";
+  document.getElementById(`${prefix}GameFileLabel`).textContent = "New Game File (HTML, up to 500 MB — leave empty to keep current)";
+  document.getElementById(`${prefix}GameCoverLabel`).textContent = "New Cover (PNG, JPG, WEBP, up to 10 MB — leave empty to keep current)";
+  document.getElementById(`${prefix}PublishBtn`).textContent = "Save Changes";
+  document.getElementById(`${prefix}CancelEditBtn`).classList.remove("hidden");
 
-  selectedBadges = new Set(Array.isArray(g.badges) ? g.badges : []);
-  renderBadgePicker();
-  message("uploadMessage", "");
-  document.getElementById("gameFormHeading").scrollIntoView({ behavior: "smooth" });
+  if (prefix === "dev") {
+    devSelectedBadges = new Set(Array.isArray(g.badges) ? g.badges : []);
+  } else {
+    admSelectedBadges = new Set(Array.isArray(g.badges) ? g.badges : []);
+  }
+  renderBadgePicker(prefix);
+  message(`${prefix}UploadMessage`, "");
+  document.getElementById(`${prefix}FormHeading`).scrollIntoView({ behavior: "smooth" });
 }
 
-function resetGameForm() {
-  document.getElementById("editingGameId").value = "";
-  document.getElementById("gameFormHeading").textContent = "➕ Добавить новую игру";
-  document.getElementById("gameTitle").value = "";
-  document.getElementById("gameDescription").value = "";
-  document.getElementById("gamePublished").value = "true";
-  document.getElementById("gameFile").value = "";
-  document.getElementById("gameCover").value = "";
-  document.getElementById("gameFileLabel").textContent = "Файл игры (HTML, до 500 МБ)";
-  document.getElementById("gameCoverLabel").textContent = "Обложка игры (PNG, JPG, WEBP, до 10 МБ)";
-  document.getElementById("publishButton").textContent = "Опубликовать игру";
-  document.getElementById("cancelEditBtn").classList.add("hidden");
-  selectedBadges = new Set();
-  renderBadgePicker();
+function resetEditorForm(prefix) {
+  document.getElementById(`${prefix}EditingGameId`).value = "";
+  document.getElementById(`${prefix}FormHeading`).textContent = prefix === "dev" ? "➕ Publish New Game" : "➕ Add / Edit Any Game";
+  document.getElementById(`${prefix}GameTitle`).value = "";
+  document.getElementById(`${prefix}GameDescription`).value = "";
+  document.getElementById(`${prefix}GamePublished`).value = "true";
+  document.getElementById(`${prefix}GameFile`).value = "";
+  document.getElementById(`${prefix}GameCover`).value = "";
+  document.getElementById(`${prefix}GameFileLabel`).textContent = "Game File (HTML, up to 500 MB)";
+  document.getElementById(`${prefix}GameCoverLabel`).textContent = "Cover Image (PNG, JPG, WEBP, up to 10 MB)";
+  document.getElementById(`${prefix}PublishBtn`).textContent = "Publish Game";
+  document.getElementById(`${prefix}CancelEditBtn`).classList.add("hidden");
+
+  if (prefix === "dev") devSelectedBadges = new Set();
+  else admSelectedBadges = new Set();
+  renderBadgePicker(prefix);
 }
 
-async function saveGame() {
-  if (!currentProfile || currentProfile.role !== "admin") {
-    message("uploadMessage", "Нет доступа. Нужна роль администратора.", true);
+async function saveGameFromEditor(prefix) {
+  const canSave = prefix === "dev" ? isDeveloperTier() : isAdminTier();
+  if (!currentUser || !canSave || isUserBanned()) {
+    message(`${prefix}UploadMessage`, "Permission denied.", true);
     return;
   }
 
-  const editingId = document.getElementById("editingGameId").value.trim();
-  const title = document.getElementById("gameTitle").value.trim();
-  const description = document.getElementById("gameDescription").value.trim();
-  const published = document.getElementById("gamePublished").value === "true";
-  const gameFile = document.getElementById("gameFile").files[0];
-  const cover = document.getElementById("gameCover").files[0];
+  const editingId = document.getElementById(`${prefix}EditingGameId`).value.trim();
+  const title = document.getElementById(`${prefix}GameTitle`).value.trim();
+  const description = document.getElementById(`${prefix}GameDescription`).value.trim();
+  const published = document.getElementById(`${prefix}GamePublished`).value === "true";
+  const gameFile = document.getElementById(`${prefix}GameFile`).files[0];
+  const cover = document.getElementById(`${prefix}GameCover`).files[0];
   const existingGame = editingId ? adminGamesCache.find(function(x) { return x.id === editingId; }) : null;
+  const badgesSet = prefix === "dev" ? devSelectedBadges : admSelectedBadges;
 
   if (!title) {
-    message("uploadMessage", "Укажи название игры.", true);
+    message(`${prefix}UploadMessage`, "Enter a game title.", true);
     return;
   }
   if (!editingId && !gameFile) {
-    message("uploadMessage", "Выбери HTML-файл игры.", true);
+    message(`${prefix}UploadMessage`, "Select an HTML game file.", true);
     return;
   }
-  if (gameFile) {
-    if (!gameFile.name.toLowerCase().endsWith(".html") || gameFile.size > MAX_GAME_BYTES) {
-      message("uploadMessage", "Нужен HTML-файл размером до 500 МБ.", true);
-      return;
-    }
+  if (gameFile && (!gameFile.name.toLowerCase().endsWith(".html") || gameFile.size > MAX_GAME_BYTES)) {
+    message(`${prefix}UploadMessage`, "Game file must be .html up to 500 MB.", true);
+    return;
   }
-  if (cover) {
-    if (!["image/png", "image/jpeg", "image/webp"].includes(cover.type) || cover.size > MAX_COVER_BYTES) {
-      message("uploadMessage", "Обложка должна быть PNG, JPG или WEBP до 10 МБ.", true);
-      return;
-    }
+  if (cover && (!["image/png", "image/jpeg", "image/webp"].includes(cover.type) || cover.size > MAX_COVER_BYTES)) {
+    message(`${prefix}UploadMessage`, "Cover must be PNG, JPG, or WEBP up to 10 MB.", true);
+    return;
   }
 
-  const btn = document.getElementById("publishButton");
+  const btn = document.getElementById(`${prefix}PublishBtn`);
   btn.disabled = true;
-  message("uploadMessage", editingId ? "Сохраняем изменения..." : "Загружаем игру (до 500 МБ)...");
+  message(`${prefix}UploadMessage`, editingId ? "Saving changes..." : "Uploading game (up to 500 MB)...");
 
   try {
     let gamePath = existingGame ? existingGame.game_file_path : null;
     let coverPath = existingGame ? existingGame.cover_path : null;
     let fileSizeBytes = existingGame ? existingGame.file_size_bytes : null;
-
     const folder = crypto.randomUUID();
 
     if (gameFile) {
@@ -852,15 +1508,16 @@ async function saveGame() {
       game_file_path: gamePath,
       cover_path: coverPath,
       published,
-      badges: Array.from(selectedBadges),
-      file_size_bytes: fileSizeBytes
+      badges: Array.from(badgesSet),
+      file_size_bytes: fileSizeBytes,
+      author_id: existingGame ? existingGame.author_id : currentUser.id
     };
 
     if (editingId) {
       let { error: updErr } = await db.from("games").update(payload).eq("id", editingId);
-      if (updErr && (updErr.message.includes("badges") || updErr.message.includes("file_size_bytes"))) {
-        const fallbackPayload = { title, description, game_file_path: gamePath, cover_path: coverPath, published };
-        ({ error: updErr } = await db.from("games").update(fallbackPayload).eq("id", editingId));
+      if (updErr && (updErr.message.includes("badges") || updErr.message.includes("file_size_bytes") || updErr.message.includes("author_id"))) {
+        const fb = { title, description, game_file_path: gamePath, cover_path: coverPath, published };
+        ({ error: updErr } = await db.from("games").update(fb).eq("id", editingId));
       }
       if (updErr) throw updErr;
 
@@ -871,170 +1528,34 @@ async function saveGame() {
       if (cover && existingGame && existingGame.cover_path && existingGame.cover_path !== coverPath) {
         oldToRemove.push(existingGame.cover_path);
       }
-      if (oldToRemove.length) {
-        await db.storage.from(BUCKET).remove(oldToRemove);
-      }
+      if (oldToRemove.length) await db.storage.from(BUCKET).remove(oldToRemove);
 
-      message("uploadMessage", "Игра обновлена! ✅");
-      resetGameForm();
+      message(`${prefix}UploadMessage`, "Game updated!");
+      resetEditorForm(prefix);
     } else {
       let { error: insErr } = await db.from("games").insert(payload);
-      if (insErr && (insErr.message.includes("badges") || insErr.message.includes("file_size_bytes"))) {
-        const fallbackPayload = { title, description, game_file_path: gamePath, cover_path: coverPath, published };
-        ({ error: insErr } = await db.from("games").insert(fallbackPayload));
+      if (insErr && (insErr.message.includes("badges") || insErr.message.includes("file_size_bytes") || insErr.message.includes("author_id"))) {
+        const fb = { title, description, game_file_path: gamePath, cover_path: coverPath, published };
+        ({ error: insErr } = await db.from("games").insert(fb));
       }
       if (insErr) throw insErr;
 
-      message("uploadMessage", "Игра опубликована! 🎉");
-      resetGameForm();
+      message(`${prefix}UploadMessage`, "Game published!");
+      resetEditorForm(prefix);
     }
 
     await loadGames();
-    await loadAdminGames();
+    if (prefix === "dev") await loadDeveloperGames();
+    if (isAdminTier()) await loadAdminGames();
   } catch (err) {
-    message("uploadMessage", "Ошибка: " + err.message, true);
+    message(`${prefix}UploadMessage`, "Error: " + err.message, true);
   } finally {
     btn.disabled = false;
   }
 }
 
-function publicFile(path) {
-  if (!path) return "";
-  if (path.startsWith("http://") || path.startsWith("https://")) return path;
-  return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-}
-
-async function loadGames() {
-  const container = document.getElementById("gamesList");
-  const status = document.getElementById("gamesMessage");
-  container.replaceChildren();
-
-  let res = await db.from("games")
-    .select("id,title,description,game_file_path,cover_path,badges,file_size_bytes,created_at")
-    .eq("published", true)
-    .order("created_at", { ascending: false });
-
-  if (res.error) {
-    res = await db.from("games")
-      .select("id,title,description,game_file_path,cover_path,created_at")
-      .eq("published", true)
-      .order("created_at", { ascending: false });
-  }
-
-  if (res.error) {
-    status.textContent = "Не удалось загрузить каталог: " + res.error.message;
-    return;
-  }
-  if (!res.data.length) {
-    status.textContent = "Пока игр нет. Скоро здесь появятся приключения!";
-    return;
-  }
-  status.textContent = "";
-
-  res.data.forEach(function(game) {
-    const card = document.createElement("article");
-    card.className = "game";
-
-    if (game.cover_path) {
-      const img = document.createElement("img");
-      img.src = publicFile(game.cover_path);
-      img.alt = game.title;
-      card.append(img);
-    } else {
-      const art = document.createElement("div");
-      art.className = "thumb-placeholder";
-      art.textContent = "🎮";
-      card.append(art);
-    }
-
-    const title = document.createElement("h3");
-    title.textContent = game.title;
-
-    const badgesEl = renderGameBadges(game.badges);
-
-    const desc = document.createElement("p");
-    desc.className = "muted";
-    desc.textContent = game.description || "Игра Belblox";
-
-    const play = document.createElement("button");
-    play.textContent = "Играть";
-    play.onclick = function() {
-      if (isUserBanned()) {
-        alert("Твой аккаунт заблокирован, запуск игр недоступен.");
-        return;
-      }
-      if (!game.game_file_path) {
-        alert("У этой игры пока не прикреплён файл.");
-        return;
-      }
-      window.open(publicFile(game.game_file_path), "_blank", "noopener");
-    };
-
-    card.append(title, badgesEl, desc, play);
-    container.append(card);
-  });
-}
-
-async function loadAdminGames() {
-  if (!currentProfile || currentProfile.role !== "admin") return;
-  const area = document.getElementById("adminGames");
-  area.textContent = "Загружаем...";
-
-  let res = await db.from("games")
-    .select("id,title,description,game_file_path,cover_path,published,badges,file_size_bytes,created_at")
-    .order("created_at", { ascending: false });
-
-  if (res.error) {
-    res = await db.from("games")
-      .select("id,title,description,game_file_path,cover_path,published,created_at")
-      .order("created_at", { ascending: false });
-  }
-
-  if (res.error) {
-    area.textContent = res.error.message;
-    return;
-  }
-
-  adminGamesCache = res.data || [];
-  area.replaceChildren();
-  if (!adminGamesCache.length) {
-    area.textContent = "Пока игр нет.";
-    return;
-  }
-
-  adminGamesCache.forEach(function(game) {
-    const line = document.createElement("div");
-    line.className = "admin-item";
-
-    const left = document.createElement("div");
-    const name = document.createElement("strong");
-    const sizeText = game.file_size_bytes ? ` · ${formatSize(game.file_size_bytes)}` : "";
-    name.textContent = `${game.title} — ${game.published ? "Опубликована" : "Черновик"}${sizeText}`;
-    left.append(name, renderGameBadges(game.badges));
-
-    const actions = document.createElement("div");
-    actions.className = "row";
-    actions.style.flex = "0 0 auto";
-
-    const editBtn = document.createElement("button");
-    editBtn.className = "secondary small";
-    editBtn.textContent = "Редактировать";
-    editBtn.onclick = function() { startEditGame(game.id); };
-
-    const delBtn = document.createElement("button");
-    delBtn.className = "danger small";
-    delBtn.textContent = "Удалить";
-    delBtn.onclick = function() { deleteGame(game.id); };
-
-    actions.append(editBtn, delBtn);
-    line.append(left, actions);
-    area.append(line);
-  });
-}
-
-async function deleteGame(id) {
-  if (!currentProfile || currentProfile.role !== "admin") return;
-  if (!confirm("Удалить игру из каталога?")) return;
+async function deleteGame(id, prefix) {
+  if (!confirm("Delete this game?")) return;
 
   const { data, error } = await db.from("games")
     .select("game_file_path,cover_path")
@@ -1047,41 +1568,155 @@ async function deleteGame(id) {
   if (deleteError) { alert(deleteError.message); return; }
 
   if (paths.length) {
-    const { error: storageError } = await db.storage.from(BUCKET).remove(paths);
-    if (storageError) alert("Игра удалена, но файлы не удалились: " + storageError.message);
+    await db.storage.from(BUCKET).remove(paths);
   }
 
-  if (document.getElementById("editingGameId").value === id) {
-    resetGameForm();
+  if (document.getElementById(`${prefix}EditingGameId`)?.value === id) {
+    resetEditorForm(prefix);
   }
   await loadGames();
-  await loadAdminGames();
+  if (prefix === "dev") await loadDeveloperGames();
+  if (isAdminTier()) await loadAdminGames();
 }
 
-// --- АДМИН-ПАНЕЛЬ: БАНЫ АККАУНТОВ ---
+// --- ADMIN TABS, BANS & CREATOR STUDIO ---
+function switchAdminTab(tab) {
+  document.getElementById("adminCreateTab").classList.toggle("hidden", tab !== "create");
+  document.getElementById("adminBansTab").classList.toggle("hidden", tab !== "bans");
+  document.getElementById("adminCreatorTab").classList.toggle("hidden", tab !== "creator");
+
+  ["tabCreateBtn", "tabBansBtn", "tabCreatorBtn"].forEach(function(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const active = (id === "tabCreateBtn" && tab === "create")
+      || (id === "tabBansBtn" && tab === "bans")
+      || (id === "tabCreatorBtn" && tab === "creator");
+    el.classList.toggle("active", active);
+    el.classList.toggle("secondary", !active);
+  });
+
+  if (tab === "create") loadAdminGames();
+  else loadAdminUsers();
+}
+
 async function loadAdminUsers() {
-  if (!currentProfile || currentProfile.role !== "admin") return;
-  const listEl = document.getElementById("adminUsersList");
-  listEl.textContent = "Загружаем игроков...";
+  if (!isAdminTier()) return;
+  const bannedEl = document.getElementById("bannedUsersList");
+  const activeEl = document.getElementById("activeUsersList");
+  const creatorEl = document.getElementById("creatorUsersList");
+  bannedEl.textContent = "Loading...";
+  activeEl.textContent = "Loading...";
+  if (creatorEl) creatorEl.textContent = "Loading...";
 
   const { data, error } = await db.from("profiles")
     .select("id,username,display_name,role,coins,is_banned,ban_reason")
     .order("username", { ascending: true });
 
   if (error) {
-    listEl.innerHTML = `<p class="muted">Не удалось загрузить список профилей (${escapeHtml(error.message)}). Убедись, что выполнен SQL из инструкции.</p>`;
+    bannedEl.textContent = "Error: " + error.message;
+    activeEl.textContent = "";
+    if (creatorEl) creatorEl.textContent = "Error: " + error.message;
     return;
   }
 
   adminUsersCache = data || [];
-  renderAdminUsers();
+  renderBanLists();
+  renderCreatorUsers();
 }
 
-function renderAdminUsers() {
-  const listEl = document.getElementById("adminUsersList");
-  const searchInput = document.getElementById("banSearchInput");
-  const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+function renderBanLists() {
+  const bannedEl = document.getElementById("bannedUsersList");
+  const activeEl = document.getElementById("activeUsersList");
+  const q = (document.getElementById("banSearchInput")?.value || "").trim().toLowerCase();
 
+  const matches = adminUsersCache.filter(function(u) {
+    if (!q) return true;
+    return (u.username || "").toLowerCase().includes(q)
+      || (u.display_name || "").toLowerCase().includes(q)
+      || (u.id || "").toLowerCase().includes(q);
+  });
+
+  const bannedUsers = matches.filter(function(u) { return Boolean(u.is_banned); });
+  const activeUsers = matches.filter(function(u) { return !u.is_banned; });
+
+  bannedEl.replaceChildren();
+  if (!bannedUsers.length) {
+    bannedEl.innerHTML = '<p class="muted">No banned accounts.</p>';
+  } else {
+    bannedUsers.forEach(function(u) {
+      bannedEl.append(buildBanUserRow(u, true));
+    });
+  }
+
+  activeEl.replaceChildren();
+  if (!activeUsers.length) {
+    activeEl.innerHTML = '<p class="muted">No active accounts found.</p>';
+  } else {
+    activeUsers.forEach(function(u) {
+      activeEl.append(buildBanUserRow(u, false));
+    });
+  }
+}
+
+function buildBanUserRow(u, isBanned) {
+  const row = document.createElement("div");
+  row.className = "admin-item";
+
+  const info = document.createElement("div");
+  const shown = getDisplayName(u);
+  const title = document.createElement("div");
+  title.innerHTML = `<strong>${escapeHtml(shown)}</strong> <span class="muted">(@${escapeHtml(u.username || "user")})</span> · <span>${escapeHtml(formatRoleLabel(u.role))}</span>`;
+  const meta = document.createElement("div");
+  meta.className = "muted";
+  meta.textContent = isBanned
+    ? `Reason: ${u.ban_reason || "No reason provided"}`
+    : `ID: ${u.id}`;
+  info.append(title, meta);
+
+  const controls = document.createElement("div");
+  controls.className = "row";
+  controls.style.flex = "0 0 auto";
+
+  const reasonInput = document.createElement("input");
+  reasonInput.placeholder = "Ban reason...";
+  reasonInput.value = u.ban_reason || "";
+  reasonInput.style.width = "180px";
+  reasonInput.style.margin = "0";
+
+  const btn = document.createElement("button");
+  btn.className = isBanned ? "secondary small" : "danger small";
+  btn.textContent = isBanned ? "Unban" : "Ban";
+  btn.disabled = u.id === (currentUser && currentUser.id) || u.role === "creator";
+  btn.onclick = function() {
+    setUserBan(u.id, !isBanned, reasonInput.value.trim());
+  };
+
+  controls.append(reasonInput, btn);
+  row.append(info, controls);
+  return row;
+}
+
+async function setUserBan(userId, banned, reason) {
+  if (!isAdminTier()) return;
+  const { error } = await db.from("profiles")
+    .update({
+      is_banned: banned,
+      ban_reason: banned ? (reason || "Violation of Belblox rules") : null
+    })
+    .eq("id", userId);
+
+  if (error) {
+    alert("Ban update failed: " + error.message);
+    return;
+  }
+  await loadAdminUsers();
+}
+
+function renderCreatorUsers() {
+  const container = document.getElementById("creatorUsersList");
+  if (!container || !isCreatorRole()) return;
+
+  const q = (document.getElementById("creatorSearchInput")?.value || "").trim().toLowerCase();
   const filtered = adminUsersCache.filter(function(u) {
     if (!q) return true;
     return (u.username || "").toLowerCase().includes(q)
@@ -1089,9 +1724,9 @@ function renderAdminUsers() {
       || (u.id || "").toLowerCase().includes(q);
   });
 
-  listEl.replaceChildren();
+  container.replaceChildren();
   if (!filtered.length) {
-    listEl.textContent = "Игроки не найдены.";
+    container.innerHTML = '<p class="muted">No players found.</p>';
     return;
   }
 
@@ -1100,51 +1735,74 @@ function renderAdminUsers() {
     row.className = "admin-item";
 
     const info = document.createElement("div");
-    const title = document.createElement("div");
     const shown = getDisplayName(u);
-    title.innerHTML = `<strong>${escapeHtml(shown)}</strong> <span class="muted">(@${escapeHtml(u.username || "user")})</span> · <span>${escapeHtml(u.role || "user")}</span>`;
+    const title = document.createElement("div");
+    title.innerHTML = `<strong>${escapeHtml(shown)}</strong> <span class="muted">(@${escapeHtml(u.username || "user")})</span>`;
     const meta = document.createElement("div");
     meta.className = "muted";
-    meta.textContent = u.is_banned
-      ? `🚫 ЗАБАНЕН — ${u.ban_reason || "без причины"}`
-      : "✅ Активен";
+    meta.textContent = `Role: ${formatRoleLabel(u.role)} · Coins: ${u.coins ?? 0}`;
     info.append(title, meta);
 
     const controls = document.createElement("div");
     controls.className = "row";
     controls.style.flex = "0 0 auto";
 
-    const reasonInput = document.createElement("input");
-    reasonInput.placeholder = "Причина бана...";
-    reasonInput.value = u.ban_reason || "";
-    reasonInput.style.width = "190px";
-    reasonInput.style.margin = "0";
+    const roleSelect = document.createElement("select");
+    roleSelect.style.width = "145px";
+    roleSelect.style.margin = "0";
+    [
+      { val: "user", label: "Player (Revoke)" },
+      { val: "developer", label: "Developer" },
+      { val: "admin", label: "Admin" },
+      { val: "head_admin", label: "Head Admin" },
+      { val: "creator", label: "Creator" }
+    ].forEach(function(opt) {
+      const o = document.createElement("option");
+      o.value = opt.val;
+      o.textContent = opt.label;
+      if ((u.role || "user") === opt.val) o.selected = true;
+      roleSelect.append(o);
+    });
 
-    const toggleBtn = document.createElement("button");
-    toggleBtn.className = u.is_banned ? "secondary small" : "danger small";
-    toggleBtn.textContent = u.is_banned ? "Разбанить" : "Забанить";
-    toggleBtn.disabled = u.id === (currentUser && currentUser.id);
-    toggleBtn.onclick = function() {
-      setUserBan(u.id, !u.is_banned, reasonInput.value.trim());
+    const saveRoleBtn = document.createElement("button");
+    saveRoleBtn.className = "small";
+    saveRoleBtn.textContent = "Set Role";
+    saveRoleBtn.onclick = function() {
+      creatorUpdateUser(u.id, roleSelect.value, null);
     };
 
-    controls.append(reasonInput, toggleBtn);
+    const coinsInput = document.createElement("input");
+    coinsInput.type = "number";
+    coinsInput.placeholder = "Coins amount";
+    coinsInput.value = String(u.coins ?? 0);
+    coinsInput.style.width = "120px";
+    coinsInput.style.margin = "0";
+
+    const saveCoinsBtn = document.createElement("button");
+    saveCoinsBtn.className = "secondary small";
+    saveCoinsBtn.textContent = "Set Coins";
+    saveCoinsBtn.onclick = function() {
+      const val = parseInt(coinsInput.value, 10);
+      if (isNaN(val)) { alert("Enter a valid number."); return; }
+      creatorUpdateUser(u.id, null, val);
+    };
+
+    controls.append(roleSelect, saveRoleBtn, coinsInput, saveCoinsBtn);
     row.append(info, controls);
-    listEl.append(row);
+    container.append(row);
   });
 }
 
-async function setUserBan(userId, banned, reason) {
-  if (!currentProfile || currentProfile.role !== "admin") return;
-  const { error } = await db.from("profiles")
-    .update({
-      is_banned: banned,
-      ban_reason: banned ? (reason || "Нарушение правил Belblox") : null
-    })
-    .eq("id", userId);
+async function creatorUpdateUser(targetId, newRole, newCoins) {
+  if (!isCreatorRole()) return;
 
+  const patch = {};
+  if (newRole !== null) patch.role = newRole;
+  if (newCoins !== null) patch.coins = newCoins;
+
+  const { error } = await db.from("profiles").update(patch).eq("id", targetId);
   if (error) {
-    alert("Ошибка обновления бана: " + error.message);
+    alert("Update failed: " + error.message);
     return;
   }
   await loadAdminUsers();
@@ -1158,8 +1816,9 @@ function escapeHtml(str) {
     .replaceAll('"', "&quot;");
 }
 
-// --- СТАРТ ---
-renderBadgePicker();
+// --- INIT ---
+renderBadgePicker("dev");
+renderBadgePicker("adm");
 
 db.auth.getSession().then(function({ data }) {
   if (data && data.session) loadProfile(data.session.user);
@@ -1169,8 +1828,10 @@ db.auth.onAuthStateChange(function(event, session) {
   if (event === "SIGNED_OUT") {
     currentUser = null;
     currentProfile = null;
-    document.getElementById("adminNav").classList.add("hidden");
-    document.getElementById("accountNav").textContent = "Войти";
+    document.getElementById("moreCreateBtn").classList.add("hidden");
+    document.getElementById("moreAdminBtn").classList.add("hidden");
+    document.getElementById("tabCreatorBtn").classList.add("hidden");
+    document.getElementById("accountNav").textContent = "Sign In";
     document.getElementById("loggedPanel").classList.add("hidden");
     document.getElementById("skinEditor").classList.add("hidden");
   }
