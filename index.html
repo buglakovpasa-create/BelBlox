@@ -85,54 +85,49 @@ label{font-weight:bold;font-size:13px;display:block;color:#2c3648}
 .game-modal-bar{background:#161e2e;color:white;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .game-modal iframe{flex:1;width:100%;height:100%;border:0;background:#111827;display:block}
 
-/* Roblox Game Detail Bottom-Sheet / Page Modal */
-.rbx-detail-modal{position:fixed;inset:0;background:#0b0d12;z-index:90;display:flex;flex-direction:column;color:#f3f5f8;overflow:hidden}
-.rbx-topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#0b0d12;border-bottom:1px solid #1e232d;flex:0 0 auto}
-.rbx-close-btn{background:transparent;color:#f3f5f8;font-size:24px;line-height:1;padding:4px 10px;border-radius:10px}
-.rbx-close-btn:hover{background:#1c212b;filter:none}
-.rbx-scroll{flex:1;overflow-y:auto;padding:14px 16px 96px;max-width:760px;width:100%;margin:0 auto}
+/* Original Belblox Game Card Modal (Copyright-Safe) */
+.rbx-detail-modal{position:fixed;inset:0;background:#10141d;z-index:90;display:flex;flex-direction:column;color:#f1f5f9;overflow:hidden}
+.rbx-topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#151a26;border-bottom:1px solid #252d3f;flex:0 0 auto}
+.rbx-close-btn{background:#222a3b;color:#f1f5f9;font-size:20px;line-height:1;padding:6px 12px;border-radius:10px}
+.rbx-close-btn:hover{background:#2d374d;filter:none}
+.rbx-scroll{flex:1;overflow-y:auto;padding:16px 16px 98px;max-width:780px;width:100%;margin:0 auto}
 .rbx-header-row{display:flex;gap:14px;align-items:flex-start}
-.rbx-icon{width:76px;height:76px;border-radius:16px;object-fit:cover;background:#1c222d;flex:0 0 auto;border:1px solid #2b3240}
-.rbx-icon-ph{width:76px;height:76px;border-radius:16px;background:linear-gradient(135deg,#253352,#162922);display:grid;place-items:center;font-size:34px;flex:0 0 auto;border:1px solid #2b3240}
+.rbx-icon{width:76px;height:76px;border-radius:18px;object-fit:cover;background:#1d2433;flex:0 0 auto;border:2px solid #2d374d}
+.rbx-icon-ph{width:76px;height:76px;border-radius:18px;background:linear-gradient(135deg,#27344f,#183428);display:grid;place-items:center;font-size:34px;flex:0 0 auto;border:2px solid #2d374d}
 .rbx-title{margin:0 0 6px;font-size:21px;font-weight:800;line-height:1.22;color:#ffffff}
-.rbx-dev{font-size:14px;color:#c9d1de;margin-bottom:3px}
-.rbx-maturity{font-size:13px;color:#9aa4b2}
-.rbx-banner-wrap{margin:14px 0;border-radius:14px;overflow:hidden;background:#161a22;aspect-ratio:16/9;border:1px solid #232936}
+.rbx-dev{font-size:14px;color:#cbd5e1;margin-bottom:3px;font-weight:700}
+.rbx-maturity{font-size:12.5px;color:#94a3b8}
+.rbx-banner-wrap{margin:14px 0;border-radius:16px;overflow:hidden;background:#171d2a;aspect-ratio:16/9;border:1px solid #273044}
 .rbx-banner-img{width:100%;height:100%;object-fit:cover;display:block}
-.rbx-banner-ph{width:100%;height:100%;background:linear-gradient(135deg,#1d2942,#162e24);display:grid;place-items:center;font-size:52px}
+.rbx-banner-ph{width:100%;height:100%;background:linear-gradient(135deg,#1b2844,#153126);display:grid;place-items:center;font-size:52px}
 .rbx-actions-row{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
 .rbx-actions-row::-webkit-scrollbar{display:none}
-.rbx-pill-btn{background:#232730;color:#eef2f7;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:0 0 auto}
-.rbx-pill-btn.active{background:#32b879;color:#ffffff}
-.rbx-sec-title{font-size:18px;font-weight:800;color:#ffffff;margin:18px 0 10px}
-.rbx-desc{font-size:14.5px;line-height:1.5;color:#d6dde7;margin:0}
-.rbx-more-link{color:#ffffff;text-decoration:underline;font-weight:700;background:none;padding:0;margin-top:6px;display:inline-block;font-size:14px}
+.rbx-pill-btn{background:#1c2331;color:#e2e8f0;border:1px solid #2c364b;border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:0 0 auto}
+.rbx-pill-btn.active{background:#32b879;border-color:#32b879;color:#ffffff}
+.rbx-sec-title{font-size:17px;font-weight:800;color:#f8fafc;margin:20px 0 10px}
+.rbx-desc{font-size:14px;line-height:1.5;color:#cbd5e1;margin:0}
+.rbx-more-link{color:#7ee2b8;text-decoration:underline;font-weight:700;background:none;padding:0;margin-top:6px;display:inline-block;font-size:13.5px}
 .rbx-more-link:hover{filter:none;opacity:.85}
-.rbx-store-head{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:800;color:#ffffff;margin:22px 0 10px}
-.rbx-store-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-.rbx-store-row::-webkit-scrollbar{display:none}
-.rbx-pass-card{flex:0 0 112px;width:112px;display:flex;flex-direction:column;cursor:pointer}
-.rbx-pass-thumb{width:112px;height:112px;border-radius:14px;background:#232730;display:grid;place-items:center;font-size:38px;border:1px solid #303644}
-.rbx-pass-name{font-size:13px;font-weight:700;color:#eef2f7;margin:7px 0 6px;line-height:1.25;min-height:32px}
-.rbx-pass-price{background:#ffffff;color:#11141a;border-radius:10px;padding:6px 8px;font-size:13px;font-weight:800;text-align:center}
-.rbx-info-list{margin-top:8px}
-.rbx-info-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #1d222c;font-size:14px}
-.rbx-info-label{color:#a3adc0}
-.rbx-info-val{color:#ffffff;font-weight:700;text-align:right}
-.rbx-info-link{color:#ffffff;font-weight:700;background:none;padding:0;font-size:14px}
-.rbx-info-link:hover{filter:none;opacity:.8}
+.rbx-store-head{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:800;color:#f8fafc;margin:22px 0 10px}
+.rbx-store-box{background:#171d2a;border:1px dashed #334155;border-radius:14px;padding:16px;text-align:center;color:#94a3b8;font-size:13.5px}
+.rbx-info-list{background:#171d2a;border:1px solid #252e42;border-radius:16px;padding:2px 14px;margin-top:8px}
+.rbx-info-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #222b3e;font-size:13.5px}
+.rbx-info-label{color:#94a3b8}
+.rbx-info-val{color:#f8fafc;font-weight:700;text-align:right}
+.rbx-info-link{color:#7ee2b8;font-weight:700;background:none;padding:0;font-size:13.5px}
+.rbx-info-link:hover{filter:none;opacity:.85}
 .rbx-also-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
 .rbx-also-row::-webkit-scrollbar{display:none}
-.rbx-also-card{flex:0 0 124px;width:124px;cursor:pointer}
-.rbx-also-thumb{width:124px;height:124px;border-radius:14px;overflow:hidden;background:#1f2430;display:grid;place-items:center;font-size:38px}
+.rbx-also-card{flex:0 0 124px;width:124px;cursor:pointer;background:#171d2a;border:1px solid #252e42;border-radius:14px;padding:8px}
+.rbx-also-thumb{width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#1f2738;display:grid;place-items:center;font-size:32px}
 .rbx-also-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.rbx-also-title{font-size:13px;font-weight:700;color:#f3f5f8;margin:7px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rbx-also-meta{font-size:11.5px;color:#aeb7c6;display:flex;justify-content:space-between;gap:6px}
-.rbx-bottom-bar{position:fixed;left:0;right:0;bottom:0;background:#11141a;border-top:1px solid #222733;padding:10px 14px;display:flex;align-items:center;gap:10px;z-index:92}
-.rbx-circle-btn{width:44px;height:44px;border-radius:999px;background:#232730;color:#ffffff;font-size:18px;display:grid;place-items:center;padding:0;flex:0 0 auto}
-.rbx-play-btn{flex:1;height:46px;border-radius:12px;background:#3563f6;color:#ffffff;font-size:20px;display:grid;place-items:center;padding:0}
-.rbx-subpanel{background:#181c24;border:1px solid #2a3140;border-radius:14px;padding:14px;margin:12px 0}
-.rbx-srv-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-radius:10px;background:#12151c;margin-top:8px;flex-wrap:wrap}
+.rbx-also-title{font-size:12.5px;font-weight:700;color:#f1f5f9;margin:7px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbx-also-meta{font-size:11px;color:#94a3b8;display:flex;justify-content:space-between;gap:6px}
+.rbx-bottom-bar{position:fixed;left:0;right:0;bottom:0;background:#151a26;border-top:1px solid #252d3f;padding:10px 14px;display:flex;align-items:center;gap:10px;z-index:92}
+.rbx-circle-btn{width:44px;height:44px;border-radius:12px;background:#222a3b;color:#e2e8f0;font-size:16px;display:grid;place-items:center;padding:0;flex:0 0 auto}
+.rbx-play-btn{flex:1;height:46px;border-radius:12px;background:#32b879;color:#ffffff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}
+.rbx-subpanel{background:#182030;border:1px solid #2e3a52;border-radius:14px;padding:14px;margin:12px 0}
+.rbx-srv-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-radius:10px;background:#121722;margin-top:8px;flex-wrap:wrap}
 
 footer{text-align:center;color:#8791a1;padding:30px}
 @media(max-width:820px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -357,6 +352,42 @@ footer{text-align:center;color:#8791a1;padding:30px}
         <label>Game Badges</label>
         <div id="devBadgePicker" class="badge-picker"></div>
 
+        <div class="row">
+          <div>
+            <label>Content Maturity</label>
+            <select id="devGameMaturity">
+              <option value="may_vary">Content May Vary</option>
+              <option value="light">Лёгкий</option>
+              <option value="moderate">Умеренный</option>
+              <option value="restricted">Ограниченный (18+)</option>
+            </select>
+          </div>
+          <div>
+            <label>Genre</label>
+            <select id="devGameGenre">
+              <option value="Adventure">Adventure — приключения</option>
+              <option value="Simulator">Simulator — симулятор</option>
+              <option value="Roleplay">Roleplay — ролевая игра</option>
+              <option value="Survival">Survival — выживание</option>
+              <option value="Obby">Obby — паркур с препятствиями</option>
+              <option value="Horror">Horror — хоррор</option>
+              <option value="Fighting">Fighting — боевик или драки</option>
+              <option value="Tycoon">Tycoon — строительство и развитие бизнеса</option>
+            </select>
+          </div>
+          <div>
+            <label>Subgenre</label>
+            <select id="devGameSubgenre">
+              <option value="Exploration">Exploration</option>
+              <option value="Life Sity">Life Sity</option>
+              <option value="Open World Survival">Open World Survival</option>
+              <option value="Town & City">Town & City</option>
+              <option value="Tycoon">Tycoon</option>
+              <option value="Survival Horror">Survival Horror</option>
+            </select>
+          </div>
+        </div>
+
         <label>Visibility</label>
         <select id="devGamePublished">
           <option value="true">Published (Visible in Home)</option>
@@ -433,6 +464,42 @@ footer{text-align:center;color:#8791a1;padding:30px}
         <label>Game Badges</label>
         <div id="admBadgePicker" class="badge-picker"></div>
 
+        <div class="row">
+          <div>
+            <label>Content Maturity</label>
+            <select id="admGameMaturity">
+              <option value="may_vary">Content May Vary</option>
+              <option value="light">Лёгкий</option>
+              <option value="moderate">Умеренный</option>
+              <option value="restricted">Ограниченный (18+)</option>
+            </select>
+          </div>
+          <div>
+            <label>Genre</label>
+            <select id="admGameGenre">
+              <option value="Adventure">Adventure — приключения</option>
+              <option value="Simulator">Simulator — симулятор</option>
+              <option value="Roleplay">Roleplay — ролевая игра</option>
+              <option value="Survival">Survival — выживание</option>
+              <option value="Obby">Obby — паркур с препятствиями</option>
+              <option value="Horror">Horror — хоррор</option>
+              <option value="Fighting">Fighting — боевик или драки</option>
+              <option value="Tycoon">Tycoon — строительство и развитие бизнеса</option>
+            </select>
+          </div>
+          <div>
+            <label>Subgenre</label>
+            <select id="admGameSubgenre">
+              <option value="Exploration">Exploration</option>
+              <option value="Life Sity">Life Sity</option>
+              <option value="Open World Survival">Open World Survival</option>
+              <option value="Town & City">Town & City</option>
+              <option value="Tycoon">Tycoon</option>
+              <option value="Survival Horror">Survival Horror</option>
+            </select>
+          </div>
+        </div>
+
         <label>Visibility</label>
         <select id="admGamePublished">
           <option value="true">Published (Visible in Home)</option>
@@ -490,12 +557,12 @@ footer{text-align:center;color:#8791a1;padding:30px}
   </section>
 </main>
 
-<!-- ROBLOX-STYLE GAME DETAIL MENU MODAL -->
+<!-- BELBLOX GAME DETAIL MENU MODAL -->
 <div id="gameDetailModal" class="rbx-detail-modal hidden">
   <div class="rbx-topbar">
     <button class="rbx-close-btn" onclick="closeGameDetail()" aria-label="Close">✕</button>
-    <span id="rbxTopGameHint" class="muted" style="font-size:12px">Game Details</span>
-    <span style="width:34px"></span>
+    <span id="rbxTopGameHint" class="muted" style="font-size:12px">Карточка игры</span>
+    <span style="width:38px"></span>
   </div>
 
   <div class="rbx-scroll">
@@ -503,29 +570,29 @@ footer{text-align:center;color:#8791a1;padding:30px}
       <div id="rbxIconWrap"></div>
       <div style="min-width:0;flex:1">
         <h2 id="rbxTitle" class="rbx-title">Game Title</h2>
-        <div id="rbxDev" class="rbx-dev">Belblox Creator</div>
-        <div id="rbxMaturity" class="rbx-maturity">Maturity: Minimal</div>
+        <div id="rbxDev" class="rbx-dev">Belblox</div>
+        <div id="rbxMaturity" class="rbx-maturity">Maturity: Content May Vary</div>
       </div>
     </div>
 
     <div id="rbxBannerWrap" class="rbx-banner-wrap"></div>
 
     <div class="rbx-actions-row">
-      <button id="rbxLikeBtn" class="rbx-pill-btn" onclick="toggleGameLike()">👍 <span id="rbxLikePct">85%</span></button>
-      <button id="rbxDislikeBtn" class="rbx-pill-btn" onclick="toggleGameDislike()">👎</button>
-      <span class="rbx-pill-btn" style="cursor:default">👥 <span id="rbxActiveCount">1</span> active</span>
-      <button id="rbxNotifyBtn" class="rbx-pill-btn" onclick="toggleGameNotify()">🔔 Notify</button>
+      <button id="rbxLikeBtn" class="rbx-pill-btn" onclick="toggleGameLike()">👍 <span id="rbxLikePct">Нет рейтинга</span></button>
+      <button id="rbxDislikeBtn" class="rbx-pill-btn" onclick="toggleGameDislike()">👎 <span id="rbxDislikePct"></span></button>
+      <span class="rbx-pill-btn" style="cursor:default">👥 <span id="rbxActiveCount">0 Active</span></span>
+      <button id="rbxNotifyBtn" class="rbx-pill-btn" onclick="notifyComingSoon()">🔔 Notify (в разработке)</button>
       <button id="rbxFavBtn" class="rbx-pill-btn" onclick="toggleGameFavorite()">☆ Favorite</button>
-      <button class="rbx-pill-btn" onclick="shareCurrentGame()">↪ Share</button>
-      <button class="rbx-pill-btn" onclick="reportCurrentGame()">⚑ Report</button>
+      <button class="rbx-pill-btn" onclick="shareComingSoon()">↪ Share (в разработке)</button>
+      <button class="rbx-pill-btn" onclick="reportComingSoon()">⚑ Report (в разработке)</button>
     </div>
 
     <div class="rbx-sec-title">Description</div>
     <p id="rbxDesc" class="rbx-desc"></p>
     <button id="rbxMoreBtn" class="rbx-more-link hidden" onclick="toggleDescExpand()">more</button>
 
-    <div class="rbx-store-head">Store <span>&rsaquo;</span></div>
-    <div id="rbxStoreRow" class="rbx-store-row"></div>
+    <div class="rbx-store-head">Store</div>
+    <div class="rbx-store-box">Store пока в разработке</div>
 
     <div class="rbx-sec-title">Information</div>
     <div class="rbx-info-list">
@@ -535,15 +602,15 @@ footer{text-align:center;color:#8791a1;padding:30px}
       </div>
       <div class="rbx-info-row">
         <span class="rbx-info-label">Content Maturity</span>
-        <button class="rbx-info-link" onclick="toggleSubPanel('maturity')">Minimal &rsaquo;</button>
+        <button id="rbxInfoMaturityBtn" class="rbx-info-link" onclick="toggleSubPanel('maturity')">Content May Vary &rsaquo;</button>
       </div>
       <div class="rbx-info-row">
         <span class="rbx-info-label">Developer</span>
-        <button id="rbxInfoDevBtn" class="rbx-info-link" onclick="toggleSubPanel('developer')">Creator &rsaquo;</button>
+        <span class="rbx-info-val">Belblox</span>
       </div>
       <div class="rbx-info-row">
         <span class="rbx-info-label">Server Size</span>
-        <span id="rbxInfoServerSize" class="rbx-info-val">16</span>
+        <span class="rbx-info-val" style="color:#94a3b8">В разработке</span>
       </div>
       <div class="rbx-info-row">
         <span class="rbx-info-label">Genre</span>
@@ -551,7 +618,7 @@ footer{text-align:center;color:#8791a1;padding:30px}
       </div>
       <div class="rbx-info-row">
         <span class="rbx-info-label">Subgenre</span>
-        <span id="rbxInfoSubgenre" class="rbx-info-val">Multiplayer</span>
+        <span id="rbxInfoSubgenre" class="rbx-info-val">Exploration</span>
       </div>
       <div class="rbx-info-row">
         <span class="rbx-info-label">Created</span>
@@ -563,19 +630,19 @@ footer{text-align:center;color:#8791a1;padding:30px}
       </div>
       <div class="rbx-info-row">
         <span class="rbx-info-label">Voice Chat</span>
-        <span class="rbx-info-val">Supported</span>
+        <span class="rbx-info-val" style="color:#94a3b8">В разработке</span>
       </div>
       <div class="rbx-info-row">
         <span class="rbx-info-label">Camera</span>
-        <span class="rbx-info-val">Supported</span>
+        <span class="rbx-info-val" style="color:#94a3b8">В разработке</span>
       </div>
       <div class="rbx-info-row">
         <span class="rbx-info-label">Badges</span>
-        <button class="rbx-info-link" onclick="toggleSubPanel('badges')">View &rsaquo;</button>
+        <button class="rbx-info-link" onclick="toggleSubPanel('badges')">В разработке &rsaquo;</button>
       </div>
       <div class="rbx-info-row" style="border-bottom:0">
         <span class="rbx-info-label">Servers</span>
-        <button class="rbx-info-link" onclick="toggleSubPanel('servers')">View &rsaquo;</button>
+        <button class="rbx-info-link" onclick="toggleSubPanel('servers')">В разработке &rsaquo;</button>
       </div>
     </div>
 
@@ -586,9 +653,9 @@ footer{text-align:center;color:#8791a1;padding:30px}
   </div>
 
   <div class="rbx-bottom-bar">
-    <button class="rbx-circle-btn" title="More options" onclick="toggleSubPanel('servers')">•••</button>
-    <button class="rbx-circle-btn" title="Server list" onclick="toggleSubPanel('servers')">◫</button>
-    <button class="rbx-play-btn" title="Play" onclick="quickPlayCurrentGame()">▶</button>
+    <button class="rbx-circle-btn" title="В разработке" onclick="showComingSoonAlert('Кнопка •••')">•••</button>
+    <button class="rbx-circle-btn" title="В разработке" onclick="showComingSoonAlert('Кнопка ◫')">◫</button>
+    <button class="rbx-play-btn" title="Играть" onclick="quickPlayCurrentGame()">▶ Играть</button>
   </div>
 </div>
 
@@ -1396,7 +1463,7 @@ function buildFeaturedRecCard(game) {
 
   const meta = document.createElement("div");
   meta.className = "rec-card-meta";
-  meta.textContent = `👍 ${getGameRatingText(game)} Rating`;
+  meta.textContent = getTrueRatingBadgeText(game);
 
   card.append(thumb, title);
   if (Array.isArray(game.badges) && game.badges.length) {
@@ -1431,7 +1498,7 @@ function buildGridRecCard(game) {
 
   const meta = document.createElement("div");
   meta.className = "rec-card-meta";
-  meta.textContent = `👍 ${getGameRatingText(game)} Rating`;
+  meta.textContent = getTrueRatingBadgeText(game);
 
   card.append(thumb, title, meta);
   return card;
@@ -1462,10 +1529,23 @@ function buildContinueSquareCard(game) {
 
   const meta = document.createElement("div");
   meta.className = "continue-meta";
-  meta.innerHTML = `<span>👍 ${getGameRatingText(game)}</span>`;
+  meta.innerHTML = `<span>${escapeHtml(getTrueRatingBadgeText(game))}</span>`;
 
   card.append(thumb, title, meta);
   return card;
+}
+
+function getFavoriteGameIds() {
+  try {
+    return allPublishedGames
+      .filter(function(g) {
+        const m = getGameStatsStorage(g.id);
+        return Boolean(m.favorite);
+      })
+      .map(function(g) { return g.id; });
+  } catch (e) {
+    return [];
+  }
 }
 
 function renderHomeCatalog() {
@@ -1481,21 +1561,31 @@ function renderHomeCatalog() {
   contContainer.replaceChildren();
   moreContainer.replaceChildren();
 
+  let favSection = document.getElementById("favoriteSection");
+  if (!favSection) {
+    favSection = document.createElement("div");
+    favSection.id = "favoriteSection";
+    favSection.className = "hidden";
+    favSection.innerHTML = `<h2 class="section-title">Favorite <span style="font-size:22px;line-height:1">&rsaquo;</span></h2><div id="favoriteList" class="continue-row"></div>`;
+    moreContainer.insertAdjacentElement("afterend", favSection);
+  }
+  const favContainer = document.getElementById("favoriteList");
+  favContainer.replaceChildren();
+
   if (!allPublishedGames.length) {
     contSection.classList.add("hidden");
+    favSection.classList.add("hidden");
     status.textContent = "No games published yet. Check back soon!";
     return;
   }
   status.textContent = "";
 
-  // 1. Recommended For You (верхний блок): 1 большая карточка 16:9 + 2 карточки 16:9 в ряд
   featuredBox.append(buildFeaturedRecCard(allPublishedGames[0]));
   const topPair = allPublishedGames.slice(1, 3);
   topPair.forEach(function(g) {
     topContainer.append(buildGridRecCard(g));
   });
 
-  // 2. Continue >: горизонтальный ряд квадратных карточек 1:1
   const playedIds = getPlayedGameIds();
   const continueGames = playedIds
     .map(function(id) { return allPublishedGames.find(function(g) { return g.id === id; }); })
@@ -1510,11 +1600,32 @@ function renderHomeCatalog() {
     contSection.classList.add("hidden");
   }
 
-  // 3. Recommended For You (нижний блок): сетка 2 колонки из прямоугольных карточек 16:9
-  const moreGames = allPublishedGames.length > 3 ? allPublishedGames.slice(3) : allPublishedGames;
+  const favIds = getFavoriteGameIds();
+  const favGames = favIds
+    .map(function(id) { return allPublishedGames.find(function(g) { return g.id === id; }); })
+    .filter(Boolean);
+
+  const recommendedPool = favGames.length
+    ? allPublishedGames.slice().sort(function(a, b) {
+        const aFav = favIds.includes(a.id) ? 1 : 0;
+        const bFav = favIds.includes(b.id) ? 1 : 0;
+        return bFav - aFav;
+      })
+    : allPublishedGames;
+
+  const moreGames = recommendedPool.length > 3 ? recommendedPool.slice(3) : recommendedPool;
   moreGames.forEach(function(g) {
     moreContainer.append(buildGridRecCard(g));
   });
+
+  if (favGames.length) {
+    favSection.classList.remove("hidden");
+    favGames.forEach(function(g) {
+      favContainer.append(buildContinueSquareCard(g));
+    });
+  } else {
+    favSection.classList.add("hidden");
+  }
 }
 
 async function loadGames() {
@@ -1757,6 +1868,10 @@ async function saveGameFromEditor(prefix) {
       if (coverErr) throw coverErr;
     }
 
+    const maturity = document.getElementById(`${prefix}GameMaturity`)?.value || "may_vary";
+    const genre = document.getElementById(`${prefix}GameGenre`)?.value || "Adventure";
+    const subgenre = document.getElementById(`${prefix}GameSubgenre`)?.value || "Exploration";
+
     const payload = {
       title,
       description,
@@ -1765,16 +1880,24 @@ async function saveGameFromEditor(prefix) {
       published,
       badges: Array.from(badgesSet),
       file_size_bytes: fileSizeBytes,
-      author_id: existingGame ? existingGame.author_id : currentUser.id
+      author_id: existingGame ? existingGame.author_id : currentUser.id,
+      maturity,
+      genre,
+      subgenre
     };
 
     if (editingId) {
       let { error: updErr } = await db.from("games").update(payload).eq("id", editingId);
-      if (updErr && (updErr.message.includes("badges") || updErr.message.includes("file_size_bytes") || updErr.message.includes("author_id"))) {
+      if (updErr) {
         const fb = { title, description, game_file_path: gamePath, cover_path: coverPath, published };
         ({ error: updErr } = await db.from("games").update(fb).eq("id", editingId));
       }
       if (updErr) throw updErr;
+      setGameStatsStorage(editingId, {
+        maturity: document.getElementById(`${prefix}GameMaturity`)?.value || "may_vary",
+        genre: document.getElementById(`${prefix}GameGenre`)?.value || "Adventure",
+        subgenre: document.getElementById(`${prefix}GameSubgenre`)?.value || "Exploration"
+      });
 
       const oldToRemove = [];
       if (gameFile && existingGame && existingGame.game_file_path && existingGame.game_file_path !== gamePath) {
@@ -1788,12 +1911,19 @@ async function saveGameFromEditor(prefix) {
       message(`${prefix}UploadMessage`, "Game updated!");
       resetEditorForm(prefix);
     } else {
-      let { error: insErr } = await db.from("games").insert(payload);
-      if (insErr && (insErr.message.includes("badges") || insErr.message.includes("file_size_bytes") || insErr.message.includes("author_id"))) {
+      let { data: insertedGame, error: insErr } = await db.from("games").insert(payload).select("id").single();
+      if (insErr) {
         const fb = { title, description, game_file_path: gamePath, cover_path: coverPath, published };
-        ({ error: insErr } = await db.from("games").insert(fb));
+        ({ data: insertedGame, error: insErr } = await db.from("games").insert(fb).select("id").single());
       }
       if (insErr) throw insErr;
+      if (insertedGame && insertedGame.id) {
+        setGameStatsStorage(insertedGame.id, {
+          maturity: document.getElementById(`${prefix}GameMaturity`)?.value || "may_vary",
+          genre: document.getElementById(`${prefix}GameGenre`)?.value || "Adventure",
+          subgenre: document.getElementById(`${prefix}GameSubgenre`)?.value || "Exploration"
+        });
+      }
 
       message(`${prefix}UploadMessage`, "Game published!");
       resetEditorForm(prefix);
@@ -2071,7 +2201,7 @@ function escapeHtml(str) {
     .replaceAll('"', "&quot;");
 }
 
-// --- ROBLOX GAME DETAIL MENU & SERVER BRIDGE ---
+// --- BELBLOX GAME DETAIL MENU & SERVER BRIDGE ---
 const BELBLOX_SESSION_ID = "sess_" + (crypto.randomUUID ? crypto.randomUUID().slice(0, 12) : Math.random().toString(36).slice(2, 14));
 let activeDetailGame = null;
 let activeServerId = null;
@@ -2079,12 +2209,28 @@ let heartbeatTimer = null;
 let activeSubPanel = null;
 let descExpanded = false;
 
-const DEMO_STORE_ITEMS = [
-  { name: "+2 Pet Slots", price: "200", icon: "🐾" },
-  { name: "x2 Everything", price: "400", icon: "⚡" },
-  { name: "10 Boosts", price: "40", icon: "🚀" },
-  { name: "VIP Pass", price: "250", icon: "👑" }
-];
+const MATURITY_CONFIG = {
+  may_vary: {
+    shortLabel: "Content May Vary",
+    title: "Content May Vary",
+    desc: "Создатель не заполнил полную анкету оценки контента."
+  },
+  light: {
+    shortLabel: "Лёгкий",
+    title: "Лёгкий",
+    desc: "Повторяющееся лёгкое насилие, мультяшная кровь, немного грубого юмора."
+  },
+  moderate: {
+    shortLabel: "Умеренный",
+    title: "Умеренный",
+    desc: "Умеренное насилие, немного реалистичной крови, более выраженные элементы страха."
+  },
+  restricted: {
+    shortLabel: "Ограниченный (18+)",
+    title: "Ограниченный (18+)",
+    desc: "Сильное насилие, реалистичная кровь, алкоголь, грубая речь и другие взрослые темы."
+  }
+};
 
 function getCurrentPlayerIdentity() {
   const playerId = currentUser ? currentUser.id : BELBLOX_SESSION_ID;
@@ -2117,6 +2263,47 @@ function setGameStatsStorage(gameId, patch) {
   return next;
 }
 
+function getGameVotes(game) {
+  const meta = getGameStatsStorage(game.id);
+  const likes = Number(meta.likes || 0);
+  const dislikes = Number(meta.dislikes || 0);
+  const total = likes + dislikes;
+  if (total <= 0) {
+    return { likes: 0, dislikes: 0, total: 0, likePct: null, dislikePct: null };
+  }
+  const likePct = Math.round((likes / total) * 100);
+  const dislikePct = 100 - likePct;
+  return { likes, dislikes, total, likePct, dislikePct };
+}
+
+function getTrueRatingBadgeText(game) {
+  const v = getGameVotes(game);
+  if (v.total <= 0) return "Нет рейтинга";
+  return `${v.likePct}% 👍 / ${v.dislikePct}% 👎`;
+}
+
+function getTrueActiveCount(game) {
+  const meta = getGameStatsStorage(game.id);
+  const n = Number(meta.liveActiveCount || 0);
+  return n > 0 ? n : 0;
+}
+
+function getGameMaturityKey(game) {
+  const meta = getGameStatsStorage(game.id);
+  const raw = game.maturity || meta.maturity || "may_vary";
+  return MATURITY_CONFIG[raw] ? raw : "may_vary";
+}
+
+function getGameGenreText(game) {
+  const meta = getGameStatsStorage(game.id);
+  return game.genre || meta.genre || "Adventure";
+}
+
+function getGameSubgenreText(game) {
+  const meta = getGameStatsStorage(game.id);
+  return game.subgenre || meta.subgenre || "Exploration";
+}
+
 function formatVisitsCount(game) {
   const meta = getGameStatsStorage(game.id);
   const base = Number(game.visits || meta.visits || 0);
@@ -2126,10 +2313,30 @@ function formatVisitsCount(game) {
 }
 
 function formatShortDate(isoStr) {
-  if (!isoStr) return "11/2026";
+  if (!isoStr) return "—";
   const d = new Date(isoStr);
-  if (isNaN(d.getTime())) return "11/2026";
+  if (isNaN(d.getTime())) return "—";
   return `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
+}
+
+function syncRatingDisplay(game) {
+  const v = getGameVotes(game);
+  const meta = getGameStatsStorage(game.id);
+  const likeBtn = document.getElementById("rbxLikeBtn");
+  const dislikeBtn = document.getElementById("rbxDislikeBtn");
+  const likePctEl = document.getElementById("rbxLikePct");
+  const dislikePctEl = document.getElementById("rbxDislikePct");
+
+  likeBtn.classList.toggle("active", Boolean(meta.userVote === "like"));
+  dislikeBtn.classList.toggle("active", Boolean(meta.userVote === "dislike"));
+
+  if (v.total <= 0) {
+    likePctEl.textContent = "Нет рейтинга";
+    dislikePctEl.textContent = "";
+  } else {
+    likePctEl.textContent = `${v.likePct}%`;
+    dislikePctEl.textContent = `${v.dislikePct}%`;
+  }
 }
 
 function openGameDetail(game) {
@@ -2143,11 +2350,12 @@ function openGameDetail(game) {
   document.getElementById("rbxSubPanel").classList.add("hidden");
 
   const meta = getGameStatsStorage(game.id);
-  const devLabel = game.author_name || "Belblox Creator";
+  const matKey = getGameMaturityKey(game);
+  const matInfo = MATURITY_CONFIG[matKey];
 
   document.getElementById("rbxTitle").textContent = game.title || "Belblox Game";
-  document.getElementById("rbxDev").textContent = devLabel;
-  document.getElementById("rbxMaturity").textContent = "Maturity: Minimal";
+  document.getElementById("rbxDev").textContent = "Belblox";
+  document.getElementById("rbxMaturity").textContent = `Maturity: ${matInfo.shortLabel}`;
 
   const iconWrap = document.getElementById("rbxIconWrap");
   iconWrap.replaceChildren();
@@ -2179,15 +2387,12 @@ function openGameDetail(game) {
     bannerWrap.append(bph);
   }
 
-  document.getElementById("rbxLikePct").textContent = getGameRatingText(game);
-  document.getElementById("rbxLikeBtn").classList.toggle("active", Boolean(meta.liked));
-  document.getElementById("rbxDislikeBtn").classList.toggle("active", Boolean(meta.disliked));
-  document.getElementById("rbxActiveCount").textContent = String(meta.activePlayers || 1);
-  document.getElementById("rbxNotifyBtn").classList.toggle("active", Boolean(meta.notify));
+  syncRatingDisplay(game);
+  document.getElementById("rbxActiveCount").textContent = `${getTrueActiveCount(game)} Active`;
   document.getElementById("rbxFavBtn").classList.toggle("active", Boolean(meta.favorite));
-  document.getElementById("rbxFavBtn").textContent = meta.favorite ? "★ Favorited" : "☆ Favorite";
+  document.getElementById("rbxFavBtn").textContent = meta.favorite ? "★ Favorite" : "☆ Favorite";
 
-  const fullDesc = game.description || "No description provided yet.";
+  const fullDesc = game.description || "Описание пока не добавлено.";
   const descEl = document.getElementById("rbxDesc");
   const moreBtn = document.getElementById("rbxMoreBtn");
   if (fullDesc.length > 140) {
@@ -2199,27 +2404,10 @@ function openGameDetail(game) {
     moreBtn.classList.add("hidden");
   }
 
-  const storeRow = document.getElementById("rbxStoreRow");
-  storeRow.replaceChildren();
-  DEMO_STORE_ITEMS.forEach(function(item) {
-    const card = document.createElement("div");
-    card.className = "rbx-pass-card";
-    card.innerHTML = `
-      <div class="rbx-pass-thumb">${item.icon}</div>
-      <div class="rbx-pass-name">${escapeHtml(item.name)}</div>
-      <div class="rbx-pass-price">🪙 ${escapeHtml(item.price)}</div>
-    `;
-    card.onclick = function() {
-      alert(`Store item "${item.name}" (${item.price} Coins) — coming soon!`);
-    };
-    storeRow.append(card);
-  });
-
   document.getElementById("rbxInfoVisits").textContent = formatVisitsCount(game);
-  document.getElementById("rbxInfoDevBtn").textContent = `${devLabel} ›`;
-  document.getElementById("rbxInfoServerSize").textContent = String(game.max_players || 16);
-  document.getElementById("rbxInfoGenre").textContent = "Adventure";
-  document.getElementById("rbxInfoSubgenre").textContent = "Multiplayer";
+  document.getElementById("rbxInfoMaturityBtn").innerHTML = `${escapeHtml(matInfo.shortLabel)} &rsaquo;`;
+  document.getElementById("rbxInfoGenre").textContent = getGameGenreText(game);
+  document.getElementById("rbxInfoSubgenre").textContent = getGameSubgenreText(game);
   document.getElementById("rbxInfoCreated").textContent = formatShortDate(game.created_at);
   document.getElementById("rbxInfoUpdated").textContent = formatShortDate(game.updated_at || game.created_at);
 
@@ -2237,7 +2425,7 @@ function openGameDetail(game) {
     c.innerHTML = `
       ${thumbHtml}
       <div class="rbx-also-title">${escapeHtml(og.title)}</div>
-      <div class="rbx-also-meta"><span>👍 ${getGameRatingText(og)}</span><span>👥 1</span></div>
+      <div class="rbx-also-meta"><span>${escapeHtml(getTrueRatingBadgeText(og))}</span><span>👥 ${getTrueActiveCount(og)}</span></div>
     `;
     alsoRow.append(c);
   });
@@ -2262,28 +2450,44 @@ function toggleDescExpand() {
 
 function toggleGameLike() {
   if (!activeDetailGame) return;
-  const cur = getGameStatsStorage(activeDetailGame.id);
-  const nextLiked = !cur.liked;
-  setGameStatsStorage(activeDetailGame.id, { liked: nextLiked, disliked: false });
-  document.getElementById("rbxLikeBtn").classList.toggle("active", nextLiked);
-  document.getElementById("rbxDislikeBtn").classList.remove("active");
+  const meta = getGameStatsStorage(activeDetailGame.id);
+  let likes = Number(meta.likes || 0);
+  let dislikes = Number(meta.dislikes || 0);
+  let userVote = meta.userVote || null;
+
+  if (userVote === "like") {
+    likes = Math.max(0, likes - 1);
+    userVote = null;
+  } else {
+    if (userVote === "dislike") dislikes = Math.max(0, dislikes - 1);
+    likes += 1;
+    userVote = "like";
+  }
+
+  setGameStatsStorage(activeDetailGame.id, { likes, dislikes, userVote });
+  syncRatingDisplay(activeDetailGame);
+  renderHomeCatalog();
 }
 
 function toggleGameDislike() {
   if (!activeDetailGame) return;
-  const cur = getGameStatsStorage(activeDetailGame.id);
-  const nextDisliked = !cur.disliked;
-  setGameStatsStorage(activeDetailGame.id, { disliked: nextDisliked, liked: false });
-  document.getElementById("rbxDislikeBtn").classList.toggle("active", nextDisliked);
-  document.getElementById("rbxLikeBtn").classList.remove("active");
-}
+  const meta = getGameStatsStorage(activeDetailGame.id);
+  let likes = Number(meta.likes || 0);
+  let dislikes = Number(meta.dislikes || 0);
+  let userVote = meta.userVote || null;
 
-function toggleGameNotify() {
-  if (!activeDetailGame) return;
-  const cur = getGameStatsStorage(activeDetailGame.id);
-  const nextNotify = !cur.notify;
-  setGameStatsStorage(activeDetailGame.id, { notify: nextNotify });
-  document.getElementById("rbxNotifyBtn").classList.toggle("active", nextNotify);
+  if (userVote === "dislike") {
+    dislikes = Math.max(0, dislikes - 1);
+    userVote = null;
+  } else {
+    if (userVote === "like") likes = Math.max(0, likes - 1);
+    dislikes += 1;
+    userVote = "dislike";
+  }
+
+  setGameStatsStorage(activeDetailGame.id, { likes, dislikes, userVote });
+  syncRatingDisplay(activeDetailGame);
+  renderHomeCatalog();
 }
 
 function toggleGameFavorite() {
@@ -2293,21 +2497,32 @@ function toggleGameFavorite() {
   setGameStatsStorage(activeDetailGame.id, { favorite: nextFav });
   const btn = document.getElementById("rbxFavBtn");
   btn.classList.toggle("active", nextFav);
-  btn.textContent = nextFav ? "★ Favorited" : "☆ Favorite";
+  btn.textContent = nextFav ? "★ Favorite" : "☆ Favorite";
+  renderHomeCatalog();
+}
+
+function showComingSoonAlert(name) {
+  alert(`${name} пока в разработке.`);
+}
+
+function notifyComingSoon() {
+  showComingSoonAlert("Notify");
 }
 
 function shareCurrentGame() {
-  if (!activeDetailGame) return;
-  const txt = `${activeDetailGame.title} on Belblox — ${location.href}`;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).catch(function() {});
-  }
-  alert("Game link copied!");
+  showComingSoonAlert("Share");
+}
+
+function shareComingSoon() {
+  showComingSoonAlert("Share");
 }
 
 function reportCurrentGame() {
-  if (!activeDetailGame) return;
-  alert(`Report submitted for "${activeDetailGame.title}".`);
+  showComingSoonAlert("Report");
+}
+
+function reportComingSoon() {
+  showComingSoonAlert("Report");
 }
 
 async function toggleSubPanel(kind) {
@@ -2322,45 +2537,12 @@ async function toggleSubPanel(kind) {
   box.classList.remove("hidden");
 
   if (kind === "maturity") {
-    box.innerHTML = `<strong>Content Maturity: Minimal</strong><p class="muted" style="margin:6px 0 0">Suitable for all players on Belblox.</p>`;
-  } else if (kind === "developer") {
-    box.innerHTML = `<strong>Developer: ${escapeHtml(activeDetailGame.author_name || "Belblox Creator")}</strong><p class="muted" style="margin:6px 0 0">Published on Belblox.</p>`;
+    const matInfo = MATURITY_CONFIG[getGameMaturityKey(activeDetailGame)];
+    box.innerHTML = `<strong>Content Maturity: ${escapeHtml(matInfo.title)}</strong><p class="muted" style="margin:6px 0 0">${escapeHtml(matInfo.desc)}</p>`;
   } else if (kind === "badges") {
-    const bList = Array.isArray(activeDetailGame.badges) && activeDetailGame.badges.length
-      ? activeDetailGame.badges.join(", ")
-      : "No badges assigned yet.";
-    box.innerHTML = `<strong>Game Badges</strong><p class="muted" style="margin:6px 0 0">${escapeHtml(bList)}</p>`;
+    box.innerHTML = `<strong>Badges</strong><p class="muted" style="margin:6px 0 0">Badges пока в разработке.</p>`;
   } else if (kind === "servers") {
-    box.innerHTML = `<strong>Servers</strong><p class="muted" style="margin:6px 0 8px">Loading active servers...</p><div id="rbxServersDynamic"></div>`;
-    const cutoffIso = new Date(Date.now() - 45000).toISOString();
-    const { data: servers, error } = await db
-      .from("game_servers")
-      .select("id,name,max_players,status,updated_at")
-      .eq("game_id", activeDetailGame.id)
-      .eq("status", "active")
-      .gte("updated_at", cutoffIso);
-
-    const dyn = document.getElementById("rbxServersDynamic");
-    if (!dyn) return;
-    if (error || !servers || !servers.length) {
-      dyn.innerHTML = `<p class="muted" style="margin:0">No active rooms yet. Press ▶ to auto-join or start a new server.</p>`;
-      return;
-    }
-    dyn.innerHTML = "";
-    const gRef = activeDetailGame;
-    servers.forEach(function(s) {
-      const item = document.createElement("div");
-      item.className = "rbx-srv-item";
-      item.innerHTML = `<span><strong>${escapeHtml(s.name || "Server")}</strong> <span class="muted">(max ${s.max_players || 16})</span></span>`;
-      const btn = document.createElement("button");
-      btn.className = "small";
-      btn.textContent = "Join";
-      btn.onclick = function() {
-        joinServerAndLaunch(gRef, s.id);
-      };
-      item.append(btn);
-      dyn.append(item);
-    });
+    box.innerHTML = `<strong>Servers</strong><p class="muted" style="margin:6px 0 0">Servers пока в разработке.</p>`;
   }
 }
 
