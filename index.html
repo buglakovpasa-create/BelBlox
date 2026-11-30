@@ -84,6 +84,56 @@ label{font-weight:bold;font-size:13px;display:block;color:#2c3648}
 .game-modal{position:fixed;inset:0;background:#0f172ae6;z-index:100;display:flex;flex-direction:column}
 .game-modal-bar{background:#161e2e;color:white;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .game-modal iframe{flex:1;width:100%;height:100%;border:0;background:#111827;display:block}
+
+/* Roblox Game Detail Bottom-Sheet / Page Modal */
+.rbx-detail-modal{position:fixed;inset:0;background:#0b0d12;z-index:90;display:flex;flex-direction:column;color:#f3f5f8;overflow:hidden}
+.rbx-topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#0b0d12;border-bottom:1px solid #1e232d;flex:0 0 auto}
+.rbx-close-btn{background:transparent;color:#f3f5f8;font-size:24px;line-height:1;padding:4px 10px;border-radius:10px}
+.rbx-close-btn:hover{background:#1c212b;filter:none}
+.rbx-scroll{flex:1;overflow-y:auto;padding:14px 16px 96px;max-width:760px;width:100%;margin:0 auto}
+.rbx-header-row{display:flex;gap:14px;align-items:flex-start}
+.rbx-icon{width:76px;height:76px;border-radius:16px;object-fit:cover;background:#1c222d;flex:0 0 auto;border:1px solid #2b3240}
+.rbx-icon-ph{width:76px;height:76px;border-radius:16px;background:linear-gradient(135deg,#253352,#162922);display:grid;place-items:center;font-size:34px;flex:0 0 auto;border:1px solid #2b3240}
+.rbx-title{margin:0 0 6px;font-size:21px;font-weight:800;line-height:1.22;color:#ffffff}
+.rbx-dev{font-size:14px;color:#c9d1de;margin-bottom:3px}
+.rbx-maturity{font-size:13px;color:#9aa4b2}
+.rbx-banner-wrap{margin:14px 0;border-radius:14px;overflow:hidden;background:#161a22;aspect-ratio:16/9;border:1px solid #232936}
+.rbx-banner-img{width:100%;height:100%;object-fit:cover;display:block}
+.rbx-banner-ph{width:100%;height:100%;background:linear-gradient(135deg,#1d2942,#162e24);display:grid;place-items:center;font-size:52px}
+.rbx-actions-row{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.rbx-actions-row::-webkit-scrollbar{display:none}
+.rbx-pill-btn{background:#232730;color:#eef2f7;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:0 0 auto}
+.rbx-pill-btn.active{background:#32b879;color:#ffffff}
+.rbx-sec-title{font-size:18px;font-weight:800;color:#ffffff;margin:18px 0 10px}
+.rbx-desc{font-size:14.5px;line-height:1.5;color:#d6dde7;margin:0}
+.rbx-more-link{color:#ffffff;text-decoration:underline;font-weight:700;background:none;padding:0;margin-top:6px;display:inline-block;font-size:14px}
+.rbx-more-link:hover{filter:none;opacity:.85}
+.rbx-store-head{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:800;color:#ffffff;margin:22px 0 10px}
+.rbx-store-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.rbx-store-row::-webkit-scrollbar{display:none}
+.rbx-pass-card{flex:0 0 112px;width:112px;display:flex;flex-direction:column;cursor:pointer}
+.rbx-pass-thumb{width:112px;height:112px;border-radius:14px;background:#232730;display:grid;place-items:center;font-size:38px;border:1px solid #303644}
+.rbx-pass-name{font-size:13px;font-weight:700;color:#eef2f7;margin:7px 0 6px;line-height:1.25;min-height:32px}
+.rbx-pass-price{background:#ffffff;color:#11141a;border-radius:10px;padding:6px 8px;font-size:13px;font-weight:800;text-align:center}
+.rbx-info-list{margin-top:8px}
+.rbx-info-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #1d222c;font-size:14px}
+.rbx-info-label{color:#a3adc0}
+.rbx-info-val{color:#ffffff;font-weight:700;text-align:right}
+.rbx-info-link{color:#ffffff;font-weight:700;background:none;padding:0;font-size:14px}
+.rbx-info-link:hover{filter:none;opacity:.8}
+.rbx-also-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.rbx-also-row::-webkit-scrollbar{display:none}
+.rbx-also-card{flex:0 0 124px;width:124px;cursor:pointer}
+.rbx-also-thumb{width:124px;height:124px;border-radius:14px;overflow:hidden;background:#1f2430;display:grid;place-items:center;font-size:38px}
+.rbx-also-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.rbx-also-title{font-size:13px;font-weight:700;color:#f3f5f8;margin:7px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbx-also-meta{font-size:11.5px;color:#aeb7c6;display:flex;justify-content:space-between;gap:6px}
+.rbx-bottom-bar{position:fixed;left:0;right:0;bottom:0;background:#11141a;border-top:1px solid #222733;padding:10px 14px;display:flex;align-items:center;gap:10px;z-index:92}
+.rbx-circle-btn{width:44px;height:44px;border-radius:999px;background:#232730;color:#ffffff;font-size:18px;display:grid;place-items:center;padding:0;flex:0 0 auto}
+.rbx-play-btn{flex:1;height:46px;border-radius:12px;background:#3563f6;color:#ffffff;font-size:20px;display:grid;place-items:center;padding:0}
+.rbx-subpanel{background:#181c24;border:1px solid #2a3140;border-radius:14px;padding:14px;margin:12px 0}
+.rbx-srv-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-radius:10px;background:#12151c;margin-top:8px;flex-wrap:wrap}
+
 footer{text-align:center;color:#8791a1;padding:30px}
 @media(max-width:820px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.avatar-layout{grid-template-columns:1fr}}
@@ -439,6 +489,108 @@ footer{text-align:center;color:#8791a1;padding:30px}
     </div>
   </section>
 </main>
+
+<!-- ROBLOX-STYLE GAME DETAIL MENU MODAL -->
+<div id="gameDetailModal" class="rbx-detail-modal hidden">
+  <div class="rbx-topbar">
+    <button class="rbx-close-btn" onclick="closeGameDetail()" aria-label="Close">✕</button>
+    <span id="rbxTopGameHint" class="muted" style="font-size:12px">Game Details</span>
+    <span style="width:34px"></span>
+  </div>
+
+  <div class="rbx-scroll">
+    <div class="rbx-header-row">
+      <div id="rbxIconWrap"></div>
+      <div style="min-width:0;flex:1">
+        <h2 id="rbxTitle" class="rbx-title">Game Title</h2>
+        <div id="rbxDev" class="rbx-dev">Belblox Creator</div>
+        <div id="rbxMaturity" class="rbx-maturity">Maturity: Minimal</div>
+      </div>
+    </div>
+
+    <div id="rbxBannerWrap" class="rbx-banner-wrap"></div>
+
+    <div class="rbx-actions-row">
+      <button id="rbxLikeBtn" class="rbx-pill-btn" onclick="toggleGameLike()">👍 <span id="rbxLikePct">85%</span></button>
+      <button id="rbxDislikeBtn" class="rbx-pill-btn" onclick="toggleGameDislike()">👎</button>
+      <span class="rbx-pill-btn" style="cursor:default">👥 <span id="rbxActiveCount">1</span> active</span>
+      <button id="rbxNotifyBtn" class="rbx-pill-btn" onclick="toggleGameNotify()">🔔 Notify</button>
+      <button id="rbxFavBtn" class="rbx-pill-btn" onclick="toggleGameFavorite()">☆ Favorite</button>
+      <button class="rbx-pill-btn" onclick="shareCurrentGame()">↪ Share</button>
+      <button class="rbx-pill-btn" onclick="reportCurrentGame()">⚑ Report</button>
+    </div>
+
+    <div class="rbx-sec-title">Description</div>
+    <p id="rbxDesc" class="rbx-desc"></p>
+    <button id="rbxMoreBtn" class="rbx-more-link hidden" onclick="toggleDescExpand()">more</button>
+
+    <div class="rbx-store-head">Store <span>&rsaquo;</span></div>
+    <div id="rbxStoreRow" class="rbx-store-row"></div>
+
+    <div class="rbx-sec-title">Information</div>
+    <div class="rbx-info-list">
+      <div class="rbx-info-row">
+        <span class="rbx-info-label">Visits</span>
+        <span id="rbxInfoVisits" class="rbx-info-val">0</span>
+      </div>
+      <div class="rbx-info-row">
+        <span class="rbx-info-label">Content Maturity</span>
+        <button class="rbx-info-link" onclick="toggleSubPanel('maturity')">Minimal &rsaquo;</button>
+      </div>
+      <div class="rbx-info-row">
+        <span class="rbx-info-label">Developer</span>
+        <button id="rbxInfoDevBtn" class="rbx-info-link" onclick="toggleSubPanel('developer')">Creator &rsaquo;</button>
+      </div>
+      <div class="rbx-info-row">
+        <span class="rbx-info-label">Server Size</span>
+        <span id="rbxInfoServerSize" class="rbx-info-val">16</span>
+      </div>
+      <div class="rbx-info-row">
+        <span class="rbx-info-label">Genre</span>
+        <span id="rbxInfoGenre" class="rbx-info-val">Adventure</span>
+      </div>
+      <div class="rbx-info-row">
+        <span class="rbx-info-label">Subgenre</span>
+        <span id="rbxInfoSubgenre" class="rbx-info-val">Multiplayer</span>
+      </div>
+      <div class="rbx-info-row">
+        <span class="rbx-info-label">Created</span>
+        <span id="rbxInfoCreated" class="rbx-info-val">—</span>
+      </div>
+      <div class="rbx-info-row">
+        <span class="rbx-info-label">Updated</span>
+        <span id="rbxInfoUpdated" class="rbx-info-val">—</span>
+      </div>
+      <div class="rbx-info-row">
+        <span class="rbx-info-label">Voice Chat</span>
+        <span class="rbx-info-val">Supported</span>
+      </div>
+      <div class="rbx-info-row">
+        <span class="rbx-info-label">Camera</span>
+        <span class="rbx-info-val">Supported</span>
+      </div>
+      <div class="rbx-info-row">
+        <span class="rbx-info-label">Badges</span>
+        <button class="rbx-info-link" onclick="toggleSubPanel('badges')">View &rsaquo;</button>
+      </div>
+      <div class="rbx-info-row" style="border-bottom:0">
+        <span class="rbx-info-label">Servers</span>
+        <button class="rbx-info-link" onclick="toggleSubPanel('servers')">View &rsaquo;</button>
+      </div>
+    </div>
+
+    <div id="rbxSubPanel" class="rbx-subpanel hidden"></div>
+
+    <div class="rbx-sec-title">People Also Join</div>
+    <div id="rbxAlsoJoinRow" class="rbx-also-row"></div>
+  </div>
+
+  <div class="rbx-bottom-bar">
+    <button class="rbx-circle-btn" title="More options" onclick="toggleSubPanel('servers')">•••</button>
+    <button class="rbx-circle-btn" title="Server list" onclick="toggleSubPanel('servers')">◫</button>
+    <button class="rbx-play-btn" title="Play" onclick="quickPlayCurrentGame()">▶</button>
+  </div>
+</div>
 
 <!-- IN-APP GAME PLAYER MODAL -->
 <div id="gamePlayerModal" class="game-modal hidden">
@@ -1163,7 +1315,7 @@ function publicFile(path) {
   return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 }
 
-async function launchGame(game) {
+async function launchGame(game, serverId = null) {
   if (isUserBanned()) {
     alert("Your account is banned. You cannot launch games.");
     return;
@@ -1174,26 +1326,35 @@ async function launchGame(game) {
   }
 
   recordPlayedGame(game.id);
+  const meta = getGameStatsStorage(game.id);
+  setGameStatsStorage(game.id, { visits: Number(game.visits || meta.visits || 0) + 1 });
 
-  const fileUrl = publicFile(game.game_file_path);
+  const rawUrl = publicFile(game.game_file_path);
+  const launchUrl = buildGameLaunchUrl(rawUrl, game, serverId);
   const modal = document.getElementById("gamePlayerModal");
   const frame = document.getElementById("gameModalFrame");
   const titleEl = document.getElementById("gameModalTitle");
   const extLink = document.getElementById("gameModalExternal");
 
-  titleEl.textContent = game.title || "Belblox Game";
-  extLink.href = fileUrl;
+  titleEl.textContent = serverId
+    ? `${game.title || "Belblox Game"} · Server #${String(serverId).slice(0, 6)}`
+    : (game.title || "Belblox Game");
+  extLink.href = launchUrl;
   modal.classList.remove("hidden");
 
-  // Загружаем игру напрямую через src, чтобы сохранялся корректный base URL и не ломался canvas/WebGL/скрипты
+  frame.onload = function() {
+    postContextToGameFrame();
+  };
+
   frame.removeAttribute("srcdoc");
   frame.src = "about:blank";
   requestAnimationFrame(function() {
-    frame.src = fileUrl;
+    frame.src = launchUrl;
   });
 }
 
 function closeGameModal() {
+  stopServerHeartbeat();
   const modal = document.getElementById("gamePlayerModal");
   const frame = document.getElementById("gameModalFrame");
   modal.classList.add("hidden");
@@ -1213,7 +1374,7 @@ function getGameRatingText(game) {
 function buildFeaturedRecCard(game) {
   const card = document.createElement("article");
   card.className = "rec-featured-card";
-  card.onclick = function() { launchGame(game); };
+  card.onclick = function() { openGameDetail(game); };
 
   const thumb = document.createElement("div");
   thumb.className = "rec-featured-thumb";
@@ -1248,7 +1409,7 @@ function buildFeaturedRecCard(game) {
 function buildGridRecCard(game) {
   const card = document.createElement("article");
   card.className = "rec-grid-card";
-  card.onclick = function() { launchGame(game); };
+  card.onclick = function() { openGameDetail(game); };
 
   const thumb = document.createElement("div");
   thumb.className = "rec-grid-thumb";
@@ -1279,7 +1440,7 @@ function buildGridRecCard(game) {
 function buildContinueSquareCard(game) {
   const card = document.createElement("article");
   card.className = "continue-card";
-  card.onclick = function() { launchGame(game); };
+  card.onclick = function() { openGameDetail(game); };
 
   const thumb = document.createElement("div");
   thumb.className = "continue-thumb";
@@ -1909,6 +2070,430 @@ function escapeHtml(str) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 }
+
+// --- ROBLOX GAME DETAIL MENU & SERVER BRIDGE ---
+const BELBLOX_SESSION_ID = "sess_" + (crypto.randomUUID ? crypto.randomUUID().slice(0, 12) : Math.random().toString(36).slice(2, 14));
+let activeDetailGame = null;
+let activeServerId = null;
+let heartbeatTimer = null;
+let activeSubPanel = null;
+let descExpanded = false;
+
+const DEMO_STORE_ITEMS = [
+  { name: "+2 Pet Slots", price: "200", icon: "🐾" },
+  { name: "x2 Everything", price: "400", icon: "⚡" },
+  { name: "10 Boosts", price: "40", icon: "🚀" },
+  { name: "VIP Pass", price: "250", icon: "👑" }
+];
+
+function getCurrentPlayerIdentity() {
+  const playerId = currentUser ? currentUser.id : BELBLOX_SESSION_ID;
+  const nickname = currentUser
+    ? getDisplayName(currentProfile)
+    : ("Guest_" + BELBLOX_SESSION_ID.slice(-4));
+  const role = getEffectiveRole(currentProfile, currentUser);
+  const skin = currentUser ? savedSkin : getCurrentSkinFromInputs();
+  return {
+    playerId,
+    nickname,
+    role,
+    skin,
+    isGuest: !currentUser
+  };
+}
+
+function getGameStatsStorage(gameId) {
+  try {
+    return JSON.parse(localStorage.getItem("belblox_game_meta_" + gameId) || "{}");
+  } catch (e) {
+    return {};
+  }
+}
+
+function setGameStatsStorage(gameId, patch) {
+  const cur = getGameStatsStorage(gameId);
+  const next = Object.assign({}, cur, patch);
+  localStorage.setItem("belblox_game_meta_" + gameId, JSON.stringify(next));
+  return next;
+}
+
+function formatVisitsCount(game) {
+  const meta = getGameStatsStorage(game.id);
+  const base = Number(game.visits || meta.visits || 0);
+  if (base >= 1000000) return (base / 1000000).toFixed(1) + "M";
+  if (base >= 1000) return (base / 1000).toFixed(1) + "K";
+  return String(base);
+}
+
+function formatShortDate(isoStr) {
+  if (!isoStr) return "11/2026";
+  const d = new Date(isoStr);
+  if (isNaN(d.getTime())) return "11/2026";
+  return `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
+}
+
+function openGameDetail(game) {
+  if (isUserBanned()) {
+    alert("Your account is banned. You cannot open games.");
+    return;
+  }
+  activeDetailGame = game;
+  activeSubPanel = null;
+  descExpanded = false;
+  document.getElementById("rbxSubPanel").classList.add("hidden");
+
+  const meta = getGameStatsStorage(game.id);
+  const devLabel = game.author_name || "Belblox Creator";
+
+  document.getElementById("rbxTitle").textContent = game.title || "Belblox Game";
+  document.getElementById("rbxDev").textContent = devLabel;
+  document.getElementById("rbxMaturity").textContent = "Maturity: Minimal";
+
+  const iconWrap = document.getElementById("rbxIconWrap");
+  iconWrap.replaceChildren();
+  if (game.cover_path) {
+    const ic = document.createElement("img");
+    ic.className = "rbx-icon";
+    ic.src = publicFile(game.cover_path);
+    ic.alt = game.title;
+    iconWrap.append(ic);
+  } else {
+    const iph = document.createElement("div");
+    iph.className = "rbx-icon-ph";
+    iph.textContent = "🎮";
+    iconWrap.append(iph);
+  }
+
+  const bannerWrap = document.getElementById("rbxBannerWrap");
+  bannerWrap.replaceChildren();
+  if (game.cover_path) {
+    const bimg = document.createElement("img");
+    bimg.className = "rbx-banner-img";
+    bimg.src = publicFile(game.cover_path);
+    bimg.alt = game.title;
+    bannerWrap.append(bimg);
+  } else {
+    const bph = document.createElement("div");
+    bph.className = "rbx-banner-ph";
+    bph.textContent = "🌌";
+    bannerWrap.append(bph);
+  }
+
+  document.getElementById("rbxLikePct").textContent = getGameRatingText(game);
+  document.getElementById("rbxLikeBtn").classList.toggle("active", Boolean(meta.liked));
+  document.getElementById("rbxDislikeBtn").classList.toggle("active", Boolean(meta.disliked));
+  document.getElementById("rbxActiveCount").textContent = String(meta.activePlayers || 1);
+  document.getElementById("rbxNotifyBtn").classList.toggle("active", Boolean(meta.notify));
+  document.getElementById("rbxFavBtn").classList.toggle("active", Boolean(meta.favorite));
+  document.getElementById("rbxFavBtn").textContent = meta.favorite ? "★ Favorited" : "☆ Favorite";
+
+  const fullDesc = game.description || "No description provided yet.";
+  const descEl = document.getElementById("rbxDesc");
+  const moreBtn = document.getElementById("rbxMoreBtn");
+  if (fullDesc.length > 140) {
+    descEl.textContent = fullDesc.slice(0, 140) + "...";
+    moreBtn.classList.remove("hidden");
+    moreBtn.textContent = "more";
+  } else {
+    descEl.textContent = fullDesc;
+    moreBtn.classList.add("hidden");
+  }
+
+  const storeRow = document.getElementById("rbxStoreRow");
+  storeRow.replaceChildren();
+  DEMO_STORE_ITEMS.forEach(function(item) {
+    const card = document.createElement("div");
+    card.className = "rbx-pass-card";
+    card.innerHTML = `
+      <div class="rbx-pass-thumb">${item.icon}</div>
+      <div class="rbx-pass-name">${escapeHtml(item.name)}</div>
+      <div class="rbx-pass-price">🪙 ${escapeHtml(item.price)}</div>
+    `;
+    card.onclick = function() {
+      alert(`Store item "${item.name}" (${item.price} Coins) — coming soon!`);
+    };
+    storeRow.append(card);
+  });
+
+  document.getElementById("rbxInfoVisits").textContent = formatVisitsCount(game);
+  document.getElementById("rbxInfoDevBtn").textContent = `${devLabel} ›`;
+  document.getElementById("rbxInfoServerSize").textContent = String(game.max_players || 16);
+  document.getElementById("rbxInfoGenre").textContent = "Adventure";
+  document.getElementById("rbxInfoSubgenre").textContent = "Multiplayer";
+  document.getElementById("rbxInfoCreated").textContent = formatShortDate(game.created_at);
+  document.getElementById("rbxInfoUpdated").textContent = formatShortDate(game.updated_at || game.created_at);
+
+  const alsoRow = document.getElementById("rbxAlsoJoinRow");
+  alsoRow.replaceChildren();
+  const others = allPublishedGames.filter(function(g) { return g.id !== game.id; });
+  const listToShow = others.length ? others : allPublishedGames;
+  listToShow.forEach(function(og) {
+    const c = document.createElement("div");
+    c.className = "rbx-also-card";
+    c.onclick = function() { openGameDetail(og); };
+    const thumbHtml = og.cover_path
+      ? `<div class="rbx-also-thumb"><img src="${escapeHtml(publicFile(og.cover_path))}" alt="${escapeHtml(og.title)}"></div>`
+      : `<div class="rbx-also-thumb">🎮</div>`;
+    c.innerHTML = `
+      ${thumbHtml}
+      <div class="rbx-also-title">${escapeHtml(og.title)}</div>
+      <div class="rbx-also-meta"><span>👍 ${getGameRatingText(og)}</span><span>👥 1</span></div>
+    `;
+    alsoRow.append(c);
+  });
+
+  document.getElementById("gameDetailModal").classList.remove("hidden");
+  document.querySelector("#gameDetailModal .rbx-scroll").scrollTop = 0;
+}
+
+function closeGameDetail() {
+  document.getElementById("gameDetailModal").classList.add("hidden");
+  activeDetailGame = null;
+  activeSubPanel = null;
+}
+
+function toggleDescExpand() {
+  if (!activeDetailGame) return;
+  const fullDesc = activeDetailGame.description || "";
+  descExpanded = !descExpanded;
+  document.getElementById("rbxDesc").textContent = descExpanded ? fullDesc : (fullDesc.slice(0, 140) + "...");
+  document.getElementById("rbxMoreBtn").textContent = descExpanded ? "less" : "more";
+}
+
+function toggleGameLike() {
+  if (!activeDetailGame) return;
+  const cur = getGameStatsStorage(activeDetailGame.id);
+  const nextLiked = !cur.liked;
+  setGameStatsStorage(activeDetailGame.id, { liked: nextLiked, disliked: false });
+  document.getElementById("rbxLikeBtn").classList.toggle("active", nextLiked);
+  document.getElementById("rbxDislikeBtn").classList.remove("active");
+}
+
+function toggleGameDislike() {
+  if (!activeDetailGame) return;
+  const cur = getGameStatsStorage(activeDetailGame.id);
+  const nextDisliked = !cur.disliked;
+  setGameStatsStorage(activeDetailGame.id, { disliked: nextDisliked, liked: false });
+  document.getElementById("rbxDislikeBtn").classList.toggle("active", nextDisliked);
+  document.getElementById("rbxLikeBtn").classList.remove("active");
+}
+
+function toggleGameNotify() {
+  if (!activeDetailGame) return;
+  const cur = getGameStatsStorage(activeDetailGame.id);
+  const nextNotify = !cur.notify;
+  setGameStatsStorage(activeDetailGame.id, { notify: nextNotify });
+  document.getElementById("rbxNotifyBtn").classList.toggle("active", nextNotify);
+}
+
+function toggleGameFavorite() {
+  if (!activeDetailGame) return;
+  const cur = getGameStatsStorage(activeDetailGame.id);
+  const nextFav = !cur.favorite;
+  setGameStatsStorage(activeDetailGame.id, { favorite: nextFav });
+  const btn = document.getElementById("rbxFavBtn");
+  btn.classList.toggle("active", nextFav);
+  btn.textContent = nextFav ? "★ Favorited" : "☆ Favorite";
+}
+
+function shareCurrentGame() {
+  if (!activeDetailGame) return;
+  const txt = `${activeDetailGame.title} on Belblox — ${location.href}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).catch(function() {});
+  }
+  alert("Game link copied!");
+}
+
+function reportCurrentGame() {
+  if (!activeDetailGame) return;
+  alert(`Report submitted for "${activeDetailGame.title}".`);
+}
+
+async function toggleSubPanel(kind) {
+  if (!activeDetailGame) return;
+  const box = document.getElementById("rbxSubPanel");
+  if (activeSubPanel === kind) {
+    activeSubPanel = null;
+    box.classList.add("hidden");
+    return;
+  }
+  activeSubPanel = kind;
+  box.classList.remove("hidden");
+
+  if (kind === "maturity") {
+    box.innerHTML = `<strong>Content Maturity: Minimal</strong><p class="muted" style="margin:6px 0 0">Suitable for all players on Belblox.</p>`;
+  } else if (kind === "developer") {
+    box.innerHTML = `<strong>Developer: ${escapeHtml(activeDetailGame.author_name || "Belblox Creator")}</strong><p class="muted" style="margin:6px 0 0">Published on Belblox.</p>`;
+  } else if (kind === "badges") {
+    const bList = Array.isArray(activeDetailGame.badges) && activeDetailGame.badges.length
+      ? activeDetailGame.badges.join(", ")
+      : "No badges assigned yet.";
+    box.innerHTML = `<strong>Game Badges</strong><p class="muted" style="margin:6px 0 0">${escapeHtml(bList)}</p>`;
+  } else if (kind === "servers") {
+    box.innerHTML = `<strong>Servers</strong><p class="muted" style="margin:6px 0 8px">Loading active servers...</p><div id="rbxServersDynamic"></div>`;
+    const cutoffIso = new Date(Date.now() - 45000).toISOString();
+    const { data: servers, error } = await db
+      .from("game_servers")
+      .select("id,name,max_players,status,updated_at")
+      .eq("game_id", activeDetailGame.id)
+      .eq("status", "active")
+      .gte("updated_at", cutoffIso);
+
+    const dyn = document.getElementById("rbxServersDynamic");
+    if (!dyn) return;
+    if (error || !servers || !servers.length) {
+      dyn.innerHTML = `<p class="muted" style="margin:0">No active rooms yet. Press ▶ to auto-join or start a new server.</p>`;
+      return;
+    }
+    dyn.innerHTML = "";
+    const gRef = activeDetailGame;
+    servers.forEach(function(s) {
+      const item = document.createElement("div");
+      item.className = "rbx-srv-item";
+      item.innerHTML = `<span><strong>${escapeHtml(s.name || "Server")}</strong> <span class="muted">(max ${s.max_players || 16})</span></span>`;
+      const btn = document.createElement("button");
+      btn.className = "small";
+      btn.textContent = "Join";
+      btn.onclick = function() {
+        joinServerAndLaunch(gRef, s.id);
+      };
+      item.append(btn);
+      dyn.append(item);
+    });
+  }
+}
+
+async function createServerRoom(game) {
+  const ident = getCurrentPlayerIdentity();
+  const { data, error } = await db
+    .from("game_servers")
+    .insert({
+      game_id: game.id,
+      name: `${ident.nickname}'s Server`,
+      host_user_id: currentUser ? currentUser.id : null,
+      max_players: game.max_players || 16,
+      status: "active",
+      updated_at: new Date().toISOString()
+    })
+    .select("id")
+    .single();
+  if (error || !data) return null;
+  return data.id;
+}
+
+async function quickPlayCurrentGame() {
+  if (!activeDetailGame) return;
+  const game = activeDetailGame;
+  let serverId = null;
+
+  const cutoffIso = new Date(Date.now() - 45000).toISOString();
+  const { data: servers, error } = await db
+    .from("game_servers")
+    .select("id,max_players")
+    .eq("game_id", game.id)
+    .eq("status", "active")
+    .gte("updated_at", cutoffIso)
+    .limit(1);
+
+  if (!error) {
+    if (servers && servers.length) serverId = servers[0].id;
+    else serverId = await createServerRoom(game);
+  }
+
+  await joinServerAndLaunch(game, serverId);
+}
+
+async function sendServerHeartbeat(serverId) {
+  if (!serverId) return;
+  const ident = getCurrentPlayerIdentity();
+  const nowIso = new Date().toISOString();
+  await db.from("server_players").upsert({
+    server_id: serverId,
+    player_id: ident.playerId,
+    nickname: ident.nickname,
+    skin: ident.skin,
+    last_seen: nowIso
+  }, { onConflict: "server_id,player_id" });
+  await db.from("game_servers").update({ updated_at: nowIso }).eq("id", serverId);
+}
+
+function startServerHeartbeat(serverId) {
+  stopServerHeartbeat();
+  activeServerId = serverId;
+  if (!serverId) return;
+  sendServerHeartbeat(serverId);
+  heartbeatTimer = setInterval(function() {
+    sendServerHeartbeat(serverId);
+  }, 12000);
+}
+
+function stopServerHeartbeat() {
+  if (heartbeatTimer) {
+    clearInterval(heartbeatTimer);
+    heartbeatTimer = null;
+  }
+  if (activeServerId) {
+    const ident = getCurrentPlayerIdentity();
+    const sid = activeServerId;
+    activeServerId = null;
+    db.from("server_players").delete().eq("server_id", sid).eq("player_id", ident.playerId);
+  }
+}
+
+async function joinServerAndLaunch(game, serverId) {
+  closeGameDetail();
+  if (serverId) startServerHeartbeat(serverId);
+  await launchGame(game, serverId);
+}
+
+function buildGameLaunchUrl(baseUrl, game, serverId) {
+  const ident = getCurrentPlayerIdentity();
+  try {
+    const u = new URL(baseUrl, window.location.href);
+    u.searchParams.set("belbloxGameId", String(game.id || ""));
+    if (serverId) u.searchParams.set("belbloxServerId", String(serverId));
+    u.searchParams.set("belbloxPlayerId", String(ident.playerId));
+    u.searchParams.set("belbloxNickname", String(ident.nickname));
+    u.searchParams.set("belbloxRole", String(ident.role));
+    return u.toString();
+  } catch (e) {
+    return baseUrl;
+  }
+}
+
+function postContextToGameFrame() {
+  const frame = document.getElementById("gameModalFrame");
+  if (!frame || !frame.contentWindow) return;
+  const ident = getCurrentPlayerIdentity();
+  frame.contentWindow.postMessage({
+    type: "BELBLOX_CONTEXT",
+    sessionId: BELBLOX_SESSION_ID,
+    serverId: activeServerId,
+    player: {
+      id: ident.playerId,
+      nickname: ident.nickname,
+      role: ident.role,
+      skin: ident.skin,
+      isGuest: ident.isGuest
+    },
+    supabase: {
+      url: SUPABASE_URL,
+      key: SUPABASE_KEY
+    }
+  }, "*");
+}
+
+window.addEventListener("message", function(event) {
+  if (!event.data || typeof event.data !== "object") return;
+  if (event.data.type === "BELBLOX_READY") {
+    postContextToGameFrame();
+  }
+});
+
+window.addEventListener("beforeunload", function() {
+  stopServerHeartbeat();
+});
 
 // --- INIT ---
 renderBadgePicker("dev");
