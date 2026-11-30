@@ -271,6 +271,10 @@ let avatar3D = {
   rightArm: null,
   leftLeg: null,
   rightLeg: null,
+  bodyMat: null,
+  hairMat: null,
+  shirtMat: null,
+  pantsMat: null,
   dragging: false,
   prevX: 0,
   targetRotY: 0.4,
@@ -311,19 +315,16 @@ function init3DAvatar() {
   const pantsMat = new THREE.MeshStandardMaterial({ color: savedSkin.pants, roughness: 0.55 });
   const eyeMat = new THREE.MeshStandardMaterial({ color: 0x1b2230, roughness: 0.3 });
 
-  // Голова
   const headMesh = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.86, 0.86), bodyMat);
   headMesh.position.set(0, 2.28, 0);
   root.add(headMesh);
 
-  // Глаза
   const leftEye = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.14, 0.06), eyeMat);
   leftEye.position.set(-0.18, 2.32, 0.44);
   const rightEye = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.14, 0.06), eyeMat);
   rightEye.position.set(0.18, 2.32, 0.44);
   root.add(leftEye, rightEye);
 
-  // Варианты волос / головного убора
   const hairMesh = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.24, 0.9), hairMat);
   hairMesh.position.set(0, 2.76, -0.02);
 
@@ -345,50 +346,56 @@ function init3DAvatar() {
   }
   root.add(hairMesh, capMesh, spikyMesh);
 
-  // Торс
   const torsoMesh = new THREE.Mesh(new THREE.BoxGeometry(0.96, 1.05, 0.52), shirtMat);
   torsoMesh.position.set(0, 1.32, 0);
   root.add(torsoMesh);
 
-  // Руки
   const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.36, 1.02, 0.36), bodyMat);
   leftArm.position.set(-0.7, 1.33, 0);
   const rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.36, 1.02, 0.36), bodyMat);
   rightArm.position.set(0.7, 1.33, 0);
   root.add(leftArm, rightArm);
 
-  // Ноги
   const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.85, 0.44), pantsMat);
   leftLeg.position.set(-0.24, 0.38, 0);
   const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.85, 0.44), pantsMat);
   rightLeg.position.set(0.24, 0.38, 0);
   root.add(leftLeg, rightLeg);
 
-  avatar3D = {
-    ...avatar3D,
-    scene, camera, renderer, root,
-    headMesh, hairMesh, capMesh, spikyMesh,
-    torsoMesh, leftArm, rightArm, leftLeg, rightLeg,
-    bodyMat, hairMat, shirtMat, pantsMat
-  };
+  avatar3D.scene = scene;
+  avatar3D.camera = camera;
+  avatar3D.renderer = renderer;
+  avatar3D.root = root;
+  avatar3D.headMesh = headMesh;
+  avatar3D.hairMesh = hairMesh;
+  avatar3D.capMesh = capMesh;
+  avatar3D.spikyMesh = spikyMesh;
+  avatar3D.torsoMesh = torsoMesh;
+  avatar3D.leftArm = leftArm;
+  avatar3D.rightArm = rightArm;
+  avatar3D.leftLeg = leftLeg;
+  avatar3D.rightLeg = rightLeg;
+  avatar3D.bodyMat = bodyMat;
+  avatar3D.hairMat = hairMat;
+  avatar3D.shirtMat = shirtMat;
+  avatar3D.pantsMat = pantsMat;
 
-  // Вращение мышью / пальцем
   const el = renderer.domElement;
-  el.addEventListener("pointerdown", e => {
+  el.addEventListener("pointerdown", function(e) {
     avatar3D.dragging = true;
     avatar3D.prevX = e.clientX;
   });
-  window.addEventListener("pointerup", () => {
+  window.addEventListener("pointerup", function() {
     avatar3D.dragging = false;
   });
-  window.addEventListener("pointermove", e => {
+  window.addEventListener("pointermove", function(e) {
     if (!avatar3D.dragging) return;
     const dx = e.clientX - avatar3D.prevX;
     avatar3D.prevX = e.clientX;
     avatar3D.targetRotY += dx * 0.012;
   });
 
-  window.addEventListener("resize", () => {
+  window.addEventListener("resize", function() {
     if (!avatar3D.renderer || !avatar3D.camera) return;
     const nw = box.clientWidth || 300;
     const nh = box.clientHeight || 320;
@@ -399,7 +406,7 @@ function init3DAvatar() {
 
   apply3DSkinVisuals();
 
-  const animate = (t = 0) => {
+  const animate = function(t = 0) {
     avatar3D.animId = requestAnimationFrame(animate);
     if (!avatar3D.dragging) {
       avatar3D.targetRotY += 0.0035;
@@ -416,12 +423,17 @@ function init3DAvatar() {
 }
 
 function getCurrentSkinFromInputs() {
+  const headEl = document.getElementById("headStyle");
+  const bodyEl = document.getElementById("bodyColor");
+  const hairEl = document.getElementById("hairColor");
+  const shirtEl = document.getElementById("shirtColor");
+  const pantsEl = document.getElementById("pantsColor");
   return {
-    headStyle: document.getElementById("headStyle")?.value || "block",
-    body: document.getElementById("bodyColor")?.value || "#f2c49b",
-    hair: document.getElementById("hairColor")?.value || "#35251d",
-    shirt: document.getElementById("shirtColor")?.value || "#32b879",
-    pants: document.getElementById("pantsColor")?.value || "#2d5bd1"
+    headStyle: headEl ? headEl.value : "block",
+    body: bodyEl ? bodyEl.value : "#f2c49b",
+    hair: hairEl ? hairEl.value : "#35251d",
+    shirt: shirtEl ? shirtEl.value : "#32b879",
+    pants: pantsEl ? pantsEl.value : "#2d5bd1"
   };
 }
 
@@ -438,15 +450,19 @@ function apply3DSkinVisuals() {
   avatar3D.spikyMesh.visible = s.headStyle === "spiky";
 }
 
-["headStyle", "bodyColor", "hairColor", "shirtColor", "pantsColor"].forEach(id => {
-  document.getElementById(id)?.addEventListener("input", apply3DSkinVisuals);
-  document.getElementById(id)?.addEventListener("change", apply3DSkinVisuals);
+["headStyle", "bodyColor", "hairColor", "shirtColor", "pantsColor"].forEach(function(id) {
+  const node = document.getElementById(id);
+  if (node) {
+    node.addEventListener("input", apply3DSkinVisuals);
+    node.addEventListener("change", apply3DSkinVisuals);
+  }
 });
 
 // --- НАВИГАЦИЯ И СООБЩЕНИЯ ---
 function showPage(name) {
-  ["gamesPage", "profilePage", "accountPage", "adminPage"].forEach(id => {
-    document.getElementById(id).classList.add("hidden");
+  ["gamesPage", "profilePage", "accountPage", "adminPage"].forEach(function(id) {
+    const sec = document.getElementById(id);
+    if (sec) sec.classList.add("hidden");
   });
   const map = {
     games: "gamesPage",
@@ -455,12 +471,13 @@ function showPage(name) {
     admin: "adminPage"
   };
   const target = map[name] || "gamesPage";
-  document.getElementById(target).classList.remove("hidden");
+  const targetEl = document.getElementById(target);
+  if (targetEl) targetEl.classList.remove("hidden");
 
   if (name === "profile") {
     setTimeout(init3DAvatar, 30);
   }
-  if (name === "admin" && currentProfile?.role === "admin") {
+  if (name === "admin" && currentProfile && currentProfile.role === "admin") {
     loadAdminGames();
     loadAdminUsers();
   }
@@ -469,7 +486,8 @@ function showPage(name) {
 
 function scrollToGames() {
   showPage("games");
-  document.getElementById("catalogHeading")?.scrollIntoView({ behavior: "smooth" });
+  const heading = document.getElementById("catalogHeading");
+  if (heading) heading.scrollIntoView({ behavior: "smooth" });
 }
 
 function message(id, text, error = false) {
@@ -481,11 +499,14 @@ function message(id, text, error = false) {
 
 function getDisplayName(profile) {
   if (!profile) return "Игрок";
-  return (profile.display_name && profile.display_name.trim()) || profile.username || "Игрок";
+  if (profile.display_name && String(profile.display_name).trim()) {
+    return String(profile.display_name).trim();
+  }
+  return profile.username || "Игрок";
 }
 
 function isUserBanned() {
-  return Boolean(currentProfile?.is_banned);
+  return Boolean(currentProfile && currentProfile.is_banned);
 }
 
 // --- АВТОРИЗАЦИЯ И ПРОФИЛЬ ---
@@ -534,7 +555,6 @@ async function loadProfile(user) {
   if (!user) return;
   currentUser = user;
 
-  // Загружаем профиль с безопасным fallback'ом, если новых колонок ещё нет
   let res = await db.from("profiles")
     .select("username,display_name,role,coins,skin,is_banned,ban_reason")
     .eq("id", user.id)
@@ -593,12 +613,13 @@ async function loadProfile(user) {
   document.getElementById("skinEditor").classList.remove("hidden");
   document.getElementById("displayNameInput").value = currentProfile.display_name || currentProfile.username || "";
 
+  const skinObj = currentProfile.skin || {};
   savedSkin = {
-    headStyle: currentProfile.skin?.headStyle || "block",
-    body: currentProfile.skin?.body || "#f2c49b",
-    hair: currentProfile.skin?.hair || "#35251d",
-    shirt: currentProfile.skin?.shirt || "#32b879",
-    pants: currentProfile.skin?.pants || "#2d5bd1"
+    headStyle: skinObj.headStyle || "block",
+    body: skinObj.body || "#f2c49b",
+    hair: skinObj.hair || "#35251d",
+    shirt: skinObj.shirt || "#32b879",
+    pants: skinObj.pants || "#2d5bd1"
   };
 
   document.getElementById("headStyle").value = savedSkin.headStyle;
@@ -627,7 +648,6 @@ async function saveAppearance() {
     const { error: rpcError } = await db.rpc("update_my_skin", { p_skin: skin });
     if (rpcError) throw rpcError;
 
-    // Пробуем обновить визуальный никнейм, если колонка display_name создана
     const { error: nameError } = await db.from("profiles")
       .update({ display_name: displayName })
       .eq("id", currentUser.id);
@@ -659,8 +679,14 @@ async function signOut() {
   currentProfile = null;
   document.getElementById("loggedPanel").classList.add("hidden");
   document.getElementById("skinEditor").classList.add("hidden");
-  document.getElementById("profileInfo").innerHTML =
-    '<p>Войди в аккаунт, чтобы открыть профиль и 3D-аватар.</p><button onclick="showPage('account')">Войти</button>';
+  const info = document.getElementById("profileInfo");
+  info.innerHTML = "";
+  const p = document.createElement("p");
+  p.textContent = "Войди в аккаунт, чтобы открыть профиль и 3D-аватар.";
+  const btn = document.createElement("button");
+  btn.textContent = "Войти";
+  btn.onclick = function() { showPage("account"); };
+  info.append(p, btn);
   document.getElementById("adminNav").classList.add("hidden");
   document.getElementById("accountNav").textContent = "Войти";
   showPage("games");
@@ -670,11 +696,11 @@ async function signOut() {
 function renderBadgePicker() {
   const picker = document.getElementById("gameBadgePicker");
   picker.innerHTML = "";
-  AVAILABLE_BADGES.forEach(b => {
+  AVAILABLE_BADGES.forEach(function(b) {
     const el = document.createElement("span");
     el.className = "badge-choice" + (selectedBadges.has(b.id) ? " selected" : "");
     el.textContent = b.label;
-    el.onclick = () => {
+    el.onclick = function() {
       if (selectedBadges.has(b.id)) selectedBadges.delete(b.id);
       else selectedBadges.add(b.id);
       renderBadgePicker();
@@ -687,8 +713,8 @@ function renderGameBadges(badgesArr) {
   const wrap = document.createElement("div");
   wrap.className = "badges";
   const list = Array.isArray(badgesArr) ? badgesArr : [];
-  list.forEach(id => {
-    const meta = AVAILABLE_BADGES.find(x => x.id === id) || { label: id, cls: "" };
+  list.forEach(function(id) {
+    const meta = AVAILABLE_BADGES.find(function(x) { return x.id === id; }) || { label: id, cls: "" };
     const span = document.createElement("span");
     span.className = `badge ${meta.cls}`.trim();
     span.textContent = meta.label;
@@ -712,7 +738,7 @@ function switchAdminTab(tab) {
 }
 
 function safeFileName(name) {
-  return name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-90);
+  return String(name || "file").replace(/[^a-zA-Z0-9._-]/g, "_").slice(-90);
 }
 
 function formatSize(bytes) {
@@ -722,7 +748,7 @@ function formatSize(bytes) {
 }
 
 function startEditGame(gameId) {
-  const g = adminGamesCache.find(item => item.id === gameId);
+  const g = adminGamesCache.find(function(item) { return item.id === gameId; });
   if (!g) return;
 
   document.getElementById("editingGameId").value = g.id;
@@ -760,7 +786,7 @@ function resetGameForm() {
 }
 
 async function saveGame() {
-  if (currentProfile?.role !== "admin") {
+  if (!currentProfile || currentProfile.role !== "admin") {
     message("uploadMessage", "Нет доступа. Нужна роль администратора.", true);
     return;
   }
@@ -771,7 +797,7 @@ async function saveGame() {
   const published = document.getElementById("gamePublished").value === "true";
   const gameFile = document.getElementById("gameFile").files[0];
   const cover = document.getElementById("gameCover").files[0];
-  const existingGame = editingId ? adminGamesCache.find(x => x.id === editingId) : null;
+  const existingGame = editingId ? adminGamesCache.find(function(x) { return x.id === editingId; }) : null;
 
   if (!title) {
     message("uploadMessage", "Укажи название игры.", true);
@@ -799,9 +825,9 @@ async function saveGame() {
   message("uploadMessage", editingId ? "Сохраняем изменения..." : "Загружаем игру (до 500 МБ)...");
 
   try {
-    let gamePath = existingGame?.game_file_path || null;
-    let coverPath = existingGame?.cover_path || null;
-    let fileSizeBytes = existingGame?.file_size_bytes || null;
+    let gamePath = existingGame ? existingGame.game_file_path : null;
+    let coverPath = existingGame ? existingGame.cover_path : null;
+    let fileSizeBytes = existingGame ? existingGame.file_size_bytes : null;
 
     const folder = crypto.randomUUID();
 
@@ -832,19 +858,17 @@ async function saveGame() {
 
     if (editingId) {
       let { error: updErr } = await db.from("games").update(payload).eq("id", editingId);
-      // Fallback если колонки badges или file_size_bytes ещё не добавлены в таблицу games
       if (updErr && (updErr.message.includes("badges") || updErr.message.includes("file_size_bytes"))) {
         const fallbackPayload = { title, description, game_file_path: gamePath, cover_path: coverPath, published };
         ({ error: updErr } = await db.from("games").update(fallbackPayload).eq("id", editingId));
       }
       if (updErr) throw updErr;
 
-      // Удаляем старые файлы в хранилище только если они реально были заменены
       const oldToRemove = [];
-      if (gameFile && existingGame?.game_file_path && existingGame.game_file_path !== gamePath) {
+      if (gameFile && existingGame && existingGame.game_file_path && existingGame.game_file_path !== gamePath) {
         oldToRemove.push(existingGame.game_file_path);
       }
-      if (cover && existingGame?.cover_path && existingGame.cover_path !== coverPath) {
+      if (cover && existingGame && existingGame.cover_path && existingGame.cover_path !== coverPath) {
         oldToRemove.push(existingGame.cover_path);
       }
       if (oldToRemove.length) {
@@ -907,7 +931,7 @@ async function loadGames() {
   }
   status.textContent = "";
 
-  res.data.forEach(game => {
+  res.data.forEach(function(game) {
     const card = document.createElement("article");
     card.className = "game";
 
@@ -934,7 +958,7 @@ async function loadGames() {
 
     const play = document.createElement("button");
     play.textContent = "Играть";
-    play.onclick = () => {
+    play.onclick = function() {
       if (isUserBanned()) {
         alert("Твой аккаунт заблокирован, запуск игр недоступен.");
         return;
@@ -952,7 +976,7 @@ async function loadGames() {
 }
 
 async function loadAdminGames() {
-  if (currentProfile?.role !== "admin") return;
+  if (!currentProfile || currentProfile.role !== "admin") return;
   const area = document.getElementById("adminGames");
   area.textContent = "Загружаем...";
 
@@ -978,7 +1002,7 @@ async function loadAdminGames() {
     return;
   }
 
-  adminGamesCache.forEach(game => {
+  adminGamesCache.forEach(function(game) {
     const line = document.createElement("div");
     line.className = "admin-item";
 
@@ -995,12 +1019,12 @@ async function loadAdminGames() {
     const editBtn = document.createElement("button");
     editBtn.className = "secondary small";
     editBtn.textContent = "Редактировать";
-    editBtn.onclick = () => startEditGame(game.id);
+    editBtn.onclick = function() { startEditGame(game.id); };
 
     const delBtn = document.createElement("button");
     delBtn.className = "danger small";
     delBtn.textContent = "Удалить";
-    delBtn.onclick = () => deleteGame(game.id);
+    delBtn.onclick = function() { deleteGame(game.id); };
 
     actions.append(editBtn, delBtn);
     line.append(left, actions);
@@ -1009,7 +1033,7 @@ async function loadAdminGames() {
 }
 
 async function deleteGame(id) {
-  if (currentProfile?.role !== "admin") return;
+  if (!currentProfile || currentProfile.role !== "admin") return;
   if (!confirm("Удалить игру из каталога?")) return;
 
   const { data, error } = await db.from("games")
@@ -1036,7 +1060,7 @@ async function deleteGame(id) {
 
 // --- АДМИН-ПАНЕЛЬ: БАНЫ АККАУНТОВ ---
 async function loadAdminUsers() {
-  if (currentProfile?.role !== "admin") return;
+  if (!currentProfile || currentProfile.role !== "admin") return;
   const listEl = document.getElementById("adminUsersList");
   listEl.textContent = "Загружаем игроков...";
 
@@ -1055,9 +1079,10 @@ async function loadAdminUsers() {
 
 function renderAdminUsers() {
   const listEl = document.getElementById("adminUsersList");
-  const q = (document.getElementById("banSearchInput")?.value || "").trim().toLowerCase();
+  const searchInput = document.getElementById("banSearchInput");
+  const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
 
-  const filtered = adminUsersCache.filter(u => {
+  const filtered = adminUsersCache.filter(function(u) {
     if (!q) return true;
     return (u.username || "").toLowerCase().includes(q)
       || (u.display_name || "").toLowerCase().includes(q)
@@ -1070,7 +1095,7 @@ function renderAdminUsers() {
     return;
   }
 
-  filtered.forEach(u => {
+  filtered.forEach(function(u) {
     const row = document.createElement("div");
     row.className = "admin-item";
 
@@ -1098,8 +1123,10 @@ function renderAdminUsers() {
     const toggleBtn = document.createElement("button");
     toggleBtn.className = u.is_banned ? "secondary small" : "danger small";
     toggleBtn.textContent = u.is_banned ? "Разбанить" : "Забанить";
-    toggleBtn.disabled = u.id === currentUser?.id;
-    toggleBtn.onclick = () => setUserBan(u.id, !u.is_banned, reasonInput.value.trim());
+    toggleBtn.disabled = u.id === (currentUser && currentUser.id);
+    toggleBtn.onclick = function() {
+      setUserBan(u.id, !u.is_banned, reasonInput.value.trim());
+    };
 
     controls.append(reasonInput, toggleBtn);
     row.append(info, controls);
@@ -1108,7 +1135,7 @@ function renderAdminUsers() {
 }
 
 async function setUserBan(userId, banned, reason) {
-  if (currentProfile?.role !== "admin") return;
+  if (!currentProfile || currentProfile.role !== "admin") return;
   const { error } = await db.from("profiles")
     .update({
       is_banned: banned,
@@ -1134,11 +1161,11 @@ function escapeHtml(str) {
 // --- СТАРТ ---
 renderBadgePicker();
 
-db.auth.getSession().then(({ data }) => {
-  if (data.session) loadProfile(data.session.user);
+db.auth.getSession().then(function({ data }) {
+  if (data && data.session) loadProfile(data.session.user);
 });
 
-db.auth.onAuthStateChange((event, session) => {
+db.auth.onAuthStateChange(function(event, session) {
   if (event === "SIGNED_OUT") {
     currentUser = null;
     currentProfile = null;
@@ -1148,7 +1175,7 @@ db.auth.onAuthStateChange((event, session) => {
     document.getElementById("skinEditor").classList.add("hidden");
   }
   if (event === "SIGNED_IN" && session) {
-    setTimeout(() => loadProfile(session.user), 0);
+    setTimeout(function() { loadProfile(session.user); }, 0);
   }
 });
 
