@@ -145,6 +145,36 @@ label{font-weight:bold;font-size:13px;display:block;color:#2c3648}
 .av-emote-btn{background:#232734;color:#f1f5f9;border:1.5px solid #323748;border-radius:13px;padding:11px 10px;text-align:center;font-size:12.5px;font-weight:700}
 .av-emote-btn.active{border-color:#ffffff;background:#2f3445}
 
+/* Profile Overview Card + Avatar Studio Popovers & Filter Sheet */
+.prof-overview-card{background:linear-gradient(145deg,#181c26 0%,#11141c 100%);color:#f8fafc;border-radius:22px;padding:20px;border:1px solid #282e3d;box-shadow:0 12px 32px #0f172a24;margin-bottom:16px}
+.prof-overview-grid{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:center}
+.prof-char-preview{position:relative;height:270px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#3a3d49 0%,#22242c 62%,#17181f 100%);border:1px solid #323748}
+.prof-char-preview #avatar3dBox{width:100%;height:100%}
+.prof-overview-card input{background:#222633;color:#ffffff;border:1px solid #353c4f}
+.prof-overview-card label{color:#cbd5e1}
+
+/* Left Quick-Adjust Menu (Photo 1: Accessory Adjustment, Body Shape, Head Adjustment, Clothing Layering, Makeup Layering, Skin Color) */
+.av-quick-popover{position:absolute;top:14px;left:64px;z-index:12;width:236px;background:#191b22f2;backdrop-filter:blur(10px);border:1px solid #343848;border-radius:18px;padding:8px;box-shadow:0 14px 34px #00000080}
+.av-quick-item{width:100%;background:transparent;color:#f1f5f9;border-radius:12px;padding:11px 12px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;text-align:left}
+.av-quick-item:hover{background:#282c38}
+.av-quick-icon{width:24px;text-align:center;font-size:17px;flex:0 0 auto}
+
+/* Filter & Sort Sheet Modal (Photo 2: Filter Active/Expired, Sort by Newest/Recently worn, Reset & Apply) */
+.av-filter-sheet-overlay{position:fixed;inset:0;background:#00000088;z-index:110;display:flex;flex-direction:column;justify-content:flex-end}
+.av-filter-sheet{background:#181a20;color:#f8fafc;border-top-left-radius:24px;border-top-right-radius:24px;border-top:1px solid #2e3342;padding:14px 18px 24px;max-width:640px;width:100%;margin:0 auto;box-shadow:0 -12px 36px #00000080}
+.av-filter-group-title{font-size:16px;font-weight:800;margin:12px 0 8px;color:#ffffff}
+.av-radio-box{background:#21242d;border:1px solid #2e3342;border-radius:14px;overflow:hidden}
+.av-radio-row{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #2b303e;cursor:pointer;font-size:14.5px;font-weight:700}
+.av-radio-row:last-child{border-bottom:0}
+.av-radio-circle{width:22px;height:22px;border-radius:50%;border:2px solid #94a3b8;display:grid;place-items:center}
+.av-radio-circle.checked{border-color:#ffffff}
+.av-radio-circle.checked::after{content:"";width:11px;height:11px;border-radius:50%;background:#ffffff}
+.av-filter-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.av-btn-outline{background:transparent;border:1.5px solid #64748b;color:#ffffff;border-radius:12px;padding:12px;font-size:14.5px;font-weight:800}
+.av-btn-solid{background:#e2e8f0;color:#0f172a;border-radius:12px;padding:12px;font-size:14.5px;font-weight:800}
+
+@media(max-width:680px){.prof-overview-grid{grid-template-columns:1fr}.prof-char-preview{height:250px}}
+
 /* Original Belblox Game Card Modal (Copyright-Safe) */
 .rbx-detail-modal{position:fixed;inset:0;background:#10141d;z-index:90;display:flex;flex-direction:column;color:#f1f5f9;overflow:hidden}
 .rbx-topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#151a26;border-bottom:1px solid #252d3f;flex:0 0 auto}
@@ -286,20 +316,77 @@ footer{text-align:center;color:#8791a1;padding:30px}
 
   <!-- PROFILE & 3D AVATAR STUDIO -->
   <section id="profilePage" class="hidden">
+    <!-- Guest / Banned Info Box -->
     <div id="profileInfo" class="panel">
       <p>Sign in to view your profile and customize your 3D avatar.</p>
       <button onclick="showPage('account')">Sign In</button>
     </div>
 
+    <!-- STEP 1: PROFILE OVERVIEW (Character Preview + Nickname + Button "Изменить аватар") -->
+    <div id="profileOverviewCard" class="prof-overview-card hidden">
+      <div class="prof-overview-grid">
+        <div class="prof-char-preview" id="profileOverviewStageSlot">
+          <div id="avatar3dBox"></div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+            <h2 id="profOverviewName" style="margin:0;font-size:24px">Player</h2>
+            <span id="profOverviewRoleBadge" class="badge">Player</span>
+          </div>
+          <p id="profOverviewMeta" class="muted" style="margin:0 0 14px">@user · 🪙 0 Coins</p>
+
+          <label for="profNicknameInput">Никнейм (Display Name)</label>
+          <div class="row" style="margin-bottom:10px">
+            <input id="profNicknameInput" maxlength="28" placeholder="Введите никнейм..." style="margin:0" oninput="syncNicknameFromOverview(this.value)">
+            <button type="button" style="flex:0 0 auto" onclick="saveAppearance()">💾 Сохранить ник</button>
+          </div>
+          <p id="profOverviewMsg" class="muted" style="margin:0 0 14px;font-size:13px"></p>
+
+          <button type="button" style="width:100%;padding:13px 16px;font-size:15px;background:#32b879" onclick="openAvatarEditorView()">🧍 Изменить аватар</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: FULL AVATAR STUDIO EDITOR (Opened by clicking "Изменить аватар") -->
     <div id="skinEditor" class="av-studio-shell hidden">
       <!-- 3D Viewport Stage -->
-      <div class="av-stage">
+      <div class="av-stage" id="avatarStudioStageSlot">
         <div class="av-stage-pillars"></div>
 
-        <!-- Top Left Quick Action Pills -->
+        <!-- Top Left Stacked Pill:
+             Top button (🧍 person) -> opens Photo 2 Filter & Sort Sheet
+             Bottom button (⚙️ / ✕) -> opens Photo 1 Quick Adjustment Menu -->
         <div class="av-side-tools">
-          <button class="av-side-btn" type="button" title="Reset Camera" onclick="resetAvatarCamera()">🧍</button>
-          <button class="av-side-btn" type="button" title="Profile & Name" onclick="selectAvatarMainTab('profile')">⚙️</button>
+          <button id="avPersonFilterBtn" class="av-side-btn" type="button" title="Filter & Sort" onclick="openAvatarFilterSheet(event)">🧍</button>
+          <button id="avQuickSettingsBtn" class="av-side-btn" type="button" title="Avatar Quick Settings" onclick="toggleAvatarQuickMenu(event)">⚙️</button>
+        </div>
+
+        <!-- Photo 1 Popover Menu (opened by bottom ⚙️ button) -->
+        <div id="avQuickAdjustMenu" class="av-quick-popover hidden" onclick="event.stopPropagation()">
+          <button type="button" class="av-quick-item" onclick="handleQuickAdjustOption('accessory')">
+            <span class="av-quick-icon">🎩</span>
+            <span>Accessory Adjustment</span>
+          </button>
+          <button type="button" class="av-quick-item" onclick="handleQuickAdjustOption('body_shape')">
+            <span class="av-quick-icon">🧍</span>
+            <span>Body Shape</span>
+          </button>
+          <button type="button" class="av-quick-item" onclick="handleQuickAdjustOption('head')">
+            <span class="av-quick-icon">👤</span>
+            <span>Head Adjustment</span>
+          </button>
+          <button type="button" class="av-quick-item" onclick="handleQuickAdjustOption('clothing')">
+            <span class="av-quick-icon">🧥</span>
+            <span>Clothing Layering</span>
+          </button>
+          <button type="button" class="av-quick-item" onclick="handleQuickAdjustOption('makeup')">
+            <span class="av-quick-icon">💄</span>
+            <span>Makeup Layering</span>
+          </button>
+          <button type="button" class="av-quick-item" onclick="handleQuickAdjustOption('skin')">
+            <span class="av-quick-icon">⚪</span>
+            <span>Skin Color</span>
+          </button>
         </div>
 
         <!-- Top Center Mode Pill -->
@@ -311,19 +398,17 @@ footer{text-align:center;color:#8791a1;padding:30px}
         <!-- Top Right Coins Counter -->
         <div class="av-coins-badge" id="avStudioCoinsBadge">🪙 0</div>
 
-        <!-- Three.js Canvas Container -->
-        <div id="avatar3dBox"></div>
-
         <!-- Bottom Left Undo / Redo Pill -->
         <div class="av-undo-pill">
           <button type="button" title="Undo" onclick="undoAvatarChange()">↩</button>
           <button type="button" title="Redo" onclick="redoAvatarChange()">↪</button>
         </div>
 
-        <!-- Bottom Right Camera Framing Pill -->
+        <!-- Bottom Right Camera Framing & Back to Profile Pill -->
         <div class="av-zoom-pill">
           <button id="avZoomBodyBtn" class="active" type="button" onclick="setAvatarCameraZoom('body')">Full</button>
           <button id="avZoomHeadBtn" type="button" onclick="setAvatarCameraZoom('head')">Face</button>
+          <button type="button" style="background:#2d3343;color:#7ee2b8;font-weight:800" onclick="closeAvatarEditorView()">← Профиль</button>
         </div>
       </div>
 
@@ -331,7 +416,7 @@ footer{text-align:center;color:#8791a1;padding:30px}
       <div class="av-drawer">
         <div class="av-grabber"></div>
 
-        <!-- Horizontal Category Tabs (like Avatars | Body | Clothing | Accessories | Backgrounds | Animations | Emotes | Makeup) -->
+        <!-- Horizontal Category Tabs -->
         <div class="av-main-tabs" id="avMainTabsBar">
           <button class="av-main-tab active" data-tab="avatars" type="button" onclick="selectAvatarMainTab('avatars')">Avatars</button>
           <button class="av-main-tab" data-tab="body" type="button" onclick="selectAvatarMainTab('body')">Body</button>
@@ -353,6 +438,7 @@ footer{text-align:center;color:#8791a1;padding:30px}
         <!-- Persistent Save Footer inside Drawer -->
         <div style="margin-top:16px;padding-top:12px;border-top:1px solid #292d3a;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <button id="saveAppearanceBtn" style="flex:1;min-width:180px" onclick="saveAppearance()">💾 Save Avatar & Name</button>
+          <button type="button" class="secondary" onclick="closeAvatarEditorView()">Готово</button>
           <span id="skinMessage" class="muted" style="font-size:13px"></span>
         </div>
 
@@ -405,6 +491,41 @@ footer{text-align:center;color:#8791a1;padding:30px}
       </div>
     </div>
   </section>
+
+  <!-- PHOTO 2: FILTER & SORT BOTTOM SHEET MODAL (Opened by Person button above Settings) -->
+  <div id="avFilterSheetOverlay" class="av-filter-sheet-overlay hidden" onclick="closeAvatarFilterSheet()">
+    <div class="av-filter-sheet" onclick="event.stopPropagation()">
+      <div class="av-grabber"></div>
+      <div class="av-filter-group-title">Filter</div>
+      <div class="av-radio-box">
+        <div class="av-radio-row" onclick="selectTempFilterOption('active')">
+          <span>Active</span>
+          <span id="avRadioFilterActive" class="av-radio-circle checked"></span>
+        </div>
+        <div class="av-radio-row" onclick="selectTempFilterOption('expired')">
+          <span>Expired</span>
+          <span id="avRadioFilterExpired" class="av-radio-circle"></span>
+        </div>
+      </div>
+
+      <div class="av-filter-group-title">Sort by</div>
+      <div class="av-radio-box">
+        <div class="av-radio-row" onclick="selectTempSortOption('newest')">
+          <span>Newest</span>
+          <span id="avRadioSortNewest" class="av-radio-circle checked"></span>
+        </div>
+        <div class="av-radio-row" onclick="selectTempSortOption('recent')">
+          <span>Recently worn</span>
+          <span id="avRadioSortRecent" class="av-radio-circle"></span>
+        </div>
+      </div>
+
+      <div class="av-filter-actions">
+        <button type="button" class="av-btn-outline" onclick="resetAvatarFilterSheet()">Reset</button>
+        <button type="button" class="av-btn-solid" onclick="applyAvatarFilterSheet()">Apply</button>
+      </div>
+    </div>
+  </div>
 
   <!-- CREATE (FOR DEVELOPERS & STAFF) -->
   <section id="createPage" class="hidden">
@@ -1483,8 +1604,11 @@ function showPage(name) {
     renderTopCharts();
   }
   if (name === "profile") {
-    initAvatarStudioUI();
-    setTimeout(init3DAvatar, 30);
+    if (currentUser && !isUserBanned()) {
+      closeAvatarEditorView();
+    } else {
+      setTimeout(init3DAvatar, 30);
+    }
   }
   if (name === "create") {
     setupCreatePage();
@@ -1608,26 +1732,29 @@ async function loadProfile(user) {
   }
 
   const infoBox = document.getElementById("profileInfo");
-  infoBox.innerHTML = "";
-  const h3 = document.createElement("h3");
-  h3.textContent = `Hello, ${shownName}!`;
-  const sub = document.createElement("p");
-  sub.className = "muted";
-  sub.textContent = `Username: @${currentProfile.username || "player"} · Role: ${formatRoleLabel(effectiveRole)}`;
-  const coins = document.createElement("p");
-  coins.textContent = `🪙 Donate Currency: ${currentProfile.coins ?? 0}`;
-  infoBox.append(h3, sub, coins);
+  const overviewCard = document.getElementById("profileOverviewCard");
 
   if (banned) {
+    infoBox.classList.remove("hidden");
+    overviewCard.classList.add("hidden");
+    document.getElementById("skinEditor").classList.add("hidden");
+    infoBox.innerHTML = "";
+    const h3 = document.createElement("h3");
+    h3.textContent = `Hello, ${shownName}!`;
     const bannedBlock = document.createElement("div");
     bannedBlock.className = "ban-box";
     bannedBlock.textContent = `Your account is banned. Reason: ${currentProfile.ban_reason || "Violation of Belblox rules"}`;
-    infoBox.append(bannedBlock);
-    document.getElementById("skinEditor").classList.add("hidden");
+    infoBox.append(h3, bannedBlock);
     return;
   }
 
-  document.getElementById("skinEditor").classList.remove("hidden");
+  infoBox.classList.add("hidden");
+  overviewCard.classList.remove("hidden");
+  document.getElementById("skinEditor").classList.add("hidden");
+  document.getElementById("profOverviewName").textContent = shownName;
+  document.getElementById("profOverviewRoleBadge").textContent = formatRoleLabel(effectiveRole);
+  document.getElementById("profOverviewMeta").textContent = `@${currentProfile.username || "player"} · 🪙 ${currentProfile.coins ?? 0} Coins`;
+  document.getElementById("profNicknameInput").value = currentProfile.display_name || currentProfile.username || "";
   document.getElementById("displayNameInput").value = currentProfile.display_name || currentProfile.username || "";
 
   const sk = currentProfile.skin || {};
@@ -1702,8 +1829,14 @@ async function saveAppearance() {
     document.getElementById("accountNav").textContent = shownName;
     document.getElementById("loggedName").textContent =
       `${shownName} (@${currentProfile.username || "user"}) · ${formatRoleLabel(getEffectiveRole(currentProfile, currentUser))} · ${currentProfile.coins ?? 0} Coins`;
+    const ovName = document.getElementById("profOverviewName");
+    const ovNick = document.getElementById("profNicknameInput");
+    if (ovName) ovName.textContent = shownName;
+    if (ovNick) ovNick.value = displayName;
+    message("profOverviewMsg", "Никнейм и персонаж сохранены!");
     message("skinMessage", "3D avatar and display name saved!");
   } catch (err) {
+    message("profOverviewMsg", "Save error: " + err.message, true);
     message("skinMessage", "Save error: " + err.message, true);
   } finally {
     btn.disabled = false;
@@ -1716,11 +1849,13 @@ async function signOut() {
   currentUser = null;
   currentProfile = null;
   document.getElementById("loggedPanel").classList.add("hidden");
+  document.getElementById("profileOverviewCard").classList.add("hidden");
   document.getElementById("skinEditor").classList.add("hidden");
   document.getElementById("moreCreateBtn").classList.add("hidden");
   document.getElementById("moreAdminBtn").classList.add("hidden");
   document.getElementById("tabCreatorBtn").classList.add("hidden");
   const info = document.getElementById("profileInfo");
+  info.classList.remove("hidden");
   info.innerHTML = "";
   const p = document.createElement("p");
   p.textContent = "Sign in to view your profile and customize your 3D avatar.";
@@ -3757,6 +3892,151 @@ function triggerAvatarEmote(emoteId) {
 
 function initAvatarStudioUI() {
   renderAvatarSubTabs();
+  renderAvatarPanelContent();
+}
+
+// --- PROFILE OVERVIEW <-> AVATAR STUDIO VIEW SWITCHING ---
+function syncNicknameFromOverview(val) {
+  const hiddenInp = document.getElementById("displayNameInput");
+  if (hiddenInp) hiddenInp.value = val;
+}
+
+function openAvatarEditorView() {
+  const overview = document.getElementById("profileOverviewCard");
+  const editor = document.getElementById("skinEditor");
+  const studioSlot = document.getElementById("avatarStudioStageSlot");
+  const canvasBox = document.getElementById("avatar3dBox");
+
+  if (overview) overview.classList.add("hidden");
+  if (editor) editor.classList.remove("hidden");
+  if (studioSlot && canvasBox) {
+    studioSlot.append(canvasBox);
+  }
+  closeAvatarQuickMenu();
+  initAvatarStudioUI();
+  setTimeout(function() {
+    init3DAvatar();
+    syncAvatarCanvasSize();
+  }, 30);
+}
+
+function closeAvatarEditorView() {
+  const overview = document.getElementById("profileOverviewCard");
+  const editor = document.getElementById("skinEditor");
+  const overviewSlot = document.getElementById("profileOverviewStageSlot");
+  const canvasBox = document.getElementById("avatar3dBox");
+
+  closeAvatarQuickMenu();
+  if (editor) editor.classList.add("hidden");
+  if (overview && currentUser && !isUserBanned()) {
+    overview.classList.remove("hidden");
+    const nickInp = document.getElementById("profNicknameInput");
+    const hiddenInp = document.getElementById("displayNameInput");
+    if (nickInp && hiddenInp) nickInp.value = hiddenInp.value;
+    if (overviewSlot && canvasBox) {
+      overviewSlot.append(canvasBox);
+    }
+    setAvatarCameraZoom("body");
+    setTimeout(function() {
+      init3DAvatar();
+      syncAvatarCanvasSize();
+    }, 30);
+  }
+}
+
+// --- PHOTO 1: LEFT SETTINGS BUTTON -> QUICK ADJUSTMENT MENU ---
+let avQuickMenuOpen = false;
+
+function toggleAvatarQuickMenu(e) {
+  if (e) e.stopPropagation();
+  avQuickMenuOpen = !avQuickMenuOpen;
+  const menu = document.getElementById("avQuickAdjustMenu");
+  const btn = document.getElementById("avQuickSettingsBtn");
+  if (menu) menu.classList.toggle("hidden", !avQuickMenuOpen);
+  if (btn) btn.textContent = avQuickMenuOpen ? "✕" : "⚙️";
+}
+
+function closeAvatarQuickMenu() {
+  avQuickMenuOpen = false;
+  const menu = document.getElementById("avQuickAdjustMenu");
+  const btn = document.getElementById("avQuickSettingsBtn");
+  if (menu) menu.classList.add("hidden");
+  if (btn) btn.textContent = "⚙️";
+}
+
+window.addEventListener("click", function() {
+  if (avQuickMenuOpen) closeAvatarQuickMenu();
+});
+
+function handleQuickAdjustOption(opt) {
+  closeAvatarQuickMenu();
+  setAvatarStudioMode("customize");
+  if (opt === "accessory") {
+    selectAvatarMainTab("accessories");
+  } else if (opt === "body_shape") {
+    selectAvatarMainTab("body");
+    avActiveSubTab = "full_body";
+    renderAvatarSubTabs();
+    renderAvatarPanelContent();
+  } else if (opt === "head") {
+    selectAvatarMainTab("body");
+    avActiveSubTab = "hair";
+    renderAvatarSubTabs();
+    renderAvatarPanelContent();
+    setAvatarCameraZoom("head");
+  } else if (opt === "clothing") {
+    selectAvatarMainTab("clothing");
+  } else if (opt === "makeup") {
+    selectAvatarMainTab("makeup");
+  } else if (opt === "skin") {
+    selectAvatarMainTab("body");
+    avActiveSubTab = "skin_tone";
+    renderAvatarSubTabs();
+    renderAvatarPanelContent();
+  }
+}
+
+// --- PHOTO 2: LEFT PERSON BUTTON -> FILTER & SORT SHEET ---
+let avFilterState = { filter: "active", sort: "newest" };
+let avTempFilterState = { filter: "active", sort: "newest" };
+
+function syncFilterSheetRadios() {
+  document.getElementById("avRadioFilterActive")?.classList.toggle("checked", avTempFilterState.filter === "active");
+  document.getElementById("avRadioFilterExpired")?.classList.toggle("checked", avTempFilterState.filter === "expired");
+  document.getElementById("avRadioSortNewest")?.classList.toggle("checked", avTempFilterState.sort === "newest");
+  document.getElementById("avRadioSortRecent")?.classList.toggle("checked", avTempFilterState.sort === "recent");
+}
+
+function openAvatarFilterSheet(e) {
+  if (e) e.stopPropagation();
+  closeAvatarQuickMenu();
+  avTempFilterState = Object.assign({}, avFilterState);
+  syncFilterSheetRadios();
+  document.getElementById("avFilterSheetOverlay")?.classList.remove("hidden");
+}
+
+function closeAvatarFilterSheet() {
+  document.getElementById("avFilterSheetOverlay")?.classList.add("hidden");
+}
+
+function selectTempFilterOption(val) {
+  avTempFilterState.filter = val;
+  syncFilterSheetRadios();
+}
+
+function selectTempSortOption(val) {
+  avTempFilterState.sort = val;
+  syncFilterSheetRadios();
+}
+
+function resetAvatarFilterSheet() {
+  avTempFilterState = { filter: "active", sort: "newest" };
+  syncFilterSheetRadios();
+}
+
+function applyAvatarFilterSheet() {
+  avFilterState = Object.assign({}, avTempFilterState);
+  closeAvatarFilterSheet();
   renderAvatarPanelContent();
 }
 
