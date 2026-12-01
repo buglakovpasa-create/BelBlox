@@ -145,7 +145,7 @@ label{font-weight:bold;font-size:13px;display:block;color:#2c3648}
 .av-emote-btn{background:#232734;color:#f1f5f9;border:1.5px solid #323748;border-radius:13px;padding:11px 10px;text-align:center;font-size:12.5px;font-weight:700}
 .av-emote-btn.active{border-color:#ffffff;background:#2f3445}
 
-/* Full-Screen Adjustment Sub-Editor (Accessory Adjustment, Body Shape, Head Adjustment, Clothing Layering, Makeup Layering, Skin Color) */
+/* Full-Screen Adjustment Sub-Editor */
 .av-subeditor-overlay{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;background:linear-gradient(155deg,#e9ddb8 0%,#d7dfd4 36%,#c8c0d8 72%,#7c7d82 100%);color:#f8fafc;overflow:hidden}
 .av-subeditor-top{display:flex;align-items:center;gap:14px;padding:14px 18px;flex:0 0 auto;background:linear-gradient(180deg,#0000004d,transparent)}
 .av-subeditor-back{background:transparent;color:#ffffff;font-size:24px;line-height:1;padding:4px 8px;border-radius:10px}
@@ -188,14 +188,14 @@ label{font-weight:bold;font-size:13px;display:block;color:#2c3648}
 .prof-overview-card input{background:#222633;color:#ffffff;border:1px solid #353c4f}
 .prof-overview-card label{color:#cbd5e1}
 
-/* Left Quick-Adjust Menu (Photo 1: Accessory Adjustment, Body Shape, Head Adjustment, Clothing Layering, Makeup Layering, Skin Color) */
+/* Left Quick-Adjust Menu */
 .av-quick-popover{position:absolute;top:14px;left:64px;z-index:12;width:236px;background:#191b22f2;backdrop-filter:blur(10px);border:1px solid #343848;border-radius:18px;padding:8px;box-shadow:0 14px 34px #00000080}
 .av-quick-item{width:100%;background:transparent;color:#f1f5f9;border-radius:12px;padding:11px 12px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;text-align:left}
 .av-quick-item:hover{background:#282c38}
 .av-quick-icon{width:24px;text-align:center;font-size:17px;flex:0 0 auto}
 
-/* Filter & Sort Sheet Modal (Photo 2: Filter Active/Expired, Sort by Newest/Recently worn, Reset & Apply) */
-.av-filter-sheet-overlay{position:fixed;inset:0;background:#00000088;z-index:110;display:flex;flex-direction:column;justify-content:flex-end}
+/* Filter & Sort / Body Parts Bottom Sheet Modal */
+.av-filter-sheet-overlay{position:fixed;inset:0;background:#00000088;z-index:130;display:flex;flex-direction:column;justify-content:flex-end}
 .av-filter-sheet{background:#181a20;color:#f8fafc;border-top-left-radius:24px;border-top-right-radius:24px;border-top:1px solid #2e3342;padding:14px 18px 24px;max-width:640px;width:100%;margin:0 auto;box-shadow:0 -12px 36px #00000080}
 .av-filter-group-title{font-size:16px;font-weight:800;margin:12px 0 8px;color:#ffffff}
 .av-radio-box{background:#21242d;border:1px solid #2e3342;border-radius:14px;overflow:hidden}
@@ -258,7 +258,7 @@ footer{text-align:center;color:#8791a1;padding:30px}
 @media(max-width:820px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.avatar-layout{grid-template-columns:1fr}}
 @media(max-width:540px){.grid-3{grid-template-columns:1fr}header{padding:10px 12px}.logo{font-size:22px}nav button{padding:8px 10px;font-size:12px}}
-/* Body Parts Selector Pill & Bottom Sheet (Matching Reference Photos) */
+/* Body Parts Selector Pill & Bottom Sheet */
 .av-bp-header{display:flex;align-items:center;gap:12px;margin:10px 0 12px}
 .av-bp-label{font-size:15px;font-weight:800;color:#ffffff}
 .av-bp-dropdown-btn{background:#262934;color:#ffffff;border:1px solid #393e4e;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
@@ -366,7 +366,7 @@ footer{text-align:center;color:#8791a1;padding:30px}
       <button onclick="showPage('account')">Sign In</button>
     </div>
 
-    <!-- STEP 1: PROFILE OVERVIEW (Character Preview + Nickname + Button "Изменить аватар") -->
+    <!-- STEP 1: PROFILE OVERVIEW -->
     <div id="profileOverviewCard" class="prof-overview-card hidden">
       <div class="prof-overview-grid">
         <div class="prof-char-preview" id="profileOverviewStageSlot">
@@ -391,21 +391,16 @@ footer{text-align:center;color:#8791a1;padding:30px}
       </div>
     </div>
 
-    <!-- STEP 2: FULL AVATAR STUDIO EDITOR (Opened by clicking "Изменить аватар") -->
+    <!-- STEP 2: FULL AVATAR STUDIO EDITOR -->
     <div id="skinEditor" class="av-studio-shell hidden">
-      <!-- 3D Viewport Stage -->
       <div class="av-stage" id="avatarStudioStageSlot">
         <div class="av-stage-pillars"></div>
 
-        <!-- Top Left Stacked Pill:
-             Top button (🧍 person) -> opens Photo 2 Filter & Sort Sheet
-             Bottom button (⚙️ / ✕) -> opens Photo 1 Quick Adjustment Menu -->
         <div class="av-side-tools">
           <button id="avPersonFilterBtn" class="av-side-btn" type="button" title="Filter & Sort" onclick="openAvatarFilterSheet(event)">🧍</button>
           <button id="avQuickSettingsBtn" class="av-side-btn" type="button" title="Avatar Quick Settings" onclick="toggleAvatarQuickMenu(event)">⚙️</button>
         </div>
 
-        <!-- Photo 1 Popover Menu (opened by bottom ⚙️ button) -->
         <div id="avQuickAdjustMenu" class="av-quick-popover hidden" onclick="event.stopPropagation()">
           <button type="button" class="av-quick-item" onclick="handleQuickAdjustOption('accessory')">
             <span class="av-quick-icon">🎩</span>
@@ -433,22 +428,18 @@ footer{text-align:center;color:#8791a1;padding:30px}
           </button>
         </div>
 
-        <!-- Top Center Mode Pill -->
         <div class="av-top-pill">
           <button id="avModeMarketBtn" type="button" onclick="setAvatarStudioMode('marketplace')">Marketplace</button>
           <button id="avModeCustomBtn" class="active" type="button" onclick="setAvatarStudioMode('customize')">Customize</button>
         </div>
 
-        <!-- Top Right Coins Counter -->
         <div class="av-coins-badge" id="avStudioCoinsBadge">🪙 0</div>
 
-        <!-- Bottom Left Undo / Redo Pill -->
         <div class="av-undo-pill">
           <button type="button" title="Undo" onclick="undoAvatarChange()">↩</button>
           <button type="button" title="Redo" onclick="redoAvatarChange()">↪</button>
         </div>
 
-        <!-- Bottom Right Camera Framing & Back to Profile Pill -->
         <div class="av-zoom-pill">
           <button id="avZoomBodyBtn" class="active" type="button" onclick="setAvatarCameraZoom('body')">Full</button>
           <button id="avZoomHeadBtn" type="button" onclick="setAvatarCameraZoom('head')">Face</button>
@@ -456,11 +447,9 @@ footer{text-align:center;color:#8791a1;padding:30px}
         </div>
       </div>
 
-      <!-- Bottom Dark Customizer Drawer -->
       <div class="av-drawer">
         <div class="av-grabber"></div>
 
-        <!-- Horizontal Category Tabs -->
         <div class="av-main-tabs" id="avMainTabsBar">
           <button class="av-main-tab active" data-tab="avatars" type="button" onclick="selectAvatarMainTab('avatars')">Avatars</button>
           <button class="av-main-tab" data-tab="body" type="button" onclick="selectAvatarMainTab('body')">Body</button>
@@ -473,20 +462,16 @@ footer{text-align:center;color:#8791a1;padding:30px}
           <button class="av-main-tab" data-tab="profile" type="button" onclick="selectAvatarMainTab('profile')">Name & Save</button>
         </div>
 
-        <!-- Sub-category Icon Cards -->
         <div id="avSubCategoryRow" class="av-sub-pills"></div>
-
-        <!-- Active Category Content -->
         <div id="avPanelContent" class="av-panel-body"></div>
 
-        <!-- Persistent Save Footer inside Drawer -->
         <div style="margin-top:16px;padding-top:12px;border-top:1px solid #292d3a;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <button id="saveAppearanceBtn" style="flex:1;min-width:180px" onclick="saveAppearance()">💾 Save Avatar & Name</button>
           <button type="button" class="secondary" onclick="closeAvatarEditorView()">Готово</button>
           <span id="skinMessage" class="muted" style="font-size:13px"></span>
         </div>
 
-        <!-- Hidden Form State Inputs (synced with 3D mesh & Supabase JSON) -->
+        <!-- Hidden Form State Inputs -->
         <div class="hidden">
           <input id="displayNameInput" maxlength="28" placeholder="e.g. CoolBlox">
           <select id="bodyShape">
@@ -541,7 +526,20 @@ footer{text-align:center;color:#8791a1;padding:30px}
     </div>
   </section>
 
-  <!-- FULL-SCREEN ADJUSTMENT SUB-EDITOR (Accessory Adjustment, Body Shape, Head Adjustment, Clothing Layering, Makeup Layering, Skin Color) -->
+  <!-- BODY PARTS PICKER SHEET MODAL -->
+  <div id="avBodyPartsSheetOverlay" class="av-filter-sheet-overlay hidden" onclick="closeBodyPartsSheet()">
+    <div class="av-filter-sheet" onclick="event.stopPropagation()">
+      <div class="av-grabber"></div>
+      <div class="av-filter-group-title">Body Parts</div>
+      <div id="avBodyPartsRadioList" class="av-radio-box"></div>
+      <div class="av-filter-actions">
+        <button type="button" class="av-btn-outline" onclick="closeBodyPartsSheet()">Cancel</button>
+        <button type="button" class="av-btn-solid" onclick="applyBodyPartsSheet()">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN ADJUSTMENT SUB-EDITOR -->
   <div id="avSubEditorOverlay" class="av-subeditor-overlay hidden">
     <div class="av-subeditor-top">
       <button type="button" class="av-subeditor-back" onclick="closeAvatarSubEditor()" aria-label="Back">&larr;</button>
@@ -573,7 +571,7 @@ footer{text-align:center;color:#8791a1;padding:30px}
     <div id="avSubEditorControlsSheet" class="av-subeditor-sheet hidden"></div>
   </div>
 
-  <!-- PHOTO 2: FILTER & SORT BOTTOM SHEET MODAL (Opened by Person button above Settings) -->
+  <!-- FILTER & SORT BOTTOM SHEET MODAL -->
   <div id="avFilterSheetOverlay" class="av-filter-sheet-overlay hidden" onclick="closeAvatarFilterSheet()">
     <div class="av-filter-sheet" onclick="event.stopPropagation()">
       <div class="av-grabber"></div>
@@ -726,7 +724,6 @@ footer{text-align:center;color:#8791a1;padding:30px}
       <button id="tabCreatorBtn" class="tab-btn secondary hidden" onclick="switchAdminTab('creator')">👑 Creator Studio</button>
     </div>
 
-    <!-- ADMIN TAB 1: CREATE (ALL GAMES) -->
     <div id="adminCreateTab">
       <div class="panel">
         <h3 id="admFormHeading">➕ Add / Edit Any Game</h3>
@@ -802,7 +799,6 @@ footer{text-align:center;color:#8791a1;padding:30px}
       </div>
     </div>
 
-    <!-- ADMIN TAB 2: ACCOUNT BANS -->
     <div id="adminBansTab" class="hidden">
       <div class="panel">
         <h3>🚫 Ban Management</h3>
@@ -819,7 +815,6 @@ footer{text-align:center;color:#8791a1;padding:30px}
       </div>
     </div>
 
-    <!-- ADMIN TAB 3: CREATOR ONLY -->
     <div id="adminCreatorTab" class="hidden">
       <div class="panel">
         <h3>👑 Creator Controls — Roles & Donate Currency</h3>
@@ -1062,7 +1057,6 @@ function createAvatarFaceTexture() {
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, 256, 256);
 
-  // Classic clean friendly eyes & curved smile
   ctx.fillStyle = "#181d27";
   ctx.beginPath();
   ctx.ellipse(92, 108, 12, 16, 0, 0, Math.PI * 2);
@@ -1072,14 +1066,12 @@ function createAvatarFaceTexture() {
   ctx.ellipse(164, 108, 12, 16, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Subtle eye highlights
   ctx.fillStyle = "#ffffff";
   ctx.beginPath();
   ctx.arc(88, 102, 4, 0, Math.PI * 2);
   ctx.arc(160, 102, 4, 0, Math.PI * 2);
   ctx.fill();
 
-  // Smile curve
   ctx.strokeStyle = "#181d27";
   ctx.lineWidth = 10;
   ctx.lineCap = "round";
@@ -1152,7 +1144,6 @@ function init3DAvatar() {
     renderer.domElement.style.display = "block";
     box.prepend(renderer.domElement);
 
-    // Three-point studio lighting so model volume & joints read cleanly
     const hemi = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.15);
     hemi.position.set(0, 6, 0);
     scene.add(hemi);
@@ -1165,7 +1156,6 @@ function init3DAvatar() {
     rimLight.position.set(-3.5, 3.0, -3.5);
     scene.add(rimLight);
 
-    // Subtle ground shadow disc
     const shadowDisc = new THREE.Mesh(
       new THREE.CircleGeometry(0.95, 32),
       new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.12 })
@@ -1330,7 +1320,6 @@ function buildLimbWithHand(isRounded, sleeveMat, skinMat, hasSleeve, sideSign) {
   const pivot = new THREE.Group();
 
   if (isRounded) {
-    // Sculpted deltoid shoulder + upper arm (sleeve if jacket/hoodie) + bare tapered forearm + C-grip hand
     const topMat = hasSleeve ? sleeveMat : skinMat;
     const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.195, 18, 16), topMat);
     shoulder.scale.set(1.06, 1.0, 0.96);
@@ -1348,7 +1337,6 @@ function buildLimbWithHand(isRounded, sleeveMat, skinMat, hasSleeve, sideSign) {
       pivot.add(sleeveHem);
     }
 
-    // Elbow & natural slightly-bent sculpted forearm
     const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.155, 16, 14), skinMat);
     elbow.position.set(sideSign * 0.04, -0.42, 0.02);
     pivot.add(elbow);
@@ -1358,7 +1346,6 @@ function buildLimbWithHand(isRounded, sleeveMat, skinMat, hasSleeve, sideSign) {
     forearm.rotation.x = -0.14;
     pivot.add(forearm);
 
-    // Stylized C-grip hand with thumb & curved fingers (matching reference photo)
     const handGroup = new THREE.Group();
     handGroup.position.set(sideSign * 0.02, -0.82, 0.08);
     const palm = new THREE.Mesh(makeRoundedBoxGeo(0.19, 0.19, 0.22, 0.06), skinMat);
@@ -1372,7 +1359,6 @@ function buildLimbWithHand(isRounded, sleeveMat, skinMat, hasSleeve, sideSign) {
     handGroup.add(palm, fingers, thumb);
     pivot.add(handGroup);
   } else {
-    // Classic Blocky R6 Arm
     const topMat = hasSleeve ? sleeveMat : skinMat;
     const upperBlock = new THREE.Mesh(makeRoundedBoxGeo(0.38, 0.40, 0.38, 0.035), topMat);
     upperBlock.position.set(0, -0.20, 0);
@@ -1388,7 +1374,6 @@ function buildLegWithShoe(isRounded, pantsMat, skinMat, isShorts, sideSign) {
   const pivot = new THREE.Group();
 
   if (isRounded) {
-    // Sculpted thigh -> knee -> calf -> sleek sneaker
     const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.225, 0.195, 0.40, 20), pantsMat);
     thigh.position.set(sideSign * 0.01, -0.20, 0);
     thigh.rotation.z = sideSign * -0.04;
@@ -1406,7 +1391,6 @@ function buildLegWithShoe(isRounded, pantsMat, skinMat, isShorts, sideSign) {
     calf.rotation.z = sideSign * -0.03;
     pivot.add(calf);
   } else {
-    // Classic Blocky R6 Leg
     if (isShorts) {
       const upper = new THREE.Mesh(makeRoundedBoxGeo(0.42, 0.42, 0.44, 0.03), pantsMat);
       upper.position.set(0, -0.21, 0);
@@ -1420,7 +1404,6 @@ function buildLegWithShoe(isRounded, pantsMat, skinMat, isShorts, sideSign) {
     }
   }
 
-  // Stylized sneaker (dark upper + crisp white sole & toe cap)
   const shoeUpperMat = new THREE.MeshStandardMaterial({ color: 0x181c24, roughness: 0.55 });
   const soleMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.38 });
   const xOff = isRounded ? sideSign * 0.025 : 0;
@@ -1461,7 +1444,6 @@ function rebuild3DAvatarMesh() {
   const accMat = new THREE.MeshStandardMaterial({ color: s.acc, roughness: 0.35 });
   const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
 
-  // 1. Pelvis / Hip block (eliminates gap between torso and legs)
   const pelvisGeo = torsoRounded
     ? makeRoundedBoxGeo(0.88, 0.22, 0.46, 0.08)
     : makeRoundedBoxGeo(0.90, 0.22, 0.48, 0.03);
@@ -1469,7 +1451,6 @@ function rebuild3DAvatarMesh() {
   pelvis.position.set(0, 1.02, 0);
   g.add(pelvis);
 
-  // 2. Legs attached cleanly to hip pivots (y = 0.94 -> soles touch y = 0.0)
   const isShorts = s.bottomType === "shorts";
   const leftLegPivot = buildLegWithShoe(leftLegRounded, pantsMat, skinMat, isShorts, -1);
   leftLegPivot.position.set(-0.23, 0.94, 0);
@@ -1479,7 +1460,6 @@ function rebuild3DAvatarMesh() {
   avatar3D.leftLegPivot = leftLegPivot;
   avatar3D.rightLegPivot = rightLegPivot;
 
-  // 3. Sculpted Torso (anatomical shoulder-to-waist taper when rounded, or classic blocky R6)
   if (torsoRounded) {
     const chest = new THREE.Mesh(makeRoundedBoxGeo(0.98, 0.56, 0.50, 0.11), shirtMat);
     chest.position.set(0, 1.77, 0);
@@ -1492,7 +1472,6 @@ function rebuild3DAvatarMesh() {
     g.add(torso);
   }
 
-  // Shirt graphic details
   if (s.shirtStyle === "striped") {
     const stripe = new THREE.Mesh(makeRoundedBoxGeo(0.96, 0.18, 0.52, 0.04), whiteMat);
     stripe.position.set(0, 1.62, 0);
@@ -1503,7 +1482,6 @@ function rebuild3DAvatarMesh() {
     g.add(emblem);
   }
 
-  // Outerwear (Hoodie or Open Jacket like reference)
   if (s.outerwear === "hoodie") {
     const hoodie = new THREE.Mesh(
       makeRoundedBoxGeo(1.02, 0.98, 0.56, torsoRounded ? 0.10 : 0.04),
@@ -1526,7 +1504,6 @@ function rebuild3DAvatarMesh() {
     g.add(leftLapel, rightLapel, backJacket, collar);
   }
 
-  // 4. Arms attached at shoulder pivots (y = 1.98) — independent Left Arm & Right Arm shapes!
   const hasSleeve = s.outerwear !== "none";
   const leftArmPivot = buildLimbWithHand(leftArmRounded, outerMat, skinMat, hasSleeve, -1);
   leftArmPivot.position.set(-0.66, 1.98, 0);
@@ -1536,7 +1513,6 @@ function rebuild3DAvatarMesh() {
   avatar3D.leftArmPivot = leftArmPivot;
   avatar3D.rightArmPivot = rightArmPivot;
 
-  // 5. Neck cylinder + Head group (y = 2.08 -> head center y = 2.52)
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.22, 0.20, 18), skinMat);
   neck.position.set(0, 2.11, 0);
   g.add(neck);
@@ -1546,7 +1522,6 @@ function rebuild3DAvatarMesh() {
   g.add(headGroup);
   avatar3D.headGroup = headGroup;
 
-  // Cylindrical-beveled classic character head
   const headGeo = rounded
     ? new THREE.CylinderGeometry(0.43, 0.43, 0.78, 28)
     : makeRoundedBoxGeo(0.82, 0.78, 0.82, 0.12);
@@ -1557,13 +1532,12 @@ function rebuild3DAvatarMesh() {
     const topCap = new THREE.Mesh(new THREE.SphereGeometry(0.43, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), skinMat);
     topCap.scale.set(1, 0.35, 1);
     topCap.position.y = 0.39;
-    const botCap = new THREE.Mesh(new THREE.SphereGeometry(0.43, 28, 14, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5), skinMat);
+    const botCap = new THREE.Mesh(new THREE.SphereGeometry(0.43, 28, 14, 0, Math.PI * 2, 0.5, Math.PI * 0.5), skinMat);
     botCap.scale.set(1, 0.35, 1);
     botCap.position.y = -0.39;
     headGroup.add(topCap, botCap);
   }
 
-  // Face decal curved onto front of head
   const faceTex = createAvatarFaceTexture();
   const faceMat = new THREE.MeshBasicMaterial({ map: faceTex, transparent: true, depthWrite: false });
   if (rounded) {
@@ -1578,31 +1552,24 @@ function rebuild3DAvatarMesh() {
     headGroup.add(facePlane);
   }
 
-  // 6. Hairstyles (including layered locks matching the reference images)
   if (s.hairStyle === "layered") {
     const hairGroup = new THREE.Group();
-    // Crown base
     const crown = new THREE.Mesh(new THREE.SphereGeometry(0.47, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
     crown.scale.set(1.04, 0.72, 1.06);
     crown.position.set(0, 0.30, -0.02);
     hairGroup.add(crown);
 
-    // Sculpted layered locks around forehead, sides, and back
     const locks = [
-      // Front bangs (parted slightly like classic messy locks)
       { x: -0.22, y: 0.33, z: 0.38, rx: 0.36, ry: 0.18, rz: 0.24, w: 0.22, h: 0.34, d: 0.16 },
       { x: -0.03, y: 0.35, z: 0.41, rx: 0.32, ry: -0.05, rz: 0.08, w: 0.22, h: 0.32, d: 0.15 },
       { x: 0.18, y: 0.33, z: 0.39, rx: 0.35, ry: -0.20, rz: -0.22, w: 0.23, h: 0.35, d: 0.16 },
-      // Side locks framing temples & ears
       { x: -0.43, y: 0.16, z: 0.16, rx: 0.08, ry: 0.12, rz: 0.16, w: 0.17, h: 0.52, d: 0.26 },
       { x: 0.43, y: 0.16, z: 0.16, rx: 0.08, ry: -0.12, rz: -0.16, w: 0.17, h: 0.52, d: 0.26 },
       { x: -0.44, y: 0.12, z: -0.14, rx: -0.06, ry: 0.05, rz: 0.14, w: 0.18, h: 0.58, d: 0.28 },
       { x: 0.44, y: 0.12, z: -0.14, rx: -0.06, ry: -0.05, rz: -0.14, w: 0.18, h: 0.58, d: 0.28 },
-      // Back locks
       { x: -0.20, y: 0.10, z: -0.42, rx: -0.18, ry: 0.08, rz: 0.06, w: 0.26, h: 0.62, d: 0.18 },
       { x: 0.04, y: 0.11, z: -0.44, rx: -0.20, ry: 0, rz: 0, w: 0.26, h: 0.64, d: 0.18 },
       { x: 0.24, y: 0.10, z: -0.41, rx: -0.18, ry: -0.08, rz: -0.06, w: 0.25, h: 0.60, d: 0.18 },
-      // Top volume tufts
       { x: -0.12, y: 0.48, z: 0.08, rx: 0.22, ry: 0.1, rz: 0.15, w: 0.28, h: 0.22, d: 0.34 },
       { x: 0.14, y: 0.48, z: 0.05, rx: 0.20, ry: -0.1, rz: -0.15, w: 0.28, h: 0.22, d: 0.34 }
     ];
@@ -1645,7 +1612,6 @@ function rebuild3DAvatarMesh() {
     }
   }
 
-  // 7. Cap
   if (s.hasCap) {
     const capGroup = new THREE.Group();
     capGroup.position.set(0, 0.42, 0);
@@ -1659,7 +1625,6 @@ function rebuild3DAvatarMesh() {
     headGroup.add(capGroup);
   }
 
-  // 8. Accessories
   if (s.accessory === "glasses") {
     const frameL = new THREE.Mesh(makeRoundedBoxGeo(0.28, 0.15, 0.06, 0.02), accMat);
     frameL.position.set(-0.17, 0.06, 0.44);
@@ -1683,6 +1648,8 @@ function rebuild3DAvatarMesh() {
     pack.position.set(0, 1.58, -0.40);
     g.add(pack);
   }
+
+  applyBodyProportionsTo3D();
 }
 
 ["bodyShape", "hairStyle", "shirtStyle", "outerwear", "bottomType", "hasCap", "accessory", "bodyColor", "hairColor", "shirtColor", "outerColor", "pantsColor", "accColor"].forEach(function(id) {
@@ -1728,22 +1695,13 @@ function showPage(name) {
   const target = map[name] || "homePage";
   document.getElementById(target)?.classList.remove("hidden");
 
-  if (name === "home") {
-    renderHomeCatalog();
-  }
-  if (name === "top") {
-    renderTopCharts();
-  }
+  if (name === "home") renderHomeCatalog();
+  if (name === "top") renderTopCharts();
   if (name === "profile") {
-    if (currentUser && !isUserBanned()) {
-      closeAvatarEditorView();
-    } else {
-      setTimeout(init3DAvatar, 30);
-    }
+    if (currentUser && !isUserBanned()) closeAvatarEditorView();
+    else setTimeout(init3DAvatar, 30);
   }
-  if (name === "create") {
-    setupCreatePage();
-  }
+  if (name === "create") setupCreatePage();
   if (name === "admin" && isAdminTier()) {
     loadAdminGames();
     loadAdminUsers();
@@ -1835,7 +1793,6 @@ async function loadProfile(user) {
 
   currentProfile = res.data;
 
-  // Ensure creator role for buglakovpasa093@gmail.com
   if (user.email && user.email.toLowerCase() === CREATOR_EMAIL && currentProfile.role !== "creator") {
     currentProfile.role = "creator";
     await db.from("profiles").update({ role: "creator" }).eq("id", user.id);
@@ -2115,15 +2072,6 @@ function closeGameModal() {
   modal.classList.add("hidden");
   frame.removeAttribute("srcdoc");
   frame.src = "about:blank";
-}
-
-function getGameRatingText(game) {
-  if (typeof game.rating === "number") return `${game.rating}%`;
-  const str = String(game.id || game.title || "belblox");
-  let hash = 0;
-  for (let i = 0; i < str.length; i++) hash = (hash * 31 + str.charCodeAt(i)) | 0;
-  const pct = 80 + (Math.abs(hash) % 19);
-  return `${pct}%`;
 }
 
 function buildFeaturedRecCard(game) {
@@ -2582,9 +2530,9 @@ async function saveGameFromEditor(prefix) {
       }
       if (updErr) throw updErr;
       setGameStatsStorage(editingId, {
-        maturity: document.getElementById(`${prefix}GameMaturity`)?.value || "may_vary",
-        genre: document.getElementById(`${prefix}GameGenre`)?.value || "Adventure",
-        subgenre: document.getElementById(`${prefix}GameSubgenre`)?.value || "Exploration"
+        maturity,
+        genre,
+        subgenre
       });
 
       const oldToRemove = [];
@@ -2607,9 +2555,9 @@ async function saveGameFromEditor(prefix) {
       if (insErr) throw insErr;
       if (insertedGame && insertedGame.id) {
         setGameStatsStorage(insertedGame.id, {
-          maturity: document.getElementById(`${prefix}GameMaturity`)?.value || "may_vary",
-          genre: document.getElementById(`${prefix}GameGenre`)?.value || "Adventure",
-          subgenre: document.getElementById(`${prefix}GameSubgenre`)?.value || "Exploration"
+          maturity,
+          genre,
+          subgenre
         });
       }
 
@@ -3197,16 +3145,8 @@ function notifyComingSoon() {
   showComingSoonAlert("Notify");
 }
 
-function shareCurrentGame() {
-  showComingSoonAlert("Share");
-}
-
 function shareComingSoon() {
   showComingSoonAlert("Share");
-}
-
-function reportCurrentGame() {
-  showComingSoonAlert("Report");
 }
 
 function reportComingSoon() {
@@ -3429,7 +3369,6 @@ function renderTopCharts() {
   }
   if (emptyMsg) emptyMsg.textContent = "";
 
-  // 1. Лучшая игра по рейтингу (rated games sorted desc, unrated at end)
   const bestRating = allPublishedGames.slice().sort(function(a, b) {
     const ra = getNumericRatingScore(a);
     const rb = getNumericRatingScore(b);
@@ -3442,7 +3381,6 @@ function renderTopCharts() {
     return getTrueRatingBadgeText(g);
   });
 
-  // 2. Больше всего посещений
   const mostVisits = allPublishedGames.slice().sort(function(a, b) {
     return getNumericVisits(b) - getNumericVisits(a);
   });
@@ -3450,7 +3388,6 @@ function renderTopCharts() {
     return `👣 ${formatVisitsCount(g)} visits`;
   });
 
-  // 3. Больше всего одновременно играют в игру
   const mostActive = allPublishedGames.slice().sort(function(a, b) {
     return getTrueActiveCount(b) - getTrueActiveCount(a);
   });
@@ -3458,7 +3395,6 @@ function renderTopCharts() {
     return `👥 ${getTrueActiveCount(g)} Active`;
   });
 
-  // 4. Новинки!
   const newest = allPublishedGames.slice().sort(function(a, b) {
     return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
   });
@@ -3466,7 +3402,6 @@ function renderTopCharts() {
     return `🆕 ${formatShortDate(g.created_at)}`;
   });
 
-  // 5. Худшие игры по рейтингу (rated games sorted asc, unrated at end)
   const worstRating = allPublishedGames.slice().sort(function(a, b) {
     const ra = getNumericRatingScore(a);
     const rb = getNumericRatingScore(b);
@@ -3480,7 +3415,7 @@ function renderTopCharts() {
   });
 }
 
-// --- AVATAR STUDIO CUSTOMIZER (DARK ROBLOX-STYLE UI) ---
+// --- AVATAR STUDIO CUSTOMIZER ---
 let avStudioMode = "customize";
 let avActiveMainTab = "avatars";
 let avActiveSubTab = "presets";
@@ -3612,12 +3547,6 @@ function redoAvatarChange() {
   applySkinObjectToInputs(next, false);
 }
 
-function resetAvatarCamera() {
-  avatar3D.targetRotY = 0.24;
-  avatar3D.targetRotX = 0.03;
-  setAvatarCameraZoom("body");
-}
-
 function setAvatarCameraZoom(mode) {
   document.getElementById("avZoomBodyBtn")?.classList.toggle("active", mode === "body");
   document.getElementById("avZoomHeadBtn")?.classList.toggle("active", mode === "head");
@@ -3714,7 +3643,6 @@ function renderAvatarPanelContent() {
     return;
   }
 
-  // 1. AVATARS TAB
   if (avActiveMainTab === "avatars") {
     if (avActiveSubTab === "saved") {
       loadSavedOutfitsList();
@@ -3754,7 +3682,6 @@ function renderAvatarPanelContent() {
     return;
   }
 
-  // 2. BODY TAB
   if (avActiveMainTab === "body") {
     if (avActiveSubTab === "full_body") {
       const partMeta = AV_BODY_PART_META[avSelectedBodyPart] || AV_BODY_PART_META.full_body;
@@ -3837,7 +3764,6 @@ function renderAvatarPanelContent() {
     return;
   }
 
-  // 3. CLOTHING TAB
   if (avActiveMainTab === "clothing") {
     if (avActiveSubTab === "top") {
       const shirts = [
@@ -3905,7 +3831,6 @@ function renderAvatarPanelContent() {
     return;
   }
 
-  // 4. ACCESSORIES TAB
   if (avActiveMainTab === "accessories") {
     if (avActiveSubTab === "head") {
       box.innerHTML = `
@@ -3950,7 +3875,6 @@ function renderAvatarPanelContent() {
     return;
   }
 
-  // 5. BACKGROUNDS TAB
   if (avActiveMainTab === "backgrounds") {
     const grid = document.createElement("div");
     grid.className = "av-item-grid";
@@ -3968,7 +3892,6 @@ function renderAvatarPanelContent() {
     return;
   }
 
-  // 6. ANIMATIONS TAB
   if (avActiveMainTab === "animations") {
     const anims = [
       { id: "idle", icon: "🧍", name: "Classic Idle" },
@@ -3989,7 +3912,6 @@ function renderAvatarPanelContent() {
     return;
   }
 
-  // 7. EMOTES TAB
   if (avActiveMainTab === "emotes") {
     const emotes = [
       { id: "wave", icon: "👋", name: "Привет (Wave)" },
@@ -4010,7 +3932,6 @@ function renderAvatarPanelContent() {
     return;
   }
 
-  // 8. MAKEUP / FACE TAB
   if (avActiveMainTab === "makeup") {
     box.innerHTML = `
       <div class="av-item-grid">
@@ -4024,7 +3945,6 @@ function renderAvatarPanelContent() {
     return;
   }
 
-  // 9. NICKNAME & PROFILE TAB
   if (avActiveMainTab === "profile") {
     const wrap = document.createElement("div");
     const lbl = document.createElement("label");
@@ -4066,7 +3986,7 @@ function triggerAvatarEmote(emoteId) {
   avatar3D.emoteUntil = performance.now() + 2600;
 }
 
-// --- BODY PARTS SELECTOR & SHOW BODY PARTS SHEET ---
+// --- BODY PARTS SELECTOR & BOTTOM SHEET ---
 let avSelectedBodyPart = "full_body";
 let avTempBodyPart = "full_body";
 
@@ -4078,6 +3998,15 @@ const AV_BODY_PART_META = {
   right_leg: { label: "Right Leg", inputId: "rightLegShape", roundedIcon: "🦵", blockyIcon: "👖" },
   left_leg: { label: "Left Leg", inputId: "leftLegShape", roundedIcon: "🦵", blockyIcon: "👖" }
 };
+
+function syncMasterBodyShapeInput() {
+  const master = document.getElementById("bodyShape");
+  if (!master) return;
+  const shapes = ["torsoShape", "rightArmShape", "leftArmShape", "rightLegShape", "leftLegShape"]
+    .map(function(id) { return document.getElementById(id)?.value || "rounded"; });
+  if (shapes.every(function(v) { return v === "rounded"; })) master.value = "rounded";
+  else if (shapes.every(function(v) { return v === "blocky"; })) master.value = "blocky";
+}
 
 function getSelectedBodyPartShape(partKey) {
   const meta = AV_BODY_PART_META[partKey] || AV_BODY_PART_META.full_body;
@@ -4095,6 +4024,7 @@ function selectBodyPartStyle(shapeVal) {
     const meta = AV_BODY_PART_META[avSelectedBodyPart];
     const el = meta ? document.getElementById(meta.inputId) : null;
     if (el) el.value = shapeVal;
+    syncMasterBodyShapeInput();
   }
   rebuild3DAvatarMesh();
   renderAvatarPanelContent();
@@ -4195,7 +4125,7 @@ function closeAvatarEditorView() {
   }
 }
 
-// --- PHOTO 1: LEFT SETTINGS BUTTON -> QUICK ADJUSTMENT MENU ---
+// --- LEFT SETTINGS BUTTON -> QUICK ADJUSTMENT MENU ---
 let avQuickMenuOpen = false;
 
 function toggleAvatarQuickMenu(e) {
@@ -4224,11 +4154,11 @@ function handleQuickAdjustOption(opt) {
   openAvatarSubEditor(opt);
 }
 
-// --- FULL-SCREEN SUB-EDITOR (PHOTO 1-8 MATCHING SCREENS) ---
+// --- FULL-SCREEN SUB-EDITOR ---
 let avSubEditorMode = "accessory";
 let avSubEditorOpen = false;
-let avBodyTypeTri = { x: 0.5, y: 1.0 }; // 0..1 inside triangle (bottom apex default like screenshot 2)
-let avBodyPropQuad = { x: 0.88, y: 0.52 }; // height (x) & width (y)
+let avBodyTypeTri = { x: 0.5, y: 1.0 };
+let avBodyPropQuad = { x: 0.88, y: 0.52 };
 let avHeadSizeVal = 1.0;
 let avRigMode = "R15";
 let avFacialAnimEnabled = true;
@@ -4560,7 +4490,7 @@ function bindTriangleAndQuadControls() {
   }
 }
 
-// --- PHOTO 2: LEFT PERSON BUTTON -> FILTER & SORT SHEET ---
+// --- FILTER & SORT SHEET ---
 let avFilterState = { filter: "active", sort: "newest" };
 let avTempFilterState = { filter: "active", sort: "newest" };
 
@@ -4604,31 +4534,26 @@ function applyAvatarFilterSheet() {
   renderAvatarPanelContent();
 }
 
-// --- INIT ---
-renderBadgePicker("dev");
-renderBadgePicker("adm");
+// --- INITIALIZATION ---
+async function initApp() {
+  renderBadgePicker("dev");
+  renderBadgePicker("adm");
+  initAvatarStudioUI();
+  await loadGames();
 
-db.auth.getSession().then(function({ data }) {
-  if (data && data.session) loadProfile(data.session.user);
-});
-
-db.auth.onAuthStateChange(function(event, session) {
-  if (event === "SIGNED_OUT") {
-    currentUser = null;
-    currentProfile = null;
-    document.getElementById("moreCreateBtn").classList.add("hidden");
-    document.getElementById("moreAdminBtn").classList.add("hidden");
-    document.getElementById("tabCreatorBtn").classList.add("hidden");
-    document.getElementById("accountNav").textContent = "Sign In";
-    document.getElementById("loggedPanel").classList.add("hidden");
-    document.getElementById("skinEditor").classList.add("hidden");
+  const { data: { session } } = await db.auth.getSession();
+  if (session && session.user) {
+    await loadProfile(session.user);
   }
-  if (event === "SIGNED_IN" && session) {
-    setTimeout(function() { loadProfile(session.user); }, 0);
-  }
-});
 
-loadGames();
+  db.auth.onAuthStateChange(async function(_event, newSession) {
+    if (newSession && newSession.user) {
+      await loadProfile(newSession.user);
+    }
+  });
+}
+
+initApp();
 </script>
 </body>
 </html>
