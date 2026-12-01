@@ -521,12 +521,32 @@ footer{text-align:center;color:#8791a1;padding:30px}
           <input type="color" id="outerColor" value="#1c2026">
           <input type="color" id="pantsColor" value="#1f2933">
           <input type="color" id="accColor" value="#32b879">
+          <input type="hidden" id="shoeStyle" value="classic_sneaker">
+          <input type="hidden" id="leftShoeStyle" value="classic_sneaker">
+          <input type="hidden" id="rightShoeStyle" value="classic_sneaker">
+          <input type="hidden" id="neckAcc" value="none">
+          <input type="hidden" id="waistAcc" value="none">
+          <input type="hidden" id="faceExpression" value="smile">
+          <input type="hidden" id="stageBg" value="default">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- BODY PARTS PICKER SHEET MODAL -->
+  <!-- SHOES PARTS PICKER SHEET MODAL -->
+  <div id="avShoePartsSheetOverlay" class="av-filter-sheet-overlay hidden" onclick="closeShoePartsSheet()">
+    <div class="av-filter-sheet" onclick="event.stopPropagation()">
+      <div class="av-grabber"></div>
+      <div class="av-filter-group-title">Shoes</div>
+      <div id="avShoePartsRadioList" class="av-radio-box"></div>
+      <div class="av-filter-actions">
+        <button type="button" class="av-btn-outline" onclick="closeShoePartsSheet()">Cancel</button>
+        <button type="button" class="av-btn-solid" onclick="applyShoePartsSheet()">Apply</button>
+      </div>
+    </div>
+  </div>
+
+<!-- BODY PARTS PICKER SHEET MODAL -->
   <div id="avBodyPartsSheetOverlay" class="av-filter-sheet-overlay hidden" onclick="closeBodyPartsSheet()">
     <div class="av-filter-sheet" onclick="event.stopPropagation()">
       <div class="av-grabber"></div>
@@ -1050,7 +1070,7 @@ let avatar3D = {
   animId: null
 };
 
-function createAvatarFaceTexture() {
+function createAvatarFaceTexture(expr = "smile") {
   const canvas = document.createElement("canvas");
   canvas.width = 256;
   canvas.height = 256;
@@ -1058,26 +1078,127 @@ function createAvatarFaceTexture() {
   ctx.clearRect(0, 0, 256, 256);
 
   ctx.fillStyle = "#181d27";
-  ctx.beginPath();
-  ctx.ellipse(92, 108, 12, 16, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.beginPath();
-  ctx.ellipse(164, 108, 12, 16, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = "#ffffff";
-  ctx.beginPath();
-  ctx.arc(88, 102, 4, 0, Math.PI * 2);
-  ctx.arc(160, 102, 4, 0, Math.PI * 2);
-  ctx.fill();
-
   ctx.strokeStyle = "#181d27";
   ctx.lineWidth = 10;
   ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.arc(128, 138, 34, 0.22 * Math.PI, 0.78 * Math.PI);
-  ctx.stroke();
+
+  if (expr === "wink") {
+    ctx.beginPath();
+    ctx.ellipse(92, 108, 12, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(88, 102, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(164, 108, 14, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(128, 138, 34, 0.2 * Math.PI, 0.8 * Math.PI);
+    ctx.stroke();
+  } else if (expr === "surprised") {
+    [92, 164].forEach(function(ex) {
+      ctx.fillStyle = "#181d27";
+      ctx.beginPath();
+      ctx.ellipse(ex, 106, 14, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(ex - 4, 100, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.fillStyle = "#181d27";
+    ctx.beginPath();
+    ctx.ellipse(128, 158, 14, 19, 0, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (expr === "angry") {
+    [92, 164].forEach(function(ex) {
+      ctx.fillStyle = "#181d27";
+      ctx.beginPath();
+      ctx.arc(ex, 112, 11, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.beginPath();
+    ctx.moveTo(74, 86);
+    ctx.lineTo(110, 100);
+    ctx.moveTo(182, 86);
+    ctx.lineTo(146, 100);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(98, 158);
+    ctx.quadraticCurveTo(128, 142, 158, 158);
+    ctx.stroke();
+  } else if (expr === "happy") {
+    [92, 164].forEach(function(ex) {
+      ctx.beginPath();
+      ctx.arc(ex, 108, 15, Math.PI * 1.12, Math.PI * 1.88);
+      ctx.stroke();
+    });
+    ctx.fillStyle = "#181d27";
+    ctx.beginPath();
+    ctx.arc(128, 134, 38, 0.1 * Math.PI, 0.9 * Math.PI);
+    ctx.closePath();
+    ctx.fill();
+  } else if (expr === "cool") {
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(68, 92, 54, 30);
+    ctx.fillRect(134, 92, 54, 30);
+    ctx.fillRect(122, 98, 12, 8);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(76, 98, 18, 5);
+    ctx.fillRect(142, 98, 18, 5);
+
+    ctx.beginPath();
+    ctx.moveTo(98, 152);
+    ctx.quadraticCurveTo(128, 166, 158, 146);
+    ctx.stroke();
+  } else if (expr === "sad") {
+    [92, 164].forEach(function(ex) {
+      ctx.fillStyle = "#181d27";
+      ctx.beginPath();
+      ctx.ellipse(ex, 110, 12, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(ex - 4, 105, 4, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.beginPath();
+    ctx.moveTo(76, 94);
+    ctx.lineTo(106, 86);
+    ctx.moveTo(180, 94);
+    ctx.lineTo(150, 86);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(128, 166, 28, Math.PI * 1.2, Math.PI * 1.8);
+    ctx.stroke();
+  } else {
+    ctx.fillStyle = "#181d27";
+    ctx.beginPath();
+    ctx.ellipse(92, 108, 12, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.ellipse(164, 108, 12, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(88, 102, 4, 0, Math.PI * 2);
+    ctx.arc(160, 102, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#181d27";
+    ctx.lineWidth = 10;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.arc(128, 138, 34, 0.22 * Math.PI, 0.78 * Math.PI);
+    ctx.stroke();
+  }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.needsUpdate = true;
@@ -1305,8 +1426,15 @@ function getCurrentSkinFromInputs() {
     shirtStyle: document.getElementById("shirtStyle")?.value || "belblox",
     outerwear: document.getElementById("outerwear")?.value || "jacket",
     bottomType: document.getElementById("bottomType")?.value || "pants",
+    shoeStyle: document.getElementById("shoeStyle")?.value || "classic_sneaker",
+    leftShoeStyle: document.getElementById("leftShoeStyle")?.value || "classic_sneaker",
+    rightShoeStyle: document.getElementById("rightShoeStyle")?.value || "classic_sneaker",
     hasCap: document.getElementById("hasCap")?.value === "true",
     accessory: document.getElementById("accessory")?.value || "none",
+    neckAcc: document.getElementById("neckAcc")?.value || "none",
+    waistAcc: document.getElementById("waistAcc")?.value || "none",
+    faceExpression: document.getElementById("faceExpression")?.value || "smile",
+    stageBg: document.getElementById("stageBg")?.value || "default",
     body: document.getElementById("bodyColor")?.value || "#f5cba7",
     hair: document.getElementById("hairColor")?.value || "#8c4a27",
     shirt: document.getElementById("shirtColor")?.value || "#1d8fe1",
@@ -1538,7 +1666,7 @@ function rebuild3DAvatarMesh() {
     headGroup.add(topCap, botCap);
   }
 
-  const faceTex = createAvatarFaceTexture();
+  const faceTex = createAvatarFaceTexture(s.faceExpression || 'smile');
   const faceMat = new THREE.MeshBasicMaterial({ map: faceTex, transparent: true, depthWrite: false });
   if (rounded) {
     const faceCyl = new THREE.Mesh(
@@ -1648,6 +1776,62 @@ function rebuild3DAvatarMesh() {
     pack.position.set(0, 1.58, -0.40);
     g.add(pack);
   }
+
+  if (s.neckAcc && s.neckAcc !== "none") {
+    const neckColMap = {
+      scarf_red: 0xd22730,
+      scarf_green: 0x009739,
+      chain_gold: 0xf59e0b,
+      tie_blue: 0x2563eb
+    };
+    const neckMat = new THREE.MeshStandardMaterial({ color: neckColMap[s.neckAcc] || 0x38bdf8, roughness: 0.4 });
+    const collarRing = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.055, 12, 24), neckMat);
+    collarRing.rotation.x = Math.PI / 2;
+    collarRing.position.set(0, 2.04, 0);
+    g.add(collarRing);
+    if (s.neckAcc.startsWith("scarf") || s.neckAcc.startsWith("tie")) {
+      const tail = new THREE.Mesh(makeRoundedBoxGeo(0.14, 0.38, 0.05, 0.02), neckMat);
+      tail.position.set(0.05, 1.84, 0.25);
+      g.add(tail);
+    }
+  }
+
+  if (s.waistAcc && s.waistAcc !== "none") {
+    const waistColMap = {
+      belt_dark: 0x111827,
+      belt_gold: 0xeab308,
+      sash_red: 0xd22730,
+      holster_brown: 0x78350f
+    };
+    const wMat = new THREE.MeshStandardMaterial({ color: waistColMap[s.waistAcc] || 0x334155, roughness: 0.45 });
+    const belt = new THREE.Mesh(makeRoundedBoxGeo(0.94, 0.11, 0.50, 0.03), wMat);
+    belt.position.set(0, 1.12, 0);
+    g.add(belt);
+  }
+
+  const shoePalette = {
+    classic_sneaker: 0x181c24,
+    crimson_kicks: 0xd22730,
+    cobalt_runners: 0x2563eb,
+    emerald_boots: 0x059669,
+    gold_lux: 0xeab308,
+    none: null
+  };
+  const applyShoeTint = function(pivot, styleKey) {
+    if (!pivot || !styleKey || styleKey === "none") return;
+    const hex = shoePalette[styleKey];
+    if (!hex) return;
+    pivot.traverse(function(child) {
+      if (child.isMesh && child.material && child.material.color) {
+        const cHex = child.material.color.getHex();
+        if (cHex === 0x181c24) {
+          child.material = new THREE.MeshStandardMaterial({ color: hex, roughness: 0.48 });
+        }
+      }
+    });
+  };
+  applyShoeTint(leftLegPivot, s.leftShoeStyle || s.shoeStyle);
+  applyShoeTint(rightLegPivot, s.rightShoeStyle || s.shoeStyle);
 
   applyBodyProportionsTo3D();
 }
@@ -3464,33 +3648,40 @@ const AV_SUBTABS_BY_MAIN = {
     { id: "saved", icon: "💾", label: "My Outfits" }
   ],
   body: [
-    { id: "full_body", icon: "🧍", label: "Full Body" },
+    { id: "full_body", icon: "🧍", label: "Body Parts" },
     { id: "hair", icon: "💇", label: "Hair" },
+    { id: "head_shape", icon: "🙂", label: "Head" },
+    { id: "build_scale", icon: "📐", label: "Build" },
     { id: "skin_tone", icon: "🎨", label: "Skin" }
   ],
   clothing: [
     { id: "top", icon: "👕", label: "Top" },
     { id: "outerwear", icon: "🧥", label: "Outerwear" },
     { id: "bottom", icon: "👖", label: "Bottom" },
-    { id: "shirt_color", icon: "🎨", label: "Colors" }
+    { id: "shoes", icon: "👟", label: "Shoes" },
+    { id: "shirt_classic", icon: "👔", label: "Shirt Classic" },
+    { id: "pants_classic", icon: "🩳", label: "Pants Classic" },
+    { id: "tshirt_classic", icon: "🎽", label: "T-Shirt Classic" },
+    { id: "clear_all", icon: "🧹", label: "Clear" }
   ],
   accessories: [
     { id: "head", icon: "🧢", label: "Head" },
     { id: "face", icon: "🕶️", label: "Face" },
+    { id: "neck", icon: "🧣", label: "Neck" },
     { id: "back", icon: "🎒", label: "Back" },
-    { id: "acc_color", icon: "🎨", label: "Color" }
+    { id: "waist", icon: "🥋", label: "Waist" }
   ],
   backgrounds: [
-    { id: "bg_list", icon: "🌌", label: "Stage" }
+    { id: "bg_list", icon: "🖼️", label: "Background" }
   ],
   animations: [
-    { id: "anim_set", icon: "🏃", label: "Full Set" }
+    { id: "anim_wip", icon: "🚧", label: "Animations" }
   ],
   emotes: [
-    { id: "emote_list", icon: "🙌", label: "Emotes" }
+    { id: "emote_wip", icon: "🚧", label: "Emotes" }
   ],
   makeup: [
-    { id: "face_style", icon: "😊", label: "Face" }
+    { id: "face_style", icon: "😊", label: "Expressions" }
   ],
   profile: [
     { id: "name_edit", icon: "✏️", label: "Nickname" }
@@ -3749,6 +3940,36 @@ function renderAvatarPanelContent() {
           <input type="color" value="${s.hair}" style="width:42px;height:34px;padding:2px;margin:0" oninput="setAvatarField('hairColor', this.value, false)">
         </div>
       `;
+    } else if (avActiveSubTab === "head_shape") {
+      box.innerHTML = `
+        <div class="av-item-grid">
+          <div class="av-swatch-card ${s.bodyShape === "rounded" ? "selected" : ""}" onclick="setAvatarField('bodyShape','rounded')">
+            <div class="av-swatch-preview">🙂</div>
+            <div class="av-swatch-name">Rounded Head</div>
+          </div>
+          <div class="av-swatch-card ${s.bodyShape === "blocky" ? "selected" : ""}" onclick="setAvatarField('bodyShape','blocky')">
+            <div class="av-swatch-preview">🟨</div>
+            <div class="av-swatch-name">Blocky Head</div>
+          </div>
+        </div>
+      `;
+    } else if (avActiveSubTab === "build_scale") {
+      box.innerHTML = `
+        <div class="av-item-grid">
+          <div class="av-swatch-card" onclick="applyBuildPreset(0.92, 0.92, 0.92)">
+            <div class="av-swatch-preview">🧍‍♀️</div>
+            <div class="av-swatch-name">Slim Build</div>
+          </div>
+          <div class="av-swatch-card" onclick="applyBuildPreset(1.0, 1.0, 1.0)">
+            <div class="av-swatch-preview">🧍</div>
+            <div class="av-swatch-name">Standard Build</div>
+          </div>
+          <div class="av-swatch-card" onclick="applyBuildPreset(1.06, 1.16, 1.12)">
+            <div class="av-swatch-preview">💪</div>
+            <div class="av-swatch-name">Athletic Build</div>
+          </div>
+        </div>
+      `;
     } else {
       const skinTones = ["#f5cba7", "#f2c49b", "#e0ac69", "#c68642", "#8d5524", "#f8fafc", "#f7d147"];
       box.innerHTML = `
@@ -3766,31 +3987,40 @@ function renderAvatarPanelContent() {
 
   if (avActiveMainTab === "clothing") {
     if (avActiveSubTab === "top") {
-      const shirts = [
-        { val: "belblox", icon: "🛡️", name: "Belblox Tee" },
-        { val: "plain", icon: "👕", name: "Plain T-Shirt" },
-        { val: "striped", icon: "🦓", name: "Striped Tee" }
+      const tops = [
+        { name: "Cobalt Belblox", style: "belblox", color: "#1d8fe1", icon: "🟦" },
+        { name: "Crimson Belblox", style: "belblox", color: "#d22730", icon: "🟥" },
+        { name: "Emerald Belblox", style: "belblox", color: "#009739", icon: "🟩" },
+        { name: "Gold Belblox", style: "belblox", color: "#eab308", icon: "🟨" },
+        { name: "Violet Belblox", style: "belblox", color: "#7c3aed", icon: "🟪" },
+        { name: "No Top", style: "plain", color: s.body, icon: "🚫" }
       ];
       box.innerHTML = `
         <div class="av-item-grid">
-          ${shirts.map(function(sh) {
-            return `<div class="av-swatch-card ${s.shirtStyle === sh.val ? "selected" : ""}" onclick="setAvatarField('shirtStyle','${sh.val}')">
-              <div class="av-swatch-preview">${sh.icon}</div>
-              <div class="av-swatch-name">${sh.name}</div>
+          ${tops.map(function(t) {
+            const sel = s.shirtStyle === t.style && s.shirt.toLowerCase() === t.color.toLowerCase();
+            return `<div class="av-swatch-card ${sel ? "selected" : ""}" onclick="applyClothingChoice('shirtStyle','${t.style}','shirtColor','${t.color}')">
+              <div class="av-swatch-preview">${t.icon}</div>
+              <div class="av-swatch-name">${t.name}</div>
             </div>`;
           }).join("")}
         </div>
       `;
     } else if (avActiveSubTab === "outerwear") {
       const outers = [
-        { val: "jacket", icon: "🧥", name: "Open Jacket" },
-        { val: "hoodie", icon: "🥷", name: "Hoodie" },
-        { val: "none", icon: "🚫", name: "No Outerwear" }
+        { name: "Obsidian Jacket", type: "jacket", color: "#1c2026", icon: "🧥" },
+        { name: "Navy Jacket", type: "jacket", color: "#1e3a8a", icon: "🧥" },
+        { name: "Burgundy Jacket", type: "jacket", color: "#7f1d1d", icon: "🧥" },
+        { name: "Midnight Hoodie", type: "hoodie", color: "#111827", icon: "🥷" },
+        { name: "Forest Hoodie", type: "hoodie", color: "#065f46", icon: "🥷" },
+        { name: "Plum Hoodie", type: "hoodie", color: "#581c87", icon: "🥷" },
+        { name: "No Outerwear", type: "none", color: "#1c2026", icon: "🚫" }
       ];
       box.innerHTML = `
         <div class="av-item-grid">
           ${outers.map(function(o) {
-            return `<div class="av-swatch-card ${s.outerwear === o.val ? "selected" : ""}" onclick="setAvatarField('outerwear','${o.val}')">
+            const sel = s.outerwear === o.type && s.outer.toLowerCase() === o.color.toLowerCase();
+            return `<div class="av-swatch-card ${sel ? "selected" : ""}" onclick="applyClothingChoice('outerwear','${o.type}','outerColor','${o.color}')">
               <div class="av-swatch-preview">${o.icon}</div>
               <div class="av-swatch-name">${o.name}</div>
             </div>`;
@@ -3798,32 +4028,118 @@ function renderAvatarPanelContent() {
         </div>
       `;
     } else if (avActiveSubTab === "bottom") {
+      const bottoms = [
+        { name: "Slate Pants", type: "pants", color: "#1f2933", icon: "👖" },
+        { name: "Denim Pants", type: "pants", color: "#2563eb", icon: "👖" },
+        { name: "Olive Pants", type: "pants", color: "#3f6212", icon: "👖" },
+        { name: "Royal Shorts", type: "shorts", color: "#2d5bd1", icon: "🩳" },
+        { name: "Coral Shorts", type: "shorts", color: "#e11d48", icon: "🩳" },
+        { name: "Sand Shorts", type: "shorts", color: "#ca8a04", icon: "🩳" }
+      ];
       box.innerHTML = `
         <div class="av-item-grid">
-          <div class="av-swatch-card ${s.bottomType === "pants" ? "selected" : ""}" onclick="setAvatarField('bottomType','pants')">
-            <div class="av-swatch-preview">👖</div>
-            <div class="av-swatch-name">Classic Pants</div>
-          </div>
-          <div class="av-swatch-card ${s.bottomType === "shorts" ? "selected" : ""}" onclick="setAvatarField('bottomType','shorts')">
-            <div class="av-swatch-preview">🩳</div>
-            <div class="av-swatch-name">Shorts</div>
-          </div>
+          ${bottoms.map(function(b) {
+            const sel = s.bottomType === b.type && s.pants.toLowerCase() === b.color.toLowerCase();
+            return `<div class="av-swatch-card ${sel ? "selected" : ""}" onclick="applyClothingChoice('bottomType','${b.type}','pantsColor','${b.color}')">
+              <div class="av-swatch-preview">${b.icon}</div>
+              <div class="av-swatch-name">${b.name}</div>
+            </div>`;
+          }).join("")}
+        </div>
+      `;
+    } else if (avActiveSubTab === "shoes") {
+      const partMeta = AV_SHOE_PART_META[avSelectedShoePart] || AV_SHOE_PART_META.full_pair;
+      const curShoeVal = getSelectedShoePartValue(avSelectedShoePart);
+      const shoeOptions = [
+        { id: "classic_sneaker", name: "Dark Kicks", icon: "👟" },
+        { id: "crimson_kicks", name: "Red Kicks", icon: "🟥" },
+        { id: "cobalt_runners", name: "Blue Runners", icon: "🟦" },
+        { id: "emerald_boots", name: "Green Boots", icon: "🟩" },
+        { id: "gold_lux", name: "Gold Kicks", icon: "🟨" },
+        { id: "none", name: "Barefoot", icon: "🚫" }
+      ];
+      box.innerHTML = `
+        <div class="av-bp-header">
+          <span class="av-bp-label">Shoes</span>
+          <button type="button" class="av-bp-dropdown-btn" onclick="openShoePartsSheet()">
+            <span>${escapeHtml(partMeta.label)}</span>
+            <span style="font-size:12px">⌄</span>
+          </button>
+        </div>
+        <div class="av-item-grid">
+          ${shoeOptions.map(function(sh) {
+            const sel = curShoeVal === sh.id;
+            return `<div class="av-swatch-card ${sel ? "selected" : ""}" onclick="selectShoePartStyle('${sh.id}')">
+              <div class="av-swatch-preview">${sh.icon}</div>
+              <div class="av-swatch-name">${sh.name}</div>
+            </div>`;
+          }).join("")}
+        </div>
+      `;
+    } else if (avActiveSubTab === "shirt_classic") {
+      const shirtsClassic = [
+        { name: "Sky Classic Shirt", color: "#38bdf8", icon: "👔" },
+        { name: "Rose Classic Shirt", color: "#fb7185", icon: "👔" },
+        { name: "Mint Classic Shirt", color: "#34d399", icon: "👔" },
+        { name: "Amber Classic Shirt", color: "#fbbf24", icon: "👔" },
+        { name: "Indigo Classic Shirt", color: "#818cf8", icon: "👔" }
+      ];
+      box.innerHTML = `
+        <div class="av-item-grid">
+          ${shirtsClassic.map(function(sc) {
+            const sel = s.shirtStyle === "plain" && s.shirt.toLowerCase() === sc.color.toLowerCase();
+            return `<div class="av-swatch-card ${sel ? "selected" : ""}" onclick="applyClothingChoice('shirtStyle','plain','shirtColor','${sc.color}')">
+              <div class="av-swatch-preview">${sc.icon}</div>
+              <div class="av-swatch-name">${sc.name}</div>
+            </div>`;
+          }).join("")}
+        </div>
+      `;
+    } else if (avActiveSubTab === "pants_classic") {
+      const pantsClassic = [
+        { name: "Charcoal Classic", color: "#1e293b", icon: "🩳" },
+        { name: "Navy Classic", color: "#1d4ed8", icon: "🩳" },
+        { name: "Crimson Classic", color: "#be123c", icon: "🩳" },
+        { name: "Pine Classic", color: "#15803d", icon: "🩳" },
+        { name: "Bronze Classic", color: "#b45309", icon: "🩳" }
+      ];
+      box.innerHTML = `
+        <div class="av-item-grid">
+          ${pantsClassic.map(function(pc) {
+            const sel = s.bottomType === "pants" && s.pants.toLowerCase() === pc.color.toLowerCase();
+            return `<div class="av-swatch-card ${sel ? "selected" : ""}" onclick="applyClothingChoice('bottomType','pants','pantsColor','${pc.color}')">
+              <div class="av-swatch-preview">${pc.icon}</div>
+              <div class="av-swatch-name">${pc.name}</div>
+            </div>`;
+          }).join("")}
+        </div>
+      `;
+    } else if (avActiveSubTab === "tshirt_classic") {
+      const tshirts = [
+        { name: "Striped Ocean Tee", color: "#0284c7", icon: "🎽" },
+        { name: "Striped Berry Tee", color: "#db2777", icon: "🎽" },
+        { name: "Striped Lime Tee", color: "#65a30d", icon: "🎽" },
+        { name: "Striped Sun Tee", color: "#ea580c", icon: "🎽" },
+        { name: "Striped Royal Tee", color: "#4f46e5", icon: "🎽" }
+      ];
+      box.innerHTML = `
+        <div class="av-item-grid">
+          ${tshirts.map(function(ts) {
+            const sel = s.shirtStyle === "striped" && s.shirt.toLowerCase() === ts.color.toLowerCase();
+            return `<div class="av-swatch-card ${sel ? "selected" : ""}" onclick="applyClothingChoice('shirtStyle','striped','shirtColor','${ts.color}')">
+              <div class="av-swatch-preview">${ts.icon}</div>
+              <div class="av-swatch-name">${ts.name}</div>
+            </div>`;
+          }).join("")}
         </div>
       `;
     } else {
       box.innerHTML = `
-        <div class="row">
-          <div>
-            <label>Shirt Color</label>
-            <input type="color" value="${s.shirt}" oninput="setAvatarField('shirtColor', this.value, false)">
-          </div>
-          <div>
-            <label>Jacket / Hoodie Color</label>
-            <input type="color" value="${s.outer}" oninput="setAvatarField('outerColor', this.value, false)">
-          </div>
-          <div>
-            <label>Pants Color</label>
-            <input type="color" value="${s.pants}" oninput="setAvatarField('pantsColor', this.value, false)">
+        <div class="av-item-grid">
+          <div class="av-swatch-card" onclick="clearAllClothing()">
+            <div class="av-swatch-preview">🧹</div>
+            <div class="av-swatch-name">Clear Clothing</div>
+            <div class="av-swatch-sub">Reset Outfit</div>
           </div>
         </div>
       `;
@@ -3845,7 +4161,7 @@ function renderAvatarPanelContent() {
           </div>
         </div>
       `;
-    } else if (avActiveSubTab === "face" || avActiveSubTab === "back") {
+    } else if (avActiveSubTab === "face") {
       box.innerHTML = `
         <div class="av-item-grid">
           <div class="av-swatch-card ${s.accessory === "none" ? "selected" : ""}" onclick="setAvatarField('accessory','none')">
@@ -3860,6 +4176,33 @@ function renderAvatarPanelContent() {
             <div class="av-swatch-preview">🎧</div>
             <div class="av-swatch-name">Headphones</div>
           </div>
+        </div>
+      `;
+    } else if (avActiveSubTab === "neck") {
+      const necks = [
+        { val: "none", icon: "🚫", name: "None" },
+        { val: "scarf_red", icon: "🧣", name: "Red Scarf" },
+        { val: "scarf_green", icon: "💚", name: "Green Scarf" },
+        { val: "chain_gold", icon: "⛓️", name: "Gold Chain" },
+        { val: "tie_blue", icon: "👔", name: "Blue Tie" }
+      ];
+      box.innerHTML = `
+        <div class="av-item-grid">
+          ${necks.map(function(n) {
+            return `<div class="av-swatch-card ${s.neckAcc === n.val ? "selected" : ""}" onclick="setAvatarField('neckAcc','${n.val}')">
+              <div class="av-swatch-preview">${n.icon}</div>
+              <div class="av-swatch-name">${n.name}</div>
+            </div>`;
+          }).join("")}
+        </div>
+      `;
+    } else if (avActiveSubTab === "back") {
+      box.innerHTML = `
+        <div class="av-item-grid">
+          <div class="av-swatch-card ${s.accessory !== "backpack" ? "selected" : ""}" onclick="setAvatarField('accessory','none')">
+            <div class="av-swatch-preview">🚫</div>
+            <div class="av-swatch-name">None</div>
+          </div>
           <div class="av-swatch-card ${s.accessory === "backpack" ? "selected" : ""}" onclick="setAvatarField('accessory','backpack')">
             <div class="av-swatch-preview">🎒</div>
             <div class="av-swatch-name">Backpack</div>
@@ -3867,9 +4210,22 @@ function renderAvatarPanelContent() {
         </div>
       `;
     } else {
+      const waists = [
+        { val: "none", icon: "🚫", name: "None" },
+        { val: "belt_dark", icon: "⬛", name: "Dark Belt" },
+        { val: "belt_gold", icon: "🟨", name: "Gold Belt" },
+        { val: "sash_red", icon: "🟥", name: "Red Sash" },
+        { val: "holster_brown", icon: "🟫", name: "Leather Belt" }
+      ];
       box.innerHTML = `
-        <label>Accessory Color</label>
-        <input type="color" value="${s.acc}" oninput="setAvatarField('accColor', this.value, false)">
+        <div class="av-item-grid">
+          ${waists.map(function(w) {
+            return `<div class="av-swatch-card ${s.waistAcc === w.val ? "selected" : ""}" onclick="setAvatarField('waistAcc','${w.val}')">
+              <div class="av-swatch-preview">${w.icon}</div>
+              <div class="av-swatch-name">${w.name}</div>
+            </div>`;
+          }).join("")}
+        </div>
       `;
     }
     return;
@@ -3880,66 +4236,50 @@ function renderAvatarPanelContent() {
     grid.className = "av-item-grid";
     AV_STAGE_BACKGROUNDS.forEach(function(bg) {
       const c = document.createElement("div");
-      c.className = "av-swatch-card";
+      c.className = "av-swatch-card" + (s.stageBg === bg.id ? " selected" : "");
       c.onclick = function() {
-        const stage = document.querySelector(".av-stage");
-        if (stage) stage.style.background = bg.css;
+        setAvatarField("stageBg", bg.id);
+        applyStageBackgroundToEditor(bg.id);
       };
       c.innerHTML = `<div class="av-swatch-preview" style="background:${bg.swatch}"></div><div class="av-swatch-name">${bg.name}</div>`;
       grid.append(c);
     });
-    box.append(grid);
+    const customWrap = document.createElement("div");
+    customWrap.style.marginTop = "12px";
+    customWrap.innerHTML = `<label>Custom Background Color</label><input type="color" value="#22242c" style="width:72px;height:36px;padding:2px;margin:4px 0 0" oninput="applyCustomStageBgColor(this.value)">`;
+    box.append(grid, customWrap);
     return;
   }
 
   if (avActiveMainTab === "animations") {
-    const anims = [
-      { id: "idle", icon: "🧍", name: "Classic Idle" },
-      { id: "walk", icon: "🚶", name: "Hero Walk" },
-      { id: "run", icon: "🏃", name: "Sprint Run" },
-      { id: "jump", icon: "🦘", name: "Jump Loop" }
-    ];
-    box.innerHTML = `
-      <div class="av-item-grid">
-        ${anims.map(function(a) {
-          return `<div class="av-swatch-card ${avatar3D.animMode === a.id ? "selected" : ""}" onclick="setAvatarAnimMode('${a.id}')">
-            <div class="av-swatch-preview">${a.icon}</div>
-            <div class="av-swatch-name">${a.name}</div>
-          </div>`;
-        }).join("")}
-      </div>
-    `;
+    box.innerHTML = `<div class="panel" style="background:#21242d;color:#cbd5e1;margin:6px 0"><strong>🚧 Animations</strong><p class="muted" style="margin:6px 0 0">Анимации пока в разработке.</p></div>`;
     return;
   }
 
   if (avActiveMainTab === "emotes") {
-    const emotes = [
-      { id: "wave", icon: "👋", name: "Привет (Wave)" },
-      { id: "cheer", icon: "🙌", name: "Ура! (Cheer)" },
-      { id: "hero", icon: "🦸", name: "Стойка (Hero)" },
-      { id: "dance", icon: "🕺", name: "Танец (Dance)" }
-    ];
-    box.innerHTML = `
-      <div class="av-item-grid">
-        ${emotes.map(function(em) {
-          return `<button type="button" class="av-emote-btn" onclick="triggerAvatarEmote('${em.id}')">
-            <div style="font-size:24px;margin-bottom:4px">${em.icon}</div>
-            <div>${em.name}</div>
-          </button>`;
-        }).join("")}
-      </div>
-    `;
+    box.innerHTML = `<div class="panel" style="background:#21242d;color:#cbd5e1;margin:6px 0"><strong>🚧 Emotes</strong><p class="muted" style="margin:6px 0 0">Эмоции пока в разработке.</p></div>`;
     return;
   }
 
   if (avActiveMainTab === "makeup") {
+    const expressions = [
+      { id: "smile", icon: "😊", name: "Classic Smile" },
+      { id: "wink", icon: "😉", name: "Wink" },
+      { id: "surprised", icon: "😮", name: "Surprised" },
+      { id: "angry", icon: "😠", name: "Angry" },
+      { id: "happy", icon: "😄", name: "Big Grin" },
+      { id: "cool", icon: "😎", name: "Cool" },
+      { id: "sad", icon: "😢", name: "Sad" }
+    ];
     box.innerHTML = `
       <div class="av-item-grid">
-        <div class="av-swatch-card selected" onclick="setAvatarCameraZoom('head')">
-          <div class="av-swatch-preview">😊</div>
-          <div class="av-swatch-name">Classic Smile</div>
-          <div class="av-swatch-sub">Equipped</div>
-        </div>
+        ${expressions.map(function(ex) {
+          const sel = s.faceExpression === ex.id;
+          return `<div class="av-swatch-card ${sel ? "selected" : ""}" onclick="setAvatarCameraZoom('head');setAvatarField('faceExpression','${ex.id}')">
+            <div class="av-swatch-preview">${ex.icon}</div>
+            <div class="av-swatch-name">${ex.name}</div>
+          </div>`;
+        }).join("")}
       </div>
     `;
     return;
@@ -4554,6 +4894,127 @@ async function initApp() {
 }
 
 initApp();
+
+let avSelectedShoePart = "full_pair";
+let avTempShoePart = "full_pair";
+
+const AV_SHOE_PART_META = {
+  full_pair: { label: "Full Pair" },
+  left_shoe: { label: "Left Shoe" },
+  right_shoe: { label: "Right Shoe" }
+};
+
+function getSelectedShoePartValue(partKey) {
+  if (partKey === "left_shoe") return document.getElementById("leftShoeStyle")?.value || "classic_sneaker";
+  if (partKey === "right_shoe") return document.getElementById("rightShoeStyle")?.value || "classic_sneaker";
+  return document.getElementById("shoeStyle")?.value || "classic_sneaker";
+}
+
+function selectShoePartStyle(styleVal) {
+  recordAvatarSnapshot();
+  if (avSelectedShoePart === "full_pair") {
+    ["shoeStyle", "leftShoeStyle", "rightShoeStyle"].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) el.value = styleVal;
+    });
+  } else if (avSelectedShoePart === "left_shoe") {
+    const el = document.getElementById("leftShoeStyle");
+    if (el) el.value = styleVal;
+  } else if (avSelectedShoePart === "right_shoe") {
+    const el = document.getElementById("rightShoeStyle");
+    if (el) el.value = styleVal;
+  }
+  rebuild3DAvatarMesh();
+  renderAvatarPanelContent();
+}
+
+function renderShoePartsRadioList() {
+  const box = document.getElementById("avShoePartsRadioList");
+  if (!box) return;
+  const keys = ["full_pair", "left_shoe", "right_shoe"];
+  box.innerHTML = keys.map(function(k) {
+    const m = AV_SHOE_PART_META[k];
+    const checked = avTempShoePart === k;
+    return `<div class="av-radio-row" onclick="selectTempShoePart('${k}')">
+      <span>${escapeHtml(m.label)}</span>
+      <span class="av-radio-circle ${checked ? "checked" : ""}"></span>
+    </div>`;
+  }).join("");
+}
+
+function openShoePartsSheet() {
+  avTempShoePart = avSelectedShoePart;
+  renderShoePartsRadioList();
+  document.getElementById("avShoePartsSheetOverlay")?.classList.remove("hidden");
+}
+
+function closeShoePartsSheet() {
+  document.getElementById("avShoePartsSheetOverlay")?.classList.add("hidden");
+}
+
+function selectTempShoePart(partKey) {
+  avTempShoePart = partKey;
+  renderShoePartsRadioList();
+}
+
+function applyShoePartsSheet() {
+  avSelectedShoePart = avTempShoePart;
+  closeShoePartsSheet();
+  renderAvatarPanelContent();
+}
+
+function applyClothingChoice(typeId, typeVal, colorId, colorVal) {
+  recordAvatarSnapshot();
+  const tEl = document.getElementById(typeId);
+  const cEl = document.getElementById(colorId);
+  if (tEl) tEl.value = typeVal;
+  if (cEl) cEl.value = colorVal;
+  rebuild3DAvatarMesh();
+  renderAvatarPanelContent();
+}
+
+function clearAllClothing() {
+  recordAvatarSnapshot();
+  const bodyHex = document.getElementById("bodyColor")?.value || "#f5cba7";
+  if (document.getElementById("shirtStyle")) document.getElementById("shirtStyle").value = "plain";
+  if (document.getElementById("shirtColor")) document.getElementById("shirtColor").value = bodyHex;
+  if (document.getElementById("outerwear")) document.getElementById("outerwear").value = "none";
+  if (document.getElementById("bottomType")) document.getElementById("bottomType").value = "shorts";
+  if (document.getElementById("pantsColor")) document.getElementById("pantsColor").value = bodyHex;
+  ["shoeStyle", "leftShoeStyle", "rightShoeStyle"].forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el) el.value = "none";
+  });
+  rebuild3DAvatarMesh();
+  renderAvatarPanelContent();
+}
+
+function applyBuildPreset(hScale, wScale, headScale) {
+  recordAvatarSnapshot();
+  if (avatar3D.partsGroup) {
+    avatar3D.partsGroup.scale.set(wScale, hScale, wScale);
+  }
+  if (avatar3D.headGroup) {
+    avatar3D.headGroup.scale.setScalar(headScale);
+  }
+  renderAvatarPanelContent();
+}
+
+function applyStageBackgroundToEditor(bgId) {
+  const stage = document.querySelector(".av-stage");
+  const found = AV_STAGE_BACKGROUNDS.find(function(b) { return b.id === bgId; });
+  if (stage && found) {
+    stage.style.background = found.css;
+  }
+}
+
+function applyCustomStageBgColor(hexColor) {
+  const stage = document.querySelector(".av-stage");
+  if (stage) {
+    stage.style.background = hexColor;
+  }
+}
+
 </script>
 <script>
 (function applyBelBloxAvatarFix() {
