@@ -145,6 +145,41 @@ label{font-weight:bold;font-size:13px;display:block;color:#2c3648}
 .av-emote-btn{background:#232734;color:#f1f5f9;border:1.5px solid #323748;border-radius:13px;padding:11px 10px;text-align:center;font-size:12.5px;font-weight:700}
 .av-emote-btn.active{border-color:#ffffff;background:#2f3445}
 
+/* Full-Screen Adjustment Sub-Editor (Accessory Adjustment, Body Shape, Head Adjustment, Clothing Layering, Makeup Layering, Skin Color) */
+.av-subeditor-overlay{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;background:linear-gradient(155deg,#e9ddb8 0%,#d7dfd4 36%,#c8c0d8 72%,#7c7d82 100%);color:#f8fafc;overflow:hidden}
+.av-subeditor-top{display:flex;align-items:center;gap:14px;padding:14px 18px;flex:0 0 auto;background:linear-gradient(180deg,#0000004d,transparent)}
+.av-subeditor-back{background:transparent;color:#ffffff;font-size:24px;line-height:1;padding:4px 8px;border-radius:10px}
+.av-subeditor-back:hover{background:#ffffff22;filter:none}
+.av-subeditor-title{margin:0;font-size:20px;font-weight:800;color:#ffffff;text-shadow:0 1px 6px #00000040}
+.av-subeditor-stage{position:relative;flex:1;min-height:240px;overflow:hidden}
+.av-subeditor-rail-wrap{position:absolute;top:10px;left:14px;z-index:5;display:flex;flex-direction:column;gap:12px}
+.av-subeditor-rail{background:#181a20e8;border:1px solid #303442;border-radius:999px;padding:6px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 24px #00000040}
+.av-rail-btn{width:40px;height:40px;border-radius:50%;background:transparent;color:#e2e8f0;padding:0;display:grid;place-items:center;font-size:17px}
+.av-rail-btn.active{background:#3a3e4d;color:#ffffff;box-shadow:inset 0 0 0 1.5px #94a3b8}
+.av-subeditor-info-empty{position:absolute;left:22px;bottom:18px;z-index:5;display:flex;align-items:center;gap:12px;color:#ffffff;font-size:14px;font-weight:700;text-shadow:0 1px 6px #00000066;pointer-events:none}
+.av-info-circle{width:24px;height:24px;border-radius:50%;border:1.5px solid #ffffff;display:grid;place-items:center;font-size:13px;font-weight:800;flex:0 0 auto}
+.av-subeditor-sheet{background:#15171d;border-top:1px solid #2b2f3d;border-top-left-radius:22px;border-top-right-radius:22px;padding:16px 18px 24px;max-height:54vh;overflow-y:auto;flex:0 0 auto}
+.av-tri-wrap{display:flex;flex-direction:column;align-items:center;margin:8px 0 14px}
+.av-tri-canvas{position:relative;width:230px;height:185px;margin:6px 0;touch-action:none}
+.av-tri-svg{width:100%;height:100%;overflow:visible}
+.av-tri-knob{position:absolute;width:26px;height:26px;border-radius:50%;background:#ffffff;box-shadow:0 3px 10px #00000080;transform:translate(-50%,-50%);cursor:grab;touch-action:none}
+.av-quad-box{position:relative;width:220px;height:220px;background:#3a3d46;border-radius:16px;margin:8px auto;touch-action:none;border:1px solid #525766}
+.av-quad-knob{position:absolute;width:30px;height:30px;border-radius:50%;background:#ffffff;box-shadow:0 3px 12px #00000088;transform:translate(-50%,-50%);cursor:grab;touch-action:none}
+.av-slider-row{margin:14px 0}
+.av-slider-label{display:flex;justify-content:space-between;font-size:15px;font-weight:800;color:#ffffff;margin-bottom:8px}
+.av-range{width:100%;accent-color:#ffffff;height:6px;cursor:pointer}
+.av-r15-toggle{display:inline-flex;background:#262934;border-radius:999px;padding:3px;border:1px solid #393e4e;margin-top:6px}
+.av-r15-toggle button{background:transparent;color:#94a3b8;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:800}
+.av-r15-toggle button.active{background:#3f4456;color:#ffffff}
+.av-head-shapes-row{display:flex;gap:10px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.av-head-shapes-row::-webkit-scrollbar{display:none}
+.av-head-shape-card{flex:0 0 78px;height:78px;border-radius:16px;background:#242731;border:2px solid transparent;display:grid;place-items:center;font-size:32px;cursor:pointer}
+.av-head-shape-card.selected{border-color:#ffffff;background:#2d313e}
+.av-switch-row{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:15px;font-weight:800;color:#ffffff}
+.av-skin-grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:420px;margin:6px auto 0}
+.av-skin-swatch{width:100%;aspect-ratio:1/1;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;transition:transform .12s}
+.av-skin-swatch.active{border-color:#ffffff;transform:scale(1.08);box-shadow:0 0 0 2px #15171d,0 0 0 4px #ffffff}
+
 /* Profile Overview Card + Avatar Studio Popovers & Filter Sheet */
 .prof-overview-card{background:linear-gradient(145deg,#181c26 0%,#11141c 100%);color:#f8fafc;border-radius:22px;padding:20px;border:1px solid #282e3d;box-shadow:0 12px 32px #0f172a24;margin-bottom:16px}
 .prof-overview-grid{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:center}
@@ -491,6 +526,38 @@ footer{text-align:center;color:#8791a1;padding:30px}
       </div>
     </div>
   </section>
+
+  <!-- FULL-SCREEN ADJUSTMENT SUB-EDITOR (Accessory Adjustment, Body Shape, Head Adjustment, Clothing Layering, Makeup Layering, Skin Color) -->
+  <div id="avSubEditorOverlay" class="av-subeditor-overlay hidden">
+    <div class="av-subeditor-top">
+      <button type="button" class="av-subeditor-back" onclick="closeAvatarSubEditor()" aria-label="Back">&larr;</button>
+      <h2 id="avSubEditorTitle" class="av-subeditor-title">Accessory Adjustment</h2>
+    </div>
+
+    <div class="av-subeditor-stage" id="avSubEditorStageSlot">
+      <div class="av-subeditor-rail-wrap">
+        <div class="av-subeditor-rail">
+          <button id="avRailBtn-accessory" type="button" class="av-rail-btn" title="Accessory Adjustment" onclick="switchAvatarSubEditorMode('accessory')">🎩</button>
+          <button id="avRailBtn-body_shape" type="button" class="av-rail-btn" title="Body Shape" onclick="switchAvatarSubEditorMode('body_shape')">🧍</button>
+          <button id="avRailBtn-head" type="button" class="av-rail-btn" title="Head Adjustment" onclick="switchAvatarSubEditorMode('head')">👤</button>
+          <button id="avRailBtn-clothing" type="button" class="av-rail-btn" title="Clothing Layering" onclick="switchAvatarSubEditorMode('clothing')">🧥</button>
+          <button id="avRailBtn-makeup" type="button" class="av-rail-btn" title="Makeup Layering" onclick="switchAvatarSubEditorMode('makeup')">💄</button>
+          <button id="avRailBtn-skin" type="button" class="av-rail-btn" title="Skin Color" onclick="switchAvatarSubEditorMode('skin')">⚪</button>
+        </div>
+        <div class="av-subeditor-rail">
+          <button type="button" class="av-rail-btn" title="Undo" onclick="undoAvatarChange()">↩</button>
+          <button type="button" class="av-rail-btn" title="Redo" onclick="redoAvatarChange()">↪</button>
+        </div>
+      </div>
+
+      <div id="avSubEditorEmptyNotice" class="av-subeditor-info-empty hidden">
+        <span class="av-info-circle">i</span>
+        <span id="avSubEditorEmptyText">No adjustable accessories available.</span>
+      </div>
+    </div>
+
+    <div id="avSubEditorControlsSheet" class="av-subeditor-sheet hidden"></div>
+  </div>
 
   <!-- PHOTO 2: FILTER & SORT BOTTOM SHEET MODAL (Opened by Person button above Settings) -->
   <div id="avFilterSheetOverlay" class="av-filter-sheet-overlay hidden" onclick="closeAvatarFilterSheet()">
@@ -3356,10 +3423,10 @@ const AV_STAGE_BACKGROUNDS = [
 
 const AV_PRESET_LOOKS = [
   {
-    name: "Classic Bacon",
-    sub: "Default Hero",
-    icon: "🧑",
-    skin: { bodyShape: "rounded", hairStyle: "layered", shirtStyle: "belblox", outerwear: "jacket", bottomType: "pants", hasCap: false, accessory: "none", body: "#f5cba7", hair: "#8c4a27", shirt: "#1d8fe1", outer: "#1c2026", pants: "#1f2933", acc: "#32b879" }
+    name: "Belblox Hero",
+    sub: "Default Starter",
+    icon: "🛡️",
+    skin: { bodyShape: "rounded", hairStyle: "classic", shirtStyle: "belblox", outerwear: "jacket", bottomType: "pants", hasCap: false, accessory: "none", body: "#f5cba7", hair: "#35251d", shirt: "#1d8fe1", outer: "#1c2026", pants: "#1f2933", acc: "#32b879" }
   },
   {
     name: "Blocky Noob",
@@ -3970,29 +4037,342 @@ window.addEventListener("click", function() {
 
 function handleQuickAdjustOption(opt) {
   closeAvatarQuickMenu();
-  setAvatarStudioMode("customize");
-  if (opt === "accessory") {
-    selectAvatarMainTab("accessories");
-  } else if (opt === "body_shape") {
-    selectAvatarMainTab("body");
-    avActiveSubTab = "full_body";
-    renderAvatarSubTabs();
-    renderAvatarPanelContent();
-  } else if (opt === "head") {
-    selectAvatarMainTab("body");
-    avActiveSubTab = "hair";
-    renderAvatarSubTabs();
-    renderAvatarPanelContent();
-    setAvatarCameraZoom("head");
-  } else if (opt === "clothing") {
-    selectAvatarMainTab("clothing");
-  } else if (opt === "makeup") {
-    selectAvatarMainTab("makeup");
-  } else if (opt === "skin") {
-    selectAvatarMainTab("body");
-    avActiveSubTab = "skin_tone";
-    renderAvatarSubTabs();
-    renderAvatarPanelContent();
+  openAvatarSubEditor(opt);
+}
+
+// --- FULL-SCREEN SUB-EDITOR (PHOTO 1-8 MATCHING SCREENS) ---
+let avSubEditorMode = "accessory";
+let avSubEditorOpen = false;
+let avBodyTypeTri = { x: 0.5, y: 1.0 }; // 0..1 inside triangle (bottom apex default like screenshot 2)
+let avBodyPropQuad = { x: 0.88, y: 0.52 }; // height (x) & width (y)
+let avHeadSizeVal = 1.0;
+let avRigMode = "R15";
+let avFacialAnimEnabled = true;
+
+const AV_SUBEDITOR_TITLES = {
+  accessory: "Accessory Adjustment",
+  body_shape: "Body Shape",
+  head: "Head Adjustment",
+  clothing: "Clothing Layering",
+  makeup: "Makeup Layering",
+  skin: "Skin Color"
+};
+
+const AV_SKIN_PALETTE_20 = [
+  "#3b261b", "#4e3325", "#f3f2ee", "#675547", "#876d43",
+  "#be9d6b", "#b69c8c", "#dfb289", "#f2c69b", "#f3dec1",
+  "#c6c8cd", "#be3e32", "#a55719", "#dc8436", "#f3d56f",
+  "#c2cf38", "#589e4b", "#287d3f", "#149ef0", "#00f0ff"
+];
+
+function syncRailHighlight() {
+  ["accessory", "body_shape", "head", "clothing", "makeup", "skin"].forEach(function(k) {
+    document.getElementById("avRailBtn-" + k)?.classList.toggle("active", k === avSubEditorMode);
+  });
+}
+
+function applyBodyProportionsTo3D() {
+  if (!avatar3D.partsGroup) return;
+  const hScale = 0.86 + avBodyPropQuad.x * 0.24;
+  const wScale = 0.84 + avBodyPropQuad.y * 0.30;
+  avatar3D.partsGroup.scale.set(wScale, hScale, wScale);
+  if (avatar3D.headGroup) {
+    avatar3D.headGroup.scale.setScalar(avHeadSizeVal);
+  }
+}
+
+function openAvatarSubEditor(mode) {
+  avSubEditorMode = AV_SUBEDITOR_TITLES[mode] ? mode : "accessory";
+  avSubEditorOpen = true;
+
+  const overlay = document.getElementById("avSubEditorOverlay");
+  const slot = document.getElementById("avSubEditorStageSlot");
+  const canvasBox = document.getElementById("avatar3dBox");
+
+  if (slot && canvasBox) slot.append(canvasBox);
+  if (overlay) overlay.classList.remove("hidden");
+
+  switchAvatarSubEditorMode(avSubEditorMode);
+  setTimeout(function() {
+    init3DAvatar();
+    syncAvatarCanvasSize();
+  }, 30);
+}
+
+function closeAvatarSubEditor() {
+  avSubEditorOpen = false;
+  const overlay = document.getElementById("avSubEditorOverlay");
+  const studioSlot = document.getElementById("avatarStudioStageSlot");
+  const canvasBox = document.getElementById("avatar3dBox");
+
+  if (overlay) overlay.classList.add("hidden");
+  if (studioSlot && canvasBox) studioSlot.append(canvasBox);
+
+  setAvatarCameraZoom("body");
+  setTimeout(function() {
+    init3DAvatar();
+    syncAvatarCanvasSize();
+  }, 30);
+}
+
+function switchAvatarSubEditorMode(mode) {
+  avSubEditorMode = AV_SUBEDITOR_TITLES[mode] ? mode : "accessory";
+  document.getElementById("avSubEditorTitle").textContent = AV_SUBEDITOR_TITLES[avSubEditorMode];
+  syncRailHighlight();
+
+  if (avSubEditorMode === "makeup") {
+    avatar3D.targetCamY = 2.52;
+    avatar3D.targetCamZ = 2.05;
+    avatar3D.targetLookY = 2.48;
+  } else if (avSubEditorMode === "head") {
+    avatar3D.targetCamY = 2.25;
+    avatar3D.targetCamZ = 3.85;
+    avatar3D.targetLookY = 2.05;
+  } else {
+    avatar3D.targetCamY = 1.50;
+    avatar3D.targetCamZ = 5.15;
+    avatar3D.targetLookY = 1.38;
+  }
+
+  renderSubEditorBody();
+  syncAvatarCanvasSize();
+}
+
+function renderSubEditorBody() {
+  const emptyBox = document.getElementById("avSubEditorEmptyNotice");
+  const emptyText = document.getElementById("avSubEditorEmptyText");
+  const sheet = document.getElementById("avSubEditorControlsSheet");
+  const s = getCurrentSkinFromInputs();
+
+  if (avSubEditorMode === "accessory") {
+    if (s.accessory === "none" && !s.hasCap) {
+      sheet.classList.add("hidden");
+      emptyBox.classList.remove("hidden");
+      emptyText.textContent = "No adjustable accessories available.";
+    } else {
+      emptyBox.classList.add("hidden");
+      sheet.classList.remove("hidden");
+      sheet.innerHTML = `
+        <div style="font-weight:800;font-size:15px;margin-bottom:10px">Equipped Accessories</div>
+        <div class="av-item-grid">
+          <div class="av-swatch-card ${s.accessory === "none" ? "selected" : ""}" onclick="setAvatarField('accessory','none');renderSubEditorBody()">
+            <div class="av-swatch-preview">🚫</div>
+            <div class="av-swatch-name">Unequip</div>
+          </div>
+          <div class="av-swatch-card ${s.accessory === "glasses" ? "selected" : ""}" onclick="setAvatarField('accessory','glasses');renderSubEditorBody()">
+            <div class="av-swatch-preview">🕶️</div>
+            <div class="av-swatch-name">Glasses</div>
+          </div>
+          <div class="av-swatch-card ${s.accessory === "headphones" ? "selected" : ""}" onclick="setAvatarField('accessory','headphones');renderSubEditorBody()">
+            <div class="av-swatch-preview">🎧</div>
+            <div class="av-swatch-name">Headphones</div>
+          </div>
+          <div class="av-swatch-card ${s.accessory === "backpack" ? "selected" : ""}" onclick="setAvatarField('accessory','backpack');renderSubEditorBody()">
+            <div class="av-swatch-preview">🎒</div>
+            <div class="av-swatch-name">Backpack</div>
+          </div>
+        </div>
+      `;
+    }
+    return;
+  }
+
+  if (avSubEditorMode === "clothing") {
+    if (s.outerwear === "none" && s.shirtStyle === "plain") {
+      sheet.classList.add("hidden");
+      emptyBox.classList.remove("hidden");
+      emptyText.textContent = "No layered clothing available.";
+    } else {
+      emptyBox.classList.add("hidden");
+      sheet.classList.remove("hidden");
+      sheet.innerHTML = `
+        <div style="font-weight:800;font-size:15px;margin-bottom:10px">Clothing & Layering</div>
+        <div class="av-item-grid">
+          <div class="av-swatch-card ${s.outerwear === "jacket" ? "selected" : ""}" onclick="setAvatarField('outerwear','jacket');renderSubEditorBody()">
+            <div class="av-swatch-preview">🧥</div>
+            <div class="av-swatch-name">Open Jacket</div>
+          </div>
+          <div class="av-swatch-card ${s.outerwear === "hoodie" ? "selected" : ""}" onclick="setAvatarField('outerwear','hoodie');renderSubEditorBody()">
+            <div class="av-swatch-preview">🥷</div>
+            <div class="av-swatch-name">Hoodie</div>
+          </div>
+          <div class="av-swatch-card ${s.outerwear === "none" ? "selected" : ""}" onclick="setAvatarField('outerwear','none');renderSubEditorBody()">
+            <div class="av-swatch-preview">👕</div>
+            <div class="av-swatch-name">Shirt Only</div>
+          </div>
+        </div>
+      `;
+    }
+    return;
+  }
+
+  if (avSubEditorMode === "makeup") {
+    sheet.classList.add("hidden");
+    emptyBox.classList.remove("hidden");
+    emptyText.textContent = "No Layered Makeup Items Equipped. Equip Item to Edit.";
+    return;
+  }
+
+  if (avSubEditorMode === "body_shape") {
+    emptyBox.classList.add("hidden");
+    sheet.classList.remove("hidden");
+    const knobLeftPct = Math.round(avBodyTypeTri.x * 100);
+    const knobTopPct = Math.round(avBodyTypeTri.y * 100);
+    const quadLeftPct = Math.round(avBodyPropQuad.x * 100);
+    const quadTopPct = Math.round(avBodyPropQuad.y * 100);
+    const headPct = Math.round(((avHeadSizeVal - 0.75) / 0.5) * 100);
+
+    sheet.innerHTML = `
+      <div class="av-tri-wrap">
+        <div style="width:100%;font-size:16px;font-weight:800;color:#ffffff;margin-bottom:4px">Body Type</div>
+        <div style="width:100%;display:flex;justify-content:space-between;font-size:18px;padding:0 12px">
+          <span>🧍‍♀️</span><span>🧍</span>
+        </div>
+        <div id="avBodyTriangleBox" class="av-tri-canvas">
+          <svg class="av-tri-svg" viewBox="0 0 230 185">
+            <polygon points="16,10 214,10 115,172" fill="#2b2e38" stroke="#3c404e" stroke-width="2"/>
+          </svg>
+          <div id="avBodyTriKnob" class="av-tri-knob" style="left:${knobLeftPct}%;top:${knobTopPct}%"></div>
+        </div>
+        <div style="font-size:18px">🧍</div>
+      </div>
+
+      <div style="margin:14px 0 6px;display:flex;justify-content:center;font-size:18px">🧍</div>
+      <div class="av-quad-box" id="avBodyQuadBox">
+        <div id="avBodyQuadKnob" class="av-quad-knob" style="left:${quadLeftPct}%;top:${quadTopPct}%"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;max-width:260px;margin:6px auto 16px;font-size:18px">
+        <span>🧍</span><span>🧍‍♂️</span>
+      </div>
+
+      <div class="av-slider-row">
+        <div class="av-slider-label"><span>Head Size</span><span>${Math.round(avHeadSizeVal * 100)}%</span></div>
+        <input type="range" min="0" max="100" value="${headPct}" class="av-range" oninput="updateHeadSizeSlider(this.value)">
+      </div>
+
+      <div class="av-slider-row" style="margin-bottom:0">
+        <div class="av-slider-label"><span>R6/R15</span></div>
+        <div class="av-r15-toggle">
+          <button type="button" class="${avRigMode === "R6" ? "active" : ""}" onclick="setAvatarRigMode('R6')">R6</button>
+          <button type="button" class="${avRigMode === "R15" ? "active" : ""}" onclick="setAvatarRigMode('R15')">R15</button>
+        </div>
+      </div>
+    `;
+    bindTriangleAndQuadControls();
+    return;
+  }
+
+  if (avSubEditorMode === "head") {
+    emptyBox.classList.add("hidden");
+    sheet.classList.remove("hidden");
+    sheet.innerHTML = `
+      <div style="font-size:16px;font-weight:800;color:#ffffff;margin-bottom:10px">Head Shape</div>
+      <div class="av-head-shapes-row">
+        <div class="av-head-shape-card ${s.bodyShape === "rounded" ? "selected" : ""}" onclick="setAvatarField('bodyShape','rounded');renderSubEditorBody()">🙂</div>
+        <div class="av-head-shape-card" onclick="setAvatarField('bodyShape','rounded');renderSubEditorBody()">🗿</div>
+        <div class="av-head-shape-card ${s.bodyShape === "blocky" ? "selected" : ""}" onclick="setAvatarField('bodyShape','blocky');renderSubEditorBody()">⬜</div>
+        <div class="av-head-shape-card" onclick="setAvatarField('bodyShape','rounded');renderSubEditorBody()">⚪</div>
+        <div class="av-head-shape-card" onclick="setAvatarField('bodyShape','rounded');renderSubEditorBody()">🧔</div>
+      </div>
+      <label class="av-switch-row">
+        <input type="checkbox" ${avFacialAnimEnabled ? "checked" : ""} style="width:20px;height:20px;margin:0" onchange="avFacialAnimEnabled=this.checked">
+        <span>Facial Animation</span>
+      </label>
+    `;
+    return;
+  }
+
+  if (avSubEditorMode === "skin") {
+    emptyBox.classList.add("hidden");
+    sheet.classList.remove("hidden");
+    const cur = s.body.toLowerCase();
+    sheet.innerHTML = `
+      <div class="av-skin-grid-5">
+        ${AV_SKIN_PALETTE_20.map(function(hex) {
+          const isAct = cur === hex.toLowerCase();
+          return `<button type="button" class="av-skin-swatch ${isAct ? "active" : ""}" style="background:${hex}" onclick="setAvatarField('bodyColor','${hex}');renderSubEditorBody()"></button>`;
+        }).join("")}
+      </div>
+    `;
+  }
+}
+
+function updateHeadSizeSlider(pctVal) {
+  const n = Math.max(0, Math.min(100, Number(pctVal) || 0));
+  avHeadSizeVal = 0.75 + (n / 100) * 0.50;
+  applyBodyProportionsTo3D();
+}
+
+function setAvatarRigMode(mode) {
+  avRigMode = mode;
+  setAvatarField("bodyShape", mode === "R6" ? "blocky" : "rounded", false);
+  renderSubEditorBody();
+}
+
+function bindTriangleAndQuadControls() {
+  const triBox = document.getElementById("avBodyTriangleBox");
+  const triKnob = document.getElementById("avBodyTriKnob");
+  if (triBox && triKnob) {
+    const updateTri = function(clientX, clientY) {
+      const rect = triBox.getBoundingClientRect();
+      let nx = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      let ny = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+      const minX = ny * 0.43;
+      const maxX = 1 - ny * 0.43;
+      if (nx < minX) nx = minX;
+      if (nx > maxX) nx = maxX;
+      avBodyTypeTri = { x: nx, y: ny };
+      triKnob.style.left = Math.round(nx * 100) + "%";
+      triKnob.style.top = Math.round(ny * 100) + "%";
+      const shapeVal = ny > 0.65 ? "blocky" : "rounded";
+      document.getElementById("bodyShape").value = shapeVal;
+      rebuild3DAvatarMesh();
+      applyBodyProportionsTo3D();
+    };
+    triKnob.addEventListener("pointerdown", function(e) {
+      e.stopPropagation();
+      recordAvatarSnapshot();
+      const onMove = function(ev) { updateTri(ev.clientX, ev.clientY); };
+      const onUp = function() {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+      };
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+    });
+    triBox.addEventListener("pointerdown", function(e) {
+      recordAvatarSnapshot();
+      updateTri(e.clientX, e.clientY);
+    });
+  }
+
+  const quadBox = document.getElementById("avBodyQuadBox");
+  const quadKnob = document.getElementById("avBodyQuadKnob");
+  if (quadBox && quadKnob) {
+    const updateQuad = function(clientX, clientY) {
+      const rect = quadBox.getBoundingClientRect();
+      const nx = Math.max(0.08, Math.min(0.92, (clientX - rect.left) / rect.width));
+      const ny = Math.max(0.08, Math.min(0.92, (clientY - rect.top) / rect.height));
+      avBodyPropQuad = { x: nx, y: ny };
+      quadKnob.style.left = Math.round(nx * 100) + "%";
+      quadKnob.style.top = Math.round(ny * 100) + "%";
+      applyBodyProportionsTo3D();
+    };
+    quadKnob.addEventListener("pointerdown", function(e) {
+      e.stopPropagation();
+      recordAvatarSnapshot();
+      const onMove = function(ev) { updateQuad(ev.clientX, ev.clientY); };
+      const onUp = function() {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+      };
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+    });
+    quadBox.addEventListener("pointerdown", function(e) {
+      recordAvatarSnapshot();
+      updateQuad(e.clientX, e.clientY);
+    });
   }
 }
 
