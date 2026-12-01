@@ -180,6 +180,22 @@ label{font-weight:bold;font-size:13px;display:block;color:#2c3648}
 .av-skin-swatch{width:100%;aspect-ratio:1/1;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;transition:transform .12s}
 .av-skin-swatch.active{border-color:#ffffff;transform:scale(1.08);box-shadow:0 0 0 2px #15171d,0 0 0 4px #ffffff}
 
+/* Body Parts Selector Row & Show Body Parts Modal Sheet */
+.av-bp-header{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
+.av-bp-label{font-size:15px;font-weight:800;color:#ffffff}
+.av-bp-dropdown-btn{background:#232631;border:1px solid #363a49;color:#ffffff;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.av-bp-dropdown-btn:hover{background:#2d3140;filter:none}
+.av-bp-card{background:#21242d;border:2px solid #2f3443;border-radius:14px;padding:8px;text-align:center;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:112px}
+.av-bp-card.selected{border-color:#ffffff;background:#292d3a}
+.av-bp-art{font-size:38px;line-height:1.1;margin:8px 0}
+.av-bp-details-pill{width:100%;background:#ffffff;color:#111827;font-size:11.5px;font-weight:800;border-radius:8px;padding:4px 6px;margin-top:6px}
+.av-bp-sub-caption{font-size:11.5px;font-weight:700;color:#cbd5e1;margin-top:4px}
+.av-bp-sheet-overlay{position:fixed;inset:0;background:#00000088;z-index:115;display:flex;flex-direction:column;justify-content:flex-end}
+.av-bp-sheet{background:#181a20;color:#f8fafc;border-top-left-radius:24px;border-top-right-radius:24px;border-top:1px solid #2e3342;padding:14px 18px 24px;max-width:640px;width:100%;margin:0 auto;box-shadow:0 -12px 36px #00000080}
+.av-bp-radio-list{display:flex;flex-direction:column;gap:4px;margin:10px 0 16px}
+.av-bp-radio-item{display:flex;align-items:center;gap:14px;padding:10px 4px;cursor:pointer;font-size:15px;font-weight:700;color:#f1f5f9}
+.av-bp-apply-btn{width:100%;background:#e2e8f0;color:#0f172a;border-radius:12px;padding:12px;font-size:15px;font-weight:800}
+
 /* Profile Overview Card + Avatar Studio Popovers & Filter Sheet */
 .prof-overview-card{background:linear-gradient(145deg,#181c26 0%,#11141c 100%);color:#f8fafc;border-radius:22px;padding:20px;border:1px solid #282e3d;box-shadow:0 12px 32px #0f172a24;margin-bottom:16px}
 .prof-overview-grid{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:center}
@@ -557,6 +573,16 @@ footer{text-align:center;color:#8791a1;padding:30px}
     </div>
 
     <div id="avSubEditorControlsSheet" class="av-subeditor-sheet hidden"></div>
+  </div>
+
+  <!-- SHOW BODY PARTS BOTTOM SHEET MODAL -->
+  <div id="avBodyPartsSheetOverlay" class="av-bp-sheet-overlay hidden" onclick="closeBodyPartsSheet()">
+    <div class="av-bp-sheet" onclick="event.stopPropagation()">
+      <div class="av-grabber"></div>
+      <div style="font-size:17px;font-weight:800;margin:8px 0 6px;color:#ffffff">Show Body Parts</div>
+      <div id="avBodyPartsRadioList" class="av-bp-radio-list"></div>
+      <button type="button" class="av-bp-apply-btn" onclick="applyBodyPartsSheet()">Apply</button>
+    </div>
   </div>
 
   <!-- PHOTO 2: FILTER & SORT BOTTOM SHEET MODAL (Opened by Person button above Settings) -->
@@ -1283,9 +1309,23 @@ function init3DAvatar() {
   rebuild3DAvatarMesh();
 }
 
+let avBodyPartsStyle = {
+  torso: "rounded",
+  right_arm: "rounded",
+  left_arm: "rounded",
+  right_leg: "rounded",
+  left_leg: "rounded"
+};
+
 function getCurrentSkinFromInputs() {
+  const baseShape = document.getElementById("bodyShape")?.value || "rounded";
   return {
-    bodyShape: document.getElementById("bodyShape")?.value || "rounded",
+    bodyShape: baseShape,
+    torsoShape: avBodyPartsStyle.torso || baseShape,
+    rightArmShape: avBodyPartsStyle.right_arm || baseShape,
+    leftArmShape: avBodyPartsStyle.left_arm || baseShape,
+    rightLegShape: avBodyPartsStyle.right_leg || baseShape,
+    leftLegShape: avBodyPartsStyle.left_leg || baseShape,
     hairStyle: document.getElementById("hairStyle")?.value || "layered",
     shirtStyle: document.getElementById("shirtStyle")?.value || "belblox",
     outerwear: document.getElementById("outerwear")?.value || "jacket",
@@ -1391,6 +1431,11 @@ function rebuild3DAvatarMesh() {
 
   const s = getCurrentSkinFromInputs();
   const rounded = s.bodyShape === "rounded";
+  const roundedTorso = s.torsoShape === "rounded";
+  const roundedLeftArm = s.leftArmShape === "rounded";
+  const roundedRightArm = s.rightArmShape === "rounded";
+  const roundedLeftLeg = s.leftLegShape === "rounded";
+  const roundedRightLeg = s.rightLegShape === "rounded";
 
   const skinMat = new THREE.MeshStandardMaterial({ color: s.body, roughness: 0.52 });
   const hairMat = new THREE.MeshStandardMaterial({ color: s.hair, roughness: 0.62 });
@@ -1410,16 +1455,16 @@ function rebuild3DAvatarMesh() {
 
   // 2. Legs attached cleanly to hip pivots (y = 0.94 -> soles touch y = 0.0)
   const isShorts = s.bottomType === "shorts";
-  const leftLegPivot = buildLegWithShoe(rounded, pantsMat, skinMat, isShorts);
+  const leftLegPivot = buildLegWithShoe(roundedLeftLeg, pantsMat, skinMat, isShorts);
   leftLegPivot.position.set(-0.23, 0.94, 0);
-  const rightLegPivot = buildLegWithShoe(rounded, pantsMat, skinMat, isShorts);
+  const rightLegPivot = buildLegWithShoe(roundedRightLeg, pantsMat, skinMat, isShorts);
   rightLegPivot.position.set(0.23, 0.94, 0);
   g.add(leftLegPivot, rightLegPivot);
   avatar3D.leftLegPivot = leftLegPivot;
   avatar3D.rightLegPivot = rightLegPivot;
 
   // 3. Torso (beveled hero-style proportions)
-  const torsoGeo = rounded
+  const torsoGeo = roundedTorso
     ? new THREE.CylinderGeometry(0.49, 0.45, 0.96, 22)
     : makeRoundedBoxGeo(0.96, 0.96, 0.50, 0.07);
   const torso = new THREE.Mesh(torsoGeo, shirtMat);
@@ -1464,9 +1509,9 @@ function rebuild3DAvatarMesh() {
 
   // 4. Arms attached at shoulder pivots (y = 1.98)
   const armMat = s.outerwear !== "none" ? outerMat : skinMat;
-  const leftArmPivot = buildLimbWithHand(rounded, armMat, skinMat);
+  const leftArmPivot = buildLimbWithHand(roundedLeftArm, armMat, skinMat);
   leftArmPivot.position.set(-0.68, 1.98, 0);
-  const rightArmPivot = buildLimbWithHand(rounded, armMat, skinMat);
+  const rightArmPivot = buildLimbWithHand(roundedRightArm, armMat, skinMat);
   rightArmPivot.position.set(0.68, 1.98, 0);
   g.add(leftArmPivot, rightArmPivot);
   avatar3D.leftArmPivot = leftArmPivot;
@@ -1842,6 +1887,13 @@ async function loadProfile(user) {
   };
 
   document.getElementById("bodyShape").value = savedSkin.bodyShape;
+  avBodyPartsStyle = {
+    torso: sk.torsoShape || savedSkin.bodyShape,
+    right_arm: sk.rightArmShape || savedSkin.bodyShape,
+    left_arm: sk.leftArmShape || savedSkin.bodyShape,
+    right_leg: sk.rightLegShape || savedSkin.bodyShape,
+    left_leg: sk.leftLegShape || savedSkin.bodyShape
+  };
   document.getElementById("hairStyle").value = savedSkin.hairStyle;
   document.getElementById("shirtStyle").value = savedSkin.shirtStyle;
   document.getElementById("outerwear").value = savedSkin.outerwear;
@@ -3456,7 +3508,9 @@ const AV_SUBTABS_BY_MAIN = {
   body: [
     { id: "full_body", icon: "🧍", label: "Full Body" },
     { id: "hair", icon: "💇", label: "Hair" },
-    { id: "skin_tone", icon: "🎨", label: "Skin" }
+    { id: "head", icon: "🙂", label: "Head" },
+    { id: "build", icon: "📐", label: "Build" },
+    { id: "skin_tone", icon: "⚪", label: "Skin" }
   ],
   clothing: [
     { id: "top", icon: "👕", label: "Top" },
@@ -3669,20 +3723,77 @@ function renderAvatarPanelContent() {
     return;
   }
 
-  // 2. BODY TAB
+  // 2. BODY TAB (with Body Parts dropdown: Full Body, Torso, Right Arm, Left Arm, Right Leg, Left Leg)
   if (avActiveMainTab === "body") {
     if (avActiveSubTab === "full_body") {
+      const bpMeta = BODY_PARTS_OPTIONS.find(function(x) { return x.id === avSelectedBodyPart; }) || BODY_PARTS_OPTIONS[0];
+      const curPartShape = avSelectedBodyPart === "full_body"
+        ? s.bodyShape
+        : (avBodyPartsStyle[avSelectedBodyPart] || s.bodyShape);
+
+      const partIcons = {
+        full_body: { rounded: "🧍", blocky: "🟨" },
+        torso: { rounded: "👕", blocky: "🟦" },
+        right_arm: { rounded: "💪", blocky: "🦾" },
+        left_arm: { rounded: "💪", blocky: "🦾" },
+        right_leg: { rounded: "🦵", blocky: "🦿" },
+        left_leg: { rounded: "🦵", blocky: "🦿" }
+      };
+      const icons = partIcons[avSelectedBodyPart] || partIcons.full_body;
+
+      box.innerHTML = `
+        <div class="av-bp-header">
+          <span class="av-bp-label">Body Parts</span>
+          <button type="button" class="av-bp-dropdown-btn" onclick="openBodyPartsSheet()">
+            <span>${escapeHtml(bpMeta.label)}</span>
+            <span style="font-size:12px">⌄</span>
+          </button>
+        </div>
+
+        <div class="av-item-grid">
+          <div class="av-bp-card ${curPartShape === "rounded" ? "selected" : ""}" onclick="selectBodyPartVariant('rounded')">
+            <div class="av-bp-art">${icons.rounded}</div>
+            ${avSelectedBodyPart !== "full_body"
+              ? `<div class="av-bp-details-pill">Details</div>`
+              : `<div class="av-bp-sub-caption">Rounded Hero</div>`}
+          </div>
+          <div class="av-bp-card ${curPartShape === "blocky" ? "selected" : ""}" onclick="selectBodyPartVariant('blocky')">
+            <div class="av-bp-art">${icons.blocky}</div>
+            <div class="av-bp-sub-caption">Classic Blocky</div>
+          </div>
+        </div>
+
+        <div style="font-weight:800;font-size:15px;margin:18px 0 6px;color:#ffffff">You May Also Like</div>
+        <div class="av-item-grid">
+          ${AV_PRESET_LOOKS.slice(0, 3).map(function(p, idx) {
+            return `<div class="av-swatch-card" onclick="applyPresetByIndex(${idx})">
+              <div class="av-swatch-preview">${p.icon}</div>
+              <div class="av-swatch-name">${escapeHtml(p.name)}</div>
+              <div class="av-swatch-sub">Free</div>
+            </div>`;
+          }).join("")}
+        </div>
+      `;
+    } else if (avActiveSubTab === "head") {
       box.innerHTML = `
         <div class="av-item-grid">
           <div class="av-swatch-card ${s.bodyShape === "rounded" ? "selected" : ""}" onclick="setAvatarField('bodyShape','rounded')">
-            <div class="av-swatch-preview">🧍</div>
-            <div class="av-swatch-name">Rounded Hero</div>
-            <div class="av-swatch-sub">Beveled 3D</div>
+            <div class="av-swatch-preview">🙂</div>
+            <div class="av-swatch-name">Classic Head</div>
           </div>
           <div class="av-swatch-card ${s.bodyShape === "blocky" ? "selected" : ""}" onclick="setAvatarField('bodyShape','blocky')">
-            <div class="av-swatch-preview">🟦</div>
-            <div class="av-swatch-name">Blocky Classic</div>
-            <div class="av-swatch-sub">Square</div>
+            <div class="av-swatch-preview">⬜</div>
+            <div class="av-swatch-name">Blocky Head</div>
+          </div>
+        </div>
+      `;
+    } else if (avActiveSubTab === "build") {
+      box.innerHTML = `
+        <div class="av-item-grid">
+          <div class="av-swatch-card" onclick="openAvatarSubEditor('body_shape')">
+            <div class="av-swatch-preview">📐</div>
+            <div class="av-swatch-name">Open Body Shape</div>
+            <div class="av-swatch-sub">Proportions & R6/R15</div>
           </div>
         </div>
       `;
@@ -4374,6 +4485,72 @@ function bindTriangleAndQuadControls() {
       updateQuad(e.clientX, e.clientY);
     });
   }
+}
+
+
+// --- BODY PARTS DROPDOWN & SHOW BODY PARTS SHEET ---
+const BODY_PARTS_OPTIONS = [
+  { id: "full_body", label: "Full Body" },
+  { id: "torso", label: "Torso" },
+  { id: "right_arm", label: "Right Arm" },
+  { id: "left_arm", label: "Left Arm" },
+  { id: "right_leg", label: "Right Leg" },
+  { id: "left_leg", label: "Left Leg" }
+];
+
+let avSelectedBodyPart = "full_body";
+let avTempBodyPart = "full_body";
+
+function renderBodyPartsSheetList() {
+  const list = document.getElementById("avBodyPartsRadioList");
+  if (!list) return;
+  list.replaceChildren();
+  BODY_PARTS_OPTIONS.forEach(function(opt) {
+    const row = document.createElement("div");
+    row.className = "av-bp-radio-item";
+    row.onclick = function() {
+      avTempBodyPart = opt.id;
+      renderBodyPartsSheetList();
+    };
+    const checked = avTempBodyPart === opt.id;
+    row.innerHTML = `
+      <span class="av-radio-circle ${checked ? "checked" : ""}"></span>
+      <span>${escapeHtml(opt.label)}</span>
+    `;
+    list.append(row);
+  });
+}
+
+function openBodyPartsSheet() {
+  avTempBodyPart = avSelectedBodyPart;
+  renderBodyPartsSheetList();
+  document.getElementById("avBodyPartsSheetOverlay")?.classList.remove("hidden");
+}
+
+function closeBodyPartsSheet() {
+  document.getElementById("avBodyPartsSheetOverlay")?.classList.add("hidden");
+}
+
+function applyBodyPartsSheet() {
+  avSelectedBodyPart = avTempBodyPart;
+  closeBodyPartsSheet();
+  renderAvatarPanelContent();
+}
+
+function selectBodyPartVariant(shapeVal) {
+  recordAvatarSnapshot();
+  if (avSelectedBodyPart === "full_body") {
+    document.getElementById("bodyShape").value = shapeVal;
+    avBodyPartsStyle.torso = shapeVal;
+    avBodyPartsStyle.right_arm = shapeVal;
+    avBodyPartsStyle.left_arm = shapeVal;
+    avBodyPartsStyle.right_leg = shapeVal;
+    avBodyPartsStyle.left_leg = shapeVal;
+  } else {
+    avBodyPartsStyle[avSelectedBodyPart] = shapeVal;
+  }
+  rebuild3DAvatarMesh();
+  renderAvatarPanelContent();
 }
 
 // --- PHOTO 2: LEFT PERSON BUTTON -> FILTER & SORT SHEET ---
