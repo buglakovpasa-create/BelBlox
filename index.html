@@ -4555,5 +4555,207 @@ async function initApp() {
 
 initApp();
 </script>
+<script>
+(function applyBelBloxAvatarFix() {
+  if (typeof avatar3D !== "undefined") {
+    avatar3D.targetCamY = 1.48;
+    avatar3D.targetCamZ = 6.25;
+    avatar3D.targetLookY = 1.42;
+  }
+
+  window.setAvatarCameraZoom = function(mode) {
+    document.getElementById("avZoomBodyBtn")?.classList.toggle("active", mode === "body");
+    document.getElementById("avZoomHeadBtn")?.classList.toggle("active", mode === "head");
+    if (typeof avatar3D === "undefined") return;
+
+    if (mode === "head") {
+      avatar3D.targetCamY = 2.52;
+      avatar3D.targetCamZ = 2.25;
+      avatar3D.targetLookY = 2.50;
+    } else {
+      avatar3D.targetCamY = 1.48;
+      avatar3D.targetCamZ = 6.25;
+      avatar3D.targetLookY = 1.42;
+    }
+    if (avatar3D.camera) {
+      avatar3D.camera.position.y = avatar3D.targetCamY;
+      avatar3D.camera.position.z = avatar3D.targetCamZ;
+      avatar3D.camera.lookAt(0, avatar3D.targetLookY, 0);
+    }
+  };
+
+  const UPDATED_PART_META = {
+    full_body: {
+      label: "Full Body",
+      inputId: "bodyShape",
+      roundedIcon: "🧍",
+      blockyIcon: "🟨",
+      items: [
+        { id: "full_rounded", name: "Sculpted Body", shape: "rounded", art: "🧍" },
+        { id: "full_blocky", name: "Blocky Body", shape: "blocky", art: "🟨" }
+      ]
+    },
+    torso: {
+      label: "Torso",
+      inputId: "torsoShape",
+      roundedIcon: "👕",
+      blockyIcon: "🟦",
+      items: [
+        { id: "torso_blue_check_1", name: "Blue Check Torso", shape: "rounded", shirtColor: "#2563eb", shirtStyle: "striped", art: "🟦" },
+        { id: "torso_blue_check_2", name: "Cobalt Grid Torso", shape: "blocky", shirtColor: "#1d4ed8", shirtStyle: "belblox", art: "💠" }
+      ]
+    },
+    right_arm: {
+      label: "Right Arm",
+      inputId: "rightArmShape",
+      roundedIcon: "💪",
+      blockyIcon: "🦾",
+      items: [
+        { id: "rarm_blue_check_1", name: "Blue Check Right Arm", shape: "rounded", outerColor: "#2563eb", art: "💪" },
+        { id: "rarm_cobalt_2", name: "Cobalt Right Arm", shape: "blocky", outerColor: "#1d4ed8", art: "🦾" }
+      ]
+    },
+    left_arm: {
+      label: "Left Arm",
+      inputId: "leftArmShape",
+      roundedIcon: "💪",
+      blockyIcon: "🦾",
+      items: [
+        { id: "larm_blue_check_1", name: "Blue Check Left Arm", shape: "rounded", outerColor: "#2563eb", art: "💪" },
+        { id: "larm_cobalt_2", name: "Cobalt Left Arm", shape: "blocky", outerColor: "#1d4ed8", art: "🦾" }
+      ]
+    },
+    right_leg: {
+      label: "Right Leg",
+      inputId: "rightLegShape",
+      roundedIcon: "🦵",
+      blockyIcon: "👖",
+      items: [
+        { id: "rleg_classic_1", name: "Classic Right Leg", shape: "rounded", pantsColor: "#1e3a8a", art: "🦵" },
+        { id: "rleg_blocky_2", name: "Blocky Right Leg", shape: "blocky", pantsColor: "#334155", art: "👖" }
+      ]
+    },
+    left_leg: {
+      label: "Left Leg",
+      inputId: "leftLegShape",
+      roundedIcon: "🦵",
+      blockyIcon: "👖",
+      items: [
+        { id: "lleg_classic_1", name: "Classic Left Leg", shape: "rounded", pantsColor: "#1e3a8a", art: "🦵" },
+        { id: "lleg_blocky_2", name: "Blocky Left Leg", shape: "blocky", pantsColor: "#334155", art: "👖" }
+      ]
+    }
+  };
+
+  if (typeof AV_BODY_PART_META !== "undefined") {
+    Object.assign(AV_BODY_PART_META, UPDATED_PART_META);
+  } else {
+    window.AV_BODY_PART_META = UPDATED_PART_META;
+  }
+
+  window.avSelectedItemByPart = window.avSelectedItemByPart || {
+    full_body: "full_rounded",
+    torso: "torso_blue_check_1",
+    right_arm: "rarm_blue_check_1",
+    left_arm: "larm_blue_check_1",
+    right_leg: "rleg_classic_1",
+    left_leg: "lleg_classic_1"
+  };
+
+  window.selectBodyPartItem = function(itemId) {
+    const partKey = typeof avSelectedBodyPart !== "undefined" ? avSelectedBodyPart : "full_body";
+    const partMeta = AV_BODY_PART_META[partKey] || AV_BODY_PART_META.full_body;
+    const item = partMeta.items.find(function(x) { return x.id === itemId; });
+    if (!item) return;
+
+    if (typeof recordAvatarSnapshot === "function") recordAvatarSnapshot();
+    window.avSelectedItemByPart[partKey] = item.id;
+
+    if (partKey === "full_body") {
+      ["bodyShape", "torsoShape", "rightArmShape", "leftArmShape", "rightLegShape", "leftLegShape"].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.value = item.shape;
+      });
+    } else {
+      const el = document.getElementById(partMeta.inputId);
+      if (el) el.value = item.shape;
+      if (typeof syncMasterBodyShapeInput === "function") syncMasterBodyShapeInput();
+    }
+
+    if (item.shirtColor && document.getElementById("shirtColor")) {
+      document.getElementById("shirtColor").value = item.shirtColor;
+    }
+    if (item.shirtStyle && document.getElementById("shirtStyle")) {
+      document.getElementById("shirtStyle").value = item.shirtStyle;
+    }
+    if (item.outerColor && document.getElementById("outerColor")) {
+      document.getElementById("outerColor").value = item.outerColor;
+    }
+    if (item.pantsColor && document.getElementById("pantsColor")) {
+      document.getElementById("pantsColor").value = item.pantsColor;
+    }
+
+    if (typeof rebuild3DAvatarMesh === "function") rebuild3DAvatarMesh();
+    if (typeof renderAvatarPanelContent === "function") renderAvatarPanelContent();
+  };
+
+  window.showBodyPartDetails = function(partKey, shapeVal, itemName) {
+    const meta = AV_BODY_PART_META[partKey] || AV_BODY_PART_META.full_body;
+    const styleName = itemName || (shapeVal === "rounded" ? "Sculpted Hero (3D Contoured)" : "Classic Blocky (R6)");
+    alert(meta.label + " — " + styleName);
+  };
+
+  const origRenderPanel = window.renderAvatarPanelContent;
+  if (typeof origRenderPanel === "function") {
+    window.renderAvatarPanelContent = function() {
+      origRenderPanel.apply(this, arguments);
+      if (typeof avActiveMainTab !== "undefined" && avActiveMainTab === "body" &&
+          typeof avActiveSubTab !== "undefined" && avActiveSubTab === "full_body") {
+        const box = document.getElementById("avPanelContent");
+        if (!box) return;
+        const partKey = typeof avSelectedBodyPart !== "undefined" ? avSelectedBodyPart : "full_body";
+        const partMeta = AV_BODY_PART_META[partKey] || AV_BODY_PART_META.full_body;
+        const selectedItemId = window.avSelectedItemByPart[partKey] || partMeta.items[0].id;
+
+        box.innerHTML = `
+          <div class="av-bp-header">
+            <span class="av-bp-label">Body Parts</span>
+            <button type="button" class="av-bp-dropdown-btn" onclick="openBodyPartsSheet()">
+              <span>${escapeHtml(partMeta.label)}</span>
+              <span style="font-size:12px">⌄</span>
+            </button>
+          </div>
+
+          <div class="av-item-grid" style="grid-template-columns:repeat(auto-fill,minmax(126px,1fr))">
+            ${partMeta.items.map(function(item) {
+              const isSel = selectedItemId === item.id;
+              return `
+                <div class="av-bp-card ${isSel ? "selected" : ""}" onclick="selectBodyPartItem('${item.id}')">
+                  <div class="av-bp-art">${item.art}</div>
+                  ${isSel
+                    ? `<div class="av-bp-details-pill" onclick="event.stopPropagation();showBodyPartDetails('${partKey}','${item.shape}','${escapeHtml(item.name)}')">Details</div>`
+                    : `<div class="av-bp-title-txt">${escapeHtml(item.name)}</div>`}
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div style="font-weight:800;font-size:16px;margin:18px 0 8px;color:#ffffff">You May Also Like</div>
+          <div class="av-item-grid">
+            ${(typeof AV_PRESET_LOOKS !== "undefined" ? AV_PRESET_LOOKS : []).map(function(p, idx) {
+              return `<div class="av-swatch-card" onclick="applyPresetByIndex(${idx})">
+                <div class="av-swatch-preview">${p.icon}</div>
+                <div class="av-swatch-name">${escapeHtml(p.name)}</div>
+                <div class="av-swatch-sub">${escapeHtml(p.sub)}</div>
+              </div>`;
+            }).join("")}
+          </div>
+        `;
+      }
+    };
+  }
+})();
+</script>
+
 </body>
 </html>
